@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sovereign Québec AI — OpenAI-compatible inference that never leaves Canada</title>
-<meta name="description" content="Zero data crosses the US border. Drop-in OpenAI-compatible inference for indie SaaS chat, 70B bilingual reasoning and custom LoRA hosting on Montréal bare metal. Canadian jurisdiction, zero retention, Law 25 ready, flat pricing in CAD.">
+<meta name="description" content="Zero data crosses the US border. Drop-in OpenAI-compatible inference for indie SaaS chat, 70B bilingual reasoning and custom LoRA hosting on dedicated Montréal bare-metal GPUs. Canadian jurisdiction, zero retention, Law 25 ready, flat pricing in CAD.">
 <meta property="og:title" content="Sovereign Québec AI — Zero data crosses the US border">
-<meta property="og:description" content="Drop-in OpenAI-compatible inference on Montréal bare metal. 24B bilingual chat, 70B reasoning, bring your own LoRA. Flat CAD pricing.">
+<meta property="og:description" content="Drop-in OpenAI-compatible inference on dedicated Montréal bare-metal GPUs. 24B bilingual chat, 70B reasoning, bring your own LoRA. Flat CAD pricing.">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7bff'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z' fill='none' stroke='white' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@ img,svg{display:block}
 html[data-lang="en"] [data-l="fr"], html[data-lang="fr"] [data-l="en"]{display:none !important}
 
 /* ---------- backdrop ---------- */
-.backdrop{position:absolute;inset:0 0 auto 0;height:980px;pointer-events:none;z-index:0;overflow:hidden}
+.backdrop{position:absolute;inset:0 0 auto 0;height:1100px;pointer-events:none;z-index:0;overflow:hidden}
 .backdrop::before{content:"";position:absolute;inset:0;background:
   radial-gradient(60% 50% at 70% 10%,rgba(61,123,255,.28),transparent 70%),
   radial-gradient(40% 40% at 10% 30%,rgba(65,217,155,.10),transparent 70%)}
@@ -59,41 +59,44 @@ html[data-lang="en"] .lang [data-set="en"], html[data-lang="fr"] .lang [data-set
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px Inter,sans-serif;border-radius:12px;padding:13px 20px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;text-decoration:none !important;white-space:nowrap}
 .btn-primary{background:linear-gradient(180deg,#5a90ff,var(--blue));color:#fff;box-shadow:0 8px 30px -8px rgba(61,123,255,.7),inset 0 1px 0 rgba(255,255,255,.25)}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 34px -8px rgba(61,123,255,.85),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary[disabled]{opacity:.7;cursor:wait;transform:none}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line-2)}
 .btn-ghost:hover{background:var(--panel)}
 .btn-sm{padding:8px 14px;font-size:14px;border-radius:10px}
+.btn-lg{padding:16px 26px;font-size:16px}
 @media (max-width:900px){.navlinks{display:none}.lang{margin-left:auto}}
 @media (max-width:520px){nav.top .btn-sm{display:none}.brand small{display:none}}
 
 /* ---------- hero ---------- */
 header.hero{position:relative;z-index:1;padding:72px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-@media (max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:40px}}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.hero .wrap > *{min-width:0}
+.hero-side{position:sticky;top:96px}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero-side{position:static}}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--ice);border:1px solid var(--line-2);background:rgba(14,22,40,.6);padding:6px 12px 6px 8px;border-radius:999px}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(65,217,155,.6);animation:pulse 2s infinite}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(65,217,155,.6);animation:pulse 2s infinite;flex:none}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(65,217,155,0)}100%{box-shadow:0 0 0 0 rgba(65,217,155,0)}}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 20px}
 h1 .grad{background:linear-gradient(90deg,#fff 0%,var(--ice) 40%,var(--blue-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1 .strike{position:relative;white-space:nowrap}
 .lede{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:560px;margin:0 0 28px}
 .lede b{color:var(--text);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:rgba(14,22,40,.5)}
-.chip svg{width:14px;height:14px;color:var(--ok)}
 
 /* ---------- signup form ---------- */
-.signup{background:linear-gradient(180deg,rgba(18,28,51,.9),rgba(12,19,34,.9));border:1px solid var(--line-2);border-radius:20px;padding:22px;box-shadow:0 30px 80px -40px rgba(0,0,0,.8);max-width:560px}
-.signup label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 8px}
-.signup .row{display:flex;gap:10px}
-@media (max-width:560px){.signup .row{flex-direction:column}.signup .btn{width:100%}}
-.signup input[type=email]{flex:1;min-width:0;font:500 16px Inter,sans-serif;color:var(--text);background:#060a13;border:1px solid var(--line-2);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
-.signup input[type=email]::placeholder{color:var(--dim)}
-.signup input[type=email]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(61,123,255,.2)}
-.signup fieldset{border:0;padding:0;margin:18px 0 0}
-.signup legend{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;padding:0}
-.signup legend span span{font-weight:400;color:var(--dim)}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.signup{background:linear-gradient(180deg,rgba(18,28,51,.9),rgba(12,19,34,.9));border:1px solid var(--line-2);border-radius:20px;padding:24px;box-shadow:0 30px 80px -40px rgba(0,0,0,.8);max-width:560px}
+.signup .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.signup .full{grid-column:1 / -1}
+@media (max-width:560px){.signup .fields{grid-template-columns:1fr}}
+.signup label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.signup .opt-tag{font-weight:400;color:var(--dim)}
+.signup input[type=email],.signup input[type=text],.signup textarea{width:100%;font:500 15px Inter,sans-serif;color:var(--text);background:#060a13;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.signup textarea{resize:vertical;min-height:96px;line-height:1.5;font-weight:400}
+.signup input::placeholder,.signup textarea::placeholder{color:var(--dim)}
+.signup input:focus,.signup textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(61,123,255,.2)}
+.signup input.bad{border-color:var(--no)}
+.signup fieldset{border:0;padding:0;margin:0}
+.signup legend{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;padding:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:400px){.opts{grid-template-columns:1fr}}
 .opt{position:relative}
 .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .opt > span{display:block;height:100%;border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.35;color:var(--muted);transition:all .15s;cursor:pointer}
@@ -101,18 +104,18 @@ h1 .strike{position:relative;white-space:nowrap}
 .opt > span em{font-style:normal;font:500 12px var(--mono);color:var(--blue-2)}
 .opt input:checked + span{border-color:var(--blue);background:rgba(61,123,255,.12);color:var(--ice)}
 .opt input:focus-visible + span{box-shadow:0 0 0 3px rgba(61,123,255,.35)}
-.micro{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--dim)}
+.signup .submit{width:100%;margin-top:18px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.micro{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--dim);text-align:center}
 .micro b{color:var(--ice);font-weight:600}
-.spots{margin-top:16px}
-.spots .bar{height:6px;border-radius:999px;background:#0a1222;overflow:hidden;border:1px solid var(--line)}
-.spots .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--blue));border-radius:999px;transition:width 1s ease}
-.spots .meta{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--dim);margin-top:6px}
-.err{color:var(--no);font-size:13px;margin-top:8px;display:none}
+.err{color:var(--no);font-size:13px;margin-top:10px;display:none}
 .confirm{display:none;text-align:left}
 .confirm .tick{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(65,217,155,.14);color:var(--ok);margin-bottom:14px}
 .confirm h3{font-family:var(--display);font-size:22px;margin:0 0 8px;letter-spacing:-.01em}
 .confirm p{margin:0;color:var(--muted)}
 .confirm .spotnum{font-family:var(--mono);color:var(--ice);font-weight:600}
+.confirm .v{display:none}
+.confirm[data-v="spot"] .v-spot,.confirm[data-v="full"] .v-full,.confirm[data-v="plain"] .v-plain{display:block}
 .signup.done form{display:none}
 .signup.done .confirm{display:block;animation:pop .4s ease}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -121,25 +124,25 @@ h1 .strike{position:relative;white-space:nowrap}
 .term{background:#050912;border:1px solid var(--line-2);border-radius:18px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(61,123,255,.45),0 0 0 1px rgba(255,255,255,.02)}
 .term-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0a1020}
 .term-head i{width:11px;height:11px;border-radius:50%;background:#2a3550}
-.term-head .tt{margin-left:8px;font:500 12px var(--mono);color:var(--dim)}
 .term-head .loc{margin-left:auto;font:500 11px var(--mono);color:var(--ok);display:flex;align-items:center;gap:6px}
-pre{margin:0;font:13.5px/1.7 var(--mono);color:#cdd8ee;overflow-x:auto;padding:18px 20px}
-.term pre{white-space:pre}
+.tabs{display:flex;gap:4px;padding:10px 10px 0;background:#0a1020;border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;font:500 13px var(--mono);color:var(--dim);padding:8px 14px;border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;position:relative;top:1px}
+.tabs button[aria-selected="true"]{color:var(--text);background:#050912;border-color:var(--line)}
+.tabs .copy{margin-left:auto;align-self:center;top:-4px;border:1px solid var(--line-2);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--muted)}
+.tabs .copy:hover{color:var(--text)}
+.panel-code[hidden]{display:none}
+pre{margin:0;font:13px/1.7 var(--mono);color:#cdd8ee;overflow-x:auto;padding:18px 20px;white-space:pre}
 .c-k{color:#c792ea}.c-s{color:#a5e1a0}.c-c{color:#5d6b88}.c-f{color:#82aaff}.c-n{color:#f78c6c}
 .c-add{display:block;background:rgba(65,217,155,.1);box-shadow:inset 3px 0 0 var(--ok);margin:0 -20px;padding:0 20px}
 .c-del{display:block;background:rgba(255,107,122,.08);box-shadow:inset 3px 0 0 var(--no);margin:0 -20px;padding:0 20px;color:#8a95ad;text-decoration:line-through;text-decoration-color:rgba(255,107,122,.6)}
-.stream{border-top:1px solid var(--line);padding:16px 20px 18px;font:13.5px/1.65 var(--mono);color:var(--ice);min-height:122px}
+.stream{border-top:1px solid var(--line);padding:16px 20px 18px;font:13px/1.65 var(--mono);color:var(--ice);min-height:122px}
 .stream .who{color:var(--dim);font-size:12px;display:block;margin-bottom:6px}
 .caret{display:inline-block;width:8px;height:15px;background:var(--blue-2);vertical-align:-2px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-
-/* ---------- strip ---------- */
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,16,32,.6);position:relative;z-index:1}
-.strip .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
-.strip div{padding:20px 12px;text-align:center;font-size:14px;color:var(--muted);border-left:1px solid var(--line)}
-.strip div:first-child{border-left:0}
-.strip b{display:block;font-family:var(--display);font-size:17px;color:var(--text);font-weight:700;letter-spacing:-.01em}
-@media (max-width:820px){.strip .wrap{grid-template-columns:repeat(2,1fr)}.strip div{border-left:0;border-top:1px solid var(--line)}.strip div:nth-child(-n+2){border-top:0}.strip div:last-child{grid-column:span 2}}
+.side-note{margin:18px 2px 0;font-size:14px;color:var(--muted)}
+.side-note b{color:var(--text);font-weight:600}
+.compat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.compat span{font:500 12px var(--mono);color:var(--muted);border:1px dashed var(--line-2);border-radius:8px;padding:4px 9px}
 
 /* ---------- sections ---------- */
 section{padding:104px 0;position:relative;z-index:1}
@@ -149,54 +152,35 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
 .sub{color:var(--muted);font-size:18px;max-width:680px;margin:0}
 .head{margin-bottom:52px}
 
-/* drop-in */
-.dropin{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
-@media (max-width:980px){.dropin{grid-template-columns:1fr}}
-.tabs{display:flex;gap:4px;padding:10px 10px 0;background:#0a1020;border-bottom:1px solid var(--line)}
-.tabs button{all:unset;cursor:pointer;font:500 13px var(--mono);color:var(--dim);padding:8px 14px;border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;position:relative;top:1px}
-.tabs button[aria-selected="true"]{color:var(--text);background:#050912;border-color:var(--line)}
-.tabs .copy{margin-left:auto;align-self:center;top:-4px;border:1px solid var(--line-2);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--muted)}
-.tabs .copy:hover{color:var(--text)}
-.panel-code[hidden]{display:none}
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.checks .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(61,123,255,.14);color:var(--blue-2)}
-.checks b{display:block;font-weight:600;margin-bottom:2px}
-.checks li > div > span{color:var(--muted);font-size:14.5px}
-.compat{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.compat span{font:500 12.5px var(--mono);color:var(--muted);border:1px dashed var(--line-2);border-radius:8px;padding:5px 10px}
-.models{margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.models div{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px;align-items:center}
-.models div:first-child{border-top:0}
-.models code{font:500 13px var(--mono);color:var(--ice)}
-.models small{color:var(--dim);font-size:12.5px;text-align:right}
-
 /* data path */
-.path{margin-top:8px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--panel),var(--bg-2));padding:28px}
+.path{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--panel),var(--bg-2));padding:28px}
 .path svg{width:100%;height:auto}
 .path-note{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
-.path-note span{display:inline-flex;align-items:center;gap:8px}
+.path-note > span{display:inline-flex;align-items:center;gap:8px}
 .path-note i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .path-mobile{display:none}
-@media (max-width:720px){.path svg{display:none}.path-mobile{display:block}}
+@media (max-width:720px){.path svg{display:none}.path-mobile{display:block}.path{padding:22px}}
 .pm-step{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;position:relative;padding-bottom:18px}
 .pm-step:not(:last-child)::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:linear-gradient(var(--blue),var(--ok))}
 .pm-dot{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(61,123,255,.14);color:var(--blue-2);font:600 13px var(--mono)}
 .pm-step b{display:block}
-.pm-step span{font-size:14px;color:var(--muted)}
+.pm-step div > span{font-size:14px;color:var(--muted)}
 .pm-blocked{margin-top:6px;padding:14px;border:1px dashed rgba(255,107,122,.4);border-radius:12px;font-size:14px;color:var(--muted)}
 .pm-blocked b{color:var(--no)}
 
-/* grid of 4 */
-.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
-@media (max-width:820px){.grid4{grid-template-columns:1fr}}
-.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel),rgba(14,22,40,.5));padding:28px;overflow:hidden;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--line-2);transform:translateY(-2px)}
-.card .num{font:600 12px var(--mono);color:var(--dim);position:absolute;top:24px;right:26px}
-.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(61,123,255,.14);color:var(--blue-2);margin-bottom:18px}
-.card h3{font-family:var(--display);font-size:21px;letter-spacing:-.015em;margin:0 0 10px;line-height:1.25}
-.card p{margin:0;color:var(--muted)}
-.card .tag{display:inline-block;margin-top:16px;font:500 12px var(--mono);color:var(--ok);background:rgba(65,217,155,.1);border-radius:6px;padding:3px 8px}
+/* PIA sheet */
+.pia{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;margin-top:96px}
+@media (max-width:980px){.pia{grid-template-columns:1fr;margin-top:64px}}
+.sheet{border:1px solid var(--line-2);border-radius:18px;background:#f4f6fb;color:#0c1426;padding:26px 26px 22px;box-shadow:0 40px 90px -40px rgba(61,123,255,.5);transform:rotate(-.6deg)}
+.sheet .sh-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid #0c1426;padding-bottom:10px;margin-bottom:6px}
+.sheet .sh-head b{font-family:var(--display);font-size:17px}
+.sheet .sh-head > span{font:500 11px var(--mono);color:#5a6680;white-space:nowrap}
+.sheet dl{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:14px}
+.sheet dt,.sheet dd{padding:10px 0;border-bottom:1px solid #dfe4ee;margin:0}
+.sheet dt{color:#5a6680;padding-right:18px}
+.sheet dd{font-weight:600;text-align:right}
+.sheet dd .y{color:#0f9a63}
+.sheet .sh-foot{font:500 11px var(--mono);color:#7a859c;margin-top:12px}
 
 /* use cases */
 .uses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -209,20 +193,6 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
 .use li{display:flex;gap:8px}
 .use li::before{content:"→";color:var(--blue-2)}
 .use .model{margin-top:16px;font:500 12.5px var(--mono);color:var(--ice)}
-
-/* PIA sheet */
-.pia{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-@media (max-width:980px){.pia{grid-template-columns:1fr}}
-.sheet{border:1px solid var(--line-2);border-radius:18px;background:#f4f6fb;color:#0c1426;padding:26px 26px 22px;box-shadow:0 40px 90px -40px rgba(61,123,255,.5);transform:rotate(-.6deg)}
-.sheet .sh-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #0c1426;padding-bottom:10px;margin-bottom:6px}
-.sheet .sh-head b{font-family:var(--display);font-size:17px}
-.sheet .sh-head > span{font:500 11px var(--mono);color:#5a6680}
-.sheet dl{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:14px}
-.sheet dt,.sheet dd{padding:10px 0;border-bottom:1px solid #dfe4ee;margin:0}
-.sheet dt{color:#5a6680;padding-right:18px}
-.sheet dd{font-weight:600;text-align:right}
-.sheet dd .y{color:#0f9a63}
-.sheet .sh-foot{font:500 11px var(--mono);color:#7a859c;margin-top:12px}
 
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
@@ -240,6 +210,8 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
 .plan li{display:grid;grid-template-columns:20px 1fr;gap:8px;color:var(--text)}
 .plan li svg{width:18px;height:18px;color:var(--ok);margin-top:2px}
 .plan .btn{margin-top:auto;width:100%}
+.anchor{display:flex;align-items:center;gap:14px;margin:0 0 36px;padding:16px 20px;border:1px solid rgba(255,210,122,.3);background:rgba(255,210,122,.06);border-radius:14px;font-size:16px;color:var(--text);max-width:820px}
+.anchor svg{flex:none;color:var(--gold)}
 .foot-notes{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;color:var(--muted)}
 .foot-notes li{display:flex;gap:10px;flex-wrap:wrap}
 .foot-notes .dot{color:var(--dim)}
@@ -253,11 +225,21 @@ summary::after{content:"+";position:absolute;right:4px;top:14px;font:400 24px va
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 20px;color:var(--muted);max-width:720px}
 
-/* final cta */
+/* founder note + final cta */
 .final{text-align:center}
 .final .glow{position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 60%,rgba(61,123,255,.22),transparent 70%);pointer-events:none}
+.note{position:relative;max-width:760px;margin:0 auto 72px;text-align:left;border:1px solid var(--line-2);border-radius:20px;background:var(--panel);padding:36px 36px 30px}
+@media (max-width:640px){.note{padding:26px 22px 22px}}
+.note::before{content:"“";position:absolute;top:-6px;right:26px;font:800 96px/1 var(--display);color:var(--blue);opacity:.5}
+.note .kicker{margin-bottom:16px}
+.note p:not(.kicker){margin:0 0 14px;font-size:17.5px;line-height:1.65;color:var(--text)}
+.note p.lead{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.note .sig{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.note .sig .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--ok));color:#fff;font:700 14px var(--display)}
+.note .sig b{display:block;color:var(--text)}
 .final h2,.final .sub{margin-left:auto;margin-right:auto}
-.final .signup{margin:36px auto 0;text-align:left}
+.final .btn{margin-top:32px}
+.final .micro{margin-top:14px}
 
 footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);font-size:13.5px;position:relative;z-index:1}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
@@ -265,7 +247,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -279,7 +260,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       Sovereign Québec AI <small>POC</small>
     </a>
     <div class="navlinks">
-      <a href="#drop-in"><span data-l="en">OpenAI SDK</span><span data-l="fr">SDK OpenAI</span></a>
       <a href="#sovereignty"><span data-l="en">Sovereignty</span><span data-l="fr">Souveraineté</span></a>
       <a href="#use-cases"><span data-l="en">Use cases</span><span data-l="fr">Cas d’usage</span></a>
       <a href="#pricing"><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a>
@@ -312,49 +292,77 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 
       <div class="signup" id="claim">
         <form class="signup-form" novalidate>
-          <label class="lbl" for="email-1"><span data-l="en">Work email</span><span data-l="fr">Courriel professionnel</span></label>
-          <div class="row">
-            <input id="email-1" type="email" name="email" autocomplete="email" required placeholder="you@yourdomain.ca" data-ph-en="you@yourdomain.ca" data-ph-fr="vous@votredomaine.ca">
-            <button class="btn btn-primary" type="submit"><span data-l="en">Claim 6 Weeks Free →</span><span data-l="fr">Réclamer 6 semaines gratuites →</span></button>
-          </div>
-          <div class="err" role="alert"><span data-l="en">Please enter a valid email address.</span><span data-l="fr">Veuillez entrer une adresse courriel valide.</span></div>
-          <fieldset>
-            <legend><span data-l="en">What are you building? <span>(optional)</span></span><span data-l="fr">Que construisez-vous? <span>(facultatif)</span></span></legend>
-            <div class="opts">
-              <label class="opt"><input type="radio" name="building" value="indie"><span><b><span data-l="en">SaaS Chat / MVP</span><span data-l="fr">Clavardage SaaS / MVP</span></b><em data-l="en">$19/mo</em><em data-l="fr">19 $/mois</em></span></label>
-              <label class="opt"><input type="radio" name="building" value="pro"><span><b><span data-l="en">70B Reasoning / BYO LoRA</span><span data-l="fr">Raisonnement 70B / votre LoRA</span></b><em data-l="en">$49/mo</em><em data-l="fr">49 $/mois</em></span></label>
-              <label class="opt"><input type="radio" name="building" value="exploring"><span><b><span data-l="en">Just exploring</span><span data-l="fr">J’explore</span></b><em data-l="en">free trial</em><em data-l="fr">essai gratuit</em></span></label>
+          <div class="fields">
+            <div>
+              <label class="lbl" for="f-name"><span data-l="en">Name</span><span data-l="fr">Nom</span></label>
+              <input id="f-name" type="text" name="name" autocomplete="name" required maxlength="120" data-ph-en="Jane Tremblay" data-ph-fr="Julie Tremblay" placeholder="Jane Tremblay">
             </div>
-          </fieldset>
-          <div class="micro">
-            <span data-l="en">No credit card. Zero spam. Spot <b class="next-spot">#1</b>/30 locked in as soon as our Québec node opens.</span>
-            <span data-l="fr">Aucune carte de crédit. Zéro pourriel. Place <b class="next-spot">no 1</b>/30 bloquée dès l’ouverture de notre nœud québécois.</span>
+            <div>
+              <label class="lbl" for="f-email"><span data-l="en">Work email</span><span data-l="fr">Courriel professionnel</span></label>
+              <input id="f-email" type="email" name="email" autocomplete="email" required maxlength="200" data-ph-en="you@yourdomain.ca" data-ph-fr="vous@votredomaine.ca" placeholder="you@yourdomain.ca">
+            </div>
+            <div class="full">
+              <label class="lbl" for="f-site"><span data-l="en">Website</span><span data-l="fr">Site web</span> <span class="opt-tag"><span data-l="en">(optional)</span><span data-l="fr">(facultatif)</span></span></label>
+              <input id="f-site" type="text" name="website" inputmode="url" autocomplete="url" maxlength="300" data-ph-en="yourproduct.ca" data-ph-fr="votreproduit.ca" placeholder="yourproduct.ca">
+            </div>
+            <fieldset class="full">
+              <legend><span data-l="en">What are you building?</span><span data-l="fr">Que construisez-vous?</span> <span class="opt-tag"><span data-l="en">(optional)</span><span data-l="fr">(facultatif)</span></span></legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="building" value="saas_chat"><span><b><span data-l="en">SaaS Chat / MVP</span><span data-l="fr">Clavardage SaaS / MVP</span></b><em data-l="en">24B · $19/mo</em><em data-l="fr">24B · 19 $/mois</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="reasoning_70b"><span><b><span data-l="en">70B Reasoning</span><span data-l="fr">Raisonnement 70B</span></b><em data-l="en">Pro · $49/mo</em><em data-l="fr">Pro · 49 $/mois</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="lora"><span><b><span data-l="en">Custom Fine-Tune / BYO LoRA</span><span data-l="fr">Modèle affiné / votre LoRA</span></b><em data-l="en">Pro · $49/mo</em><em data-l="fr">Pro · 49 $/mois</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="exploring"><span><b><span data-l="en">Just exploring</span><span data-l="fr">J’explore</span></b><em data-l="en">free trial</em><em data-l="fr">essai gratuit</em></span></label>
+              </div>
+            </fieldset>
+            <div class="full">
+              <label class="lbl" for="f-details"><span data-l="en">Tell us about your project</span><span data-l="fr">Parlez-nous de votre projet</span> <span class="opt-tag"><span data-l="en">(optional, helps us prioritize)</span><span data-l="fr">(facultatif, nous aide à prioriser)</span></span></label>
+              <textarea id="f-details" name="details" rows="4" maxlength="2000" data-ph-en="What you’re building, expected volume, 24B vs 70B, French quality needs, compliance constraints…" data-ph-fr="Ce que vous construisez, volume prévu, 24B ou 70B, qualité du français, contraintes de conformité…" placeholder="What you’re building, expected volume, 24B vs 70B, French quality needs, compliance constraints…"></textarea>
+            </div>
           </div>
-          <div class="spots" aria-hidden="true">
-            <div class="bar"><i></i></div>
-            <div class="meta"><span data-l="en"><span class="left">30</span> of 30 founding spots left</span><span data-l="fr"><span class="left">30</span> places fondatrices sur 30 restantes</span><span data-l="en">6 wk · $0</span><span data-l="fr">6 sem. · 0 $</span></div>
+          <!-- attribution, filled from the landing URL -->
+          <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_term"><input type="hidden" name="utm_content">
+          <input type="hidden" name="referrer"><input type="hidden" name="landing">
+          <!-- spam trap: humans never see it -->
+          <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+
+          <button class="btn btn-primary submit" type="submit"><span data-l="en">Claim 6 Weeks Free →</span><span data-l="fr">Réclamer 6 semaines gratuites →</span></button>
+          <div class="err err-email" role="alert"><span data-l="en">Please enter your name and a valid email address.</span><span data-l="fr">Veuillez entrer votre nom et une adresse courriel valide.</span></div>
+          <div class="err err-send" role="alert"><span data-l="en">We couldn’t save your spot. Please try again in a moment.</span><span data-l="fr">Nous n’avons pas pu réserver votre place. Réessayez dans un instant.</span></div>
+          <div class="micro">
+            <span data-l="en">No credit card. Zero spam. <b>Limited to the first 30 verified builders.</b></span>
+            <span data-l="fr">Aucune carte de crédit. Zéro pourriel. <b>Limité aux 30 premiers bâtisseurs vérifiés.</b></span>
           </div>
         </form>
-        <div class="confirm" aria-live="polite">
+        <div class="confirm" aria-live="polite" data-v="plain">
           <div class="tick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h3><span data-l="en">You’re on the founding list!</span><span data-l="fr">Vous êtes sur la liste fondatrice!</span></h3>
-          <p data-l="en">Spot <span class="spotnum">#<span class="my-spot">1</span></span> of 30 reserved for 6 weeks free. Reply to our welcome email with your SaaS or LoRA use case for priority onboarding.</p>
-          <p data-l="fr">Place <span class="spotnum">no <span class="my-spot">1</span></span> sur 30 réservée pour 6 semaines gratuites. Répondez à notre courriel de bienvenue avec votre cas d’usage SaaS ou LoRA pour un accueil prioritaire.</p>
+          <div class="v v-spot">
+            <p data-l="en">Spot <span class="spotnum">#<span class="my-spot"></span></span> of 30 reserved for 6 weeks free. Reply to our welcome email with your SaaS or LoRA use case for priority onboarding.</p>
+            <p data-l="fr">Place <span class="spotnum">no <span class="my-spot"></span></span> sur 30 réservée pour 6 semaines gratuites. Répondez à notre courriel de bienvenue avec votre cas d’usage SaaS ou LoRA pour un accueil prioritaire.</p>
+          </div>
+          <div class="v v-plain">
+            <p data-l="en">Your request for one of the 30 founding spots (6 weeks free) is in. Reply to our welcome email with your SaaS or LoRA use case for priority onboarding.</p>
+            <p data-l="fr">Votre demande pour l’une des 30 places fondatrices (6 semaines gratuites) est reçue. Répondez à notre courriel de bienvenue avec votre cas d’usage SaaS ou LoRA pour un accueil prioritaire.</p>
+          </div>
+          <div class="v v-full">
+            <p data-l="en">The 30 founding spots are taken, but you’re on the list for the standard 2-week free trial. Reply to our welcome email with your use case — strong fits still get priority onboarding.</p>
+            <p data-l="fr">Les 30 places fondatrices sont prises, mais vous êtes inscrit pour l’essai gratuit standard de 2 semaines. Répondez à notre courriel de bienvenue avec votre cas d’usage : les meilleurs projets ont quand même un accueil prioritaire.</p>
+          </div>
         </div>
-      </div>
-
-      <div class="chips">
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Montréal bare metal</span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Zero retention</span><span data-l="fr">Zéro conservation</span></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Law 25 · PIPEDA</span><span data-l="fr">Loi 25 · LPRPDE</span></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Billed in CAD</span><span data-l="fr">Facturé en CAD</span></span>
       </div>
     </div>
 
-    <!-- terminal -->
-    <div class="term" aria-label="Code example">
-      <div class="term-head"><i></i><i></i><i></i><span class="tt">app/chat.py</span><span class="loc"><span class="pulse"></span>mtl-1 · QC</span></div>
-<pre><span class="c-k">from</span> openai <span class="c-k">import</span> OpenAI
+    <!-- terminal: SDK tabs + streaming demo -->
+    <div class="hero-side">
+      <div class="term" aria-label="Code example">
+        <div class="term-head"><i></i><i></i><i></i><span class="loc"><span class="pulse"></span>mtl-1 · QC</span></div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="py">Python</button>
+          <button role="tab" aria-selected="false" data-tab="ts">TypeScript</button>
+          <button role="tab" aria-selected="false" data-tab="sh">cURL</button>
+          <button class="copy" type="button"><span data-l="en">Copy</span><span data-l="fr">Copier</span></button>
+        </div>
+<pre class="panel-code" data-panel="py"><span class="c-k">from</span> openai <span class="c-k">import</span> OpenAI
 
 client = <span class="c-f">OpenAI</span>(
 <span class="c-del">    base_url=<span class="c-s">"https://api.openai.com/v1"</span>,</span><span class="c-add">    base_url=<span class="c-s">"https://mtl.sovereign.qc/v1"</span>,  <span class="c-c"># 🇨🇦</span></span>    api_key=os.environ[<span class="c-s">"SQAI_KEY"</span>],
@@ -362,61 +370,10 @@ client = <span class="c-f">OpenAI</span>(
 
 stream = client.chat.completions.<span class="c-f">create</span>(
     model=<span class="c-s">"qc-chat-24b"</span>,
-    messages=[{<span class="c-s">"role"</span>: <span class="c-s">"user"</span>, <span class="c-s">"content"</span>: question}],
+    messages=[{<span class="c-s">"role"</span>: <span class="c-s">"user"</span>, <span class="c-s">"content"</span>: ticket}],
     stream=<span class="c-n">True</span>,
 )</pre>
-      <div class="stream" aria-live="off"><span class="who">▸ qc-chat-24b · Montréal, QC</span><span id="typed"></span><span class="caret"></span></div>
-    </div>
-  </div>
-</header>
-
-<!-- ======================= STRIP ======================= -->
-<div class="strip">
-  <div class="wrap">
-    <div><b>Montréal, QC</b><span data-l="en">bare-metal inference</span><span data-l="fr">inférence sur serveurs dédiés</span></div>
-    <div><b>0 <span data-l="en">bytes</span><span data-l="fr">octet</span></b><span data-l="en">stored after generation</span><span data-l="fr">conservé après génération</span></div>
-    <div><b>1 <span data-l="en">line</span><span data-l="fr">ligne</span></b><span data-l="en">to switch from OpenAI</span><span data-l="fr">pour quitter OpenAI</span></div>
-    <div><b>FR ⇄ EN</b><span data-l="en">bilingual 24B &amp; 70B</span><span data-l="fr">24B et 70B bilingues</span></div>
-    <div><b><span data-l="en">$19 CAD</span><span data-l="fr">19 $ CAD</span></b><span data-l="en">flat, per month</span><span data-l="fr">fixe, par mois</span></div>
-  </div>
-</div>
-
-<!-- ======================= DROP-IN ======================= -->
-<section id="drop-in">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="kicker"><span data-l="en">Drop-in OpenAI SDK compatibility</span><span data-l="fr">Compatible avec le SDK OpenAI</span></p>
-      <h2><span data-l="en">Change one line. Keep your whole stack.</span><span data-l="fr">Changez une ligne. Gardez tout votre code.</span></h2>
-      <p class="sub"><span data-l="en">Same <code>/v1/chat/completions</code> endpoint, same request shape, same streaming. Point your existing OpenAI client at Montréal and ship — no new SDK, no rewrite, no vendor lock-in.</span><span data-l="fr">Même point de terminaison <code>/v1/chat/completions</code>, même format de requête, même diffusion en continu. Pointez votre client OpenAI vers Montréal et livrez : aucun nouveau SDK, aucune réécriture, aucune dépendance.</span></p>
-    </div>
-
-    <div class="dropin">
-      <div class="term reveal">
-        <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="true" data-tab="py">Python</button>
-          <button role="tab" aria-selected="false" data-tab="ts">TypeScript</button>
-          <button role="tab" aria-selected="false" data-tab="sh">cURL</button>
-          <button class="copy" type="button"><span data-l="en">Copy</span><span data-l="fr">Copier</span></button>
-        </div>
-<pre class="panel-code" data-panel="py"><span class="c-c"># pip install openai — the SDK you already use</span>
-<span class="c-k">from</span> openai <span class="c-k">import</span> OpenAI
-
-client = <span class="c-f">OpenAI</span>(
-    base_url=<span class="c-s">"https://mtl.sovereign.qc/v1"</span>,
-    api_key=os.environ[<span class="c-s">"SQAI_KEY"</span>],
-)
-
-resp = client.chat.completions.<span class="c-f">create</span>(
-    model=<span class="c-s">"qc-reason-70b"</span>,
-    messages=[
-        {<span class="c-s">"role"</span>: <span class="c-s">"system"</span>, <span class="c-s">"content"</span>: <span class="c-s">"Réponds en français juridique."</span>},
-        {<span class="c-s">"role"</span>: <span class="c-s">"user"</span>, <span class="c-s">"content"</span>: clause},
-    ],
-    temperature=<span class="c-n">0.2</span>,
-)
-<span class="c-f">print</span>(resp.choices[<span class="c-n">0</span>].message.content)</pre>
-<pre class="panel-code" data-panel="ts" hidden><span class="c-c">// npm i openai — the SDK you already use</span>
-<span class="c-k">import</span> OpenAI <span class="c-k">from</span> <span class="c-s">"openai"</span>;
+<pre class="panel-code" data-panel="ts" hidden><span class="c-k">import</span> OpenAI <span class="c-k">from</span> <span class="c-s">"openai"</span>;
 
 <span class="c-k">const</span> client = <span class="c-k">new</span> <span class="c-f">OpenAI</span>({
   baseURL: <span class="c-s">"https://mtl.sovereign.qc/v1"</span>,
@@ -425,43 +382,23 @@ resp = client.chat.completions.<span class="c-f">create</span>(
 
 <span class="c-k">const</span> stream = <span class="c-k">await</span> client.chat.completions.<span class="c-f">create</span>({
   model: <span class="c-s">"qc-chat-24b"</span>,
-  messages: [{ role: <span class="c-s">"user"</span>, content: message }],
+  messages: [{ role: <span class="c-s">"user"</span>, content: ticket }],
   stream: <span class="c-n">true</span>,
-});
-
-<span class="c-k">for await</span> (<span class="c-k">const</span> chunk <span class="c-k">of</span> stream) {
-  process.stdout.<span class="c-f">write</span>(chunk.choices[<span class="c-n">0</span>]?.delta?.content ?? <span class="c-s">""</span>);
-}</pre>
+});</pre>
 <pre class="panel-code" data-panel="sh" hidden>curl https://mtl.sovereign.qc/v1/chat/completions \
   -H <span class="c-s">"Authorization: Bearer $SQAI_KEY"</span> \
-  -H <span class="c-s">"Content-Type: application/json"</span> \
   -d <span class="c-s">'{
     "model": "qc-chat-24b",
-    "messages": [
-      {"role": "user", "content": "Résume ce dossier en 3 points."}
-    ],
+    "messages": [{"role": "user", "content": "…"}],
     "stream": true
   }'</span></pre>
+        <div class="stream" aria-live="off"><span class="who">▸ qc-chat-24b · Montréal, QC</span><span id="typed"></span><span class="caret"></span></div>
       </div>
-
-      <div class="reveal">
-        <ul class="checks">
-          <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span><div><b><span data-l="en">Swap <code>base_url</code>, done</span><span data-l="fr">Changez <code>base_url</code>, c’est tout</span></b><span data-l="en">Your prompts, parsers, retries and evals keep working.</span><span data-l="fr">Vos invites, analyseurs, relances et évaluations continuent de fonctionner.</span></span></div></li>
-          <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h10M4 12h16M4 18h7"/></svg></span><div><b><span data-l="en">Token streaming over SSE</span><span data-l="fr">Diffusion des jetons par SSE</span></b><span data-l="en">Chat UIs feel instant — the same <code>stream: true</code> you use today.</span><span data-l="fr">Vos interfaces de clavardage restent fluides, avec le même <code>stream: true</code>.</span></span></div></li>
-          <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></span><div><b><span data-l="en">Your LoRA, one model ID</span><span data-l="fr">Votre LoRA, un identifiant de modèle</span></b><span data-l="en">Upload an adapter on Pro and call it like any other model.</span><span data-l="fr">Téléversez un adaptateur avec Pro et appelez-le comme n’importe quel modèle.</span></span></div></li>
-        </ul>
-        <div class="compat">
-          <span>openai-python</span><span>openai-node</span><span>LangChain</span><span>LlamaIndex</span><span>Vercel AI SDK</span><span>LiteLLM</span>
-        </div>
-        <div class="models">
-          <div><code>qc-chat-24b</code><small><span data-l="en">Fast bilingual chat · Indie</span><span data-l="fr">Clavardage bilingue rapide · Indie</span></small></div>
-          <div><code>qc-reason-70b</code><small><span data-l="en">Deep bilingual reasoning · Pro</span><span data-l="fr">Raisonnement bilingue approfondi · Pro</span></small></div>
-          <div><code>lora/&lt;your-adapter&gt;</code><small><span data-l="en">Bring your own LoRA · Pro</span><span data-l="fr">Votre propre LoRA · Pro</span></small></div>
-        </div>
-      </div>
+      <p class="side-note"><span data-l="en"><b>Change one line, keep your stack.</b> Same <code>/v1/chat/completions</code>, same request shape, same streaming — works with the SDKs you already ship:</span><span data-l="fr"><b>Changez une ligne, gardez votre code.</b> Même <code>/v1/chat/completions</code>, même format, même diffusion en continu — avec les SDK que vous utilisez déjà :</span></p>
+      <div class="compat"><span>openai-python</span><span>openai-node</span><span>LangChain</span><span>LlamaIndex</span><span>Vercel AI SDK</span><span>LiteLLM</span></div>
     </div>
   </div>
-</section>
+</header>
 
 <!-- ======================= SOVEREIGNTY ======================= -->
 <section id="sovereignty" style="background:linear-gradient(180deg,transparent,rgba(10,16,32,.7) 20%,rgba(10,16,32,.7) 80%,transparent)">
@@ -469,23 +406,22 @@ resp = client.chat.completions.<span class="c-f">create</span>(
     <div class="head reveal">
       <p class="kicker"><span data-l="en">Why builders switch</span><span data-l="fr">Pourquoi les bâtisseurs changent</span></p>
       <h2><span data-l="en">Every prompt stays in Québec. Here’s the whole path.</span><span data-l="fr">Chaque invite reste au Québec. Voici tout le trajet.</span></h2>
-      <p class="sub"><span data-l="en">No US hyperscaler, no US model vendor, no US edge proxy anywhere between your user and the GPU.</span><span data-l="fr">Aucun infonuagique américain, aucun fournisseur de modèle américain, aucun proxy américain entre votre utilisateur et la machine.</span></p>
+      <p class="sub"><span data-l="en">Canadian-owned and operated. No US hyperscaler, no US model vendor, no US edge proxy anywhere between your user and the GPU — and nothing kept once the answer is sent.</span><span data-l="fr">Propriété et exploitation canadiennes. Aucun infonuagique américain, aucun fournisseur de modèle américain, aucun proxy américain entre votre utilisateur et le GPU — et rien de conservé une fois la réponse envoyée.</span></p>
     </div>
 
-    <div class="path reveal" role="img" aria-label="Data path: your app, encrypted tunnel terminating in Beauharnois QC, inference on Montréal bare metal, response streamed back. US clouds and model vendors are never in the path.">
+    <div class="path reveal" role="img" aria-label="Data path: your app, encrypted tunnel terminating in Beauharnois QC, inference on dedicated Montréal bare-metal GPUs, prompts held only in volatile memory and wiped after the reply. US clouds and model vendors are never in the path.">
       <svg viewBox="0 0 1060 300" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="flow" x1="0" x2="1"><stop offset="0" stop-color="#3d7bff"/><stop offset="1" stop-color="#41d99b"/></linearGradient>
           <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#41d99b"/></marker>
         </defs>
-        <!-- QC boundary -->
         <rect x="250" y="20" width="790" height="200" rx="22" stroke="#41d99b" stroke-opacity=".5" stroke-dasharray="6 6" fill="rgba(65,217,155,.04)"/>
-        <text data-l="en" x="270" y="46" fill="#41d99b" font-family="JetBrains Mono" font-size="12" letter-spacing="1.5">QUÉBEC · CANADIAN JURISDICTION</text><text data-l="fr" x="270" y="46" fill="#41d99b" font-family="JetBrains Mono" font-size="12" letter-spacing="1.5">QUÉBEC · JURIDICTION CANADIENNE</text>
-        <!-- nodes -->
+        <text data-l="en" x="270" y="46" fill="#41d99b" font-family="JetBrains Mono" font-size="12" letter-spacing="1.5">QUÉBEC · CANADIAN JURISDICTION</text>
+        <text data-l="fr" x="270" y="46" fill="#41d99b" font-family="JetBrains Mono" font-size="12" letter-spacing="1.5">QUÉBEC · JURIDICTION CANADIENNE</text>
         <g font-family="Inter" font-size="15" fill="#e9eef8">
           <rect x="20" y="80" width="190" height="84" rx="14" fill="#121c33" stroke="rgba(150,175,220,.3)"/>
           <text data-l="en" x="40" y="114" font-weight="600">Your app</text><text data-l="fr" x="40" y="114" font-weight="600">Votre application</text>
-          <text data-l="en" x="40" y="138" fill="#97a6c2" font-size="13">SaaS · EHR · legal tool</text><text data-l="fr" x="40" y="138" fill="#97a6c2" font-size="13">SaaS · DME · outil juridique</text>
+          <text data-l="en" x="40" y="138" fill="#97a6c2" font-size="13">SaaS · health · legal</text><text data-l="fr" x="40" y="138" fill="#97a6c2" font-size="13">SaaS · santé · juridique</text>
 
           <rect x="300" y="80" width="200" height="84" rx="14" fill="#121c33" stroke="rgba(150,175,220,.3)"/>
           <text data-l="en" x="320" y="114" font-weight="600">Encrypted tunnel</text><text data-l="fr" x="320" y="114" font-weight="600">Tunnel chiffré</text>
@@ -493,31 +429,32 @@ resp = client.chat.completions.<span class="c-f">create</span>(
 
           <rect x="560" y="70" width="230" height="104" rx="14" fill="#13234a" stroke="#3d7bff"/>
           <text data-l="en" x="580" y="104" font-weight="600">Montréal bare metal</text><text data-l="fr" x="580" y="104" font-weight="600">Serveurs dédiés, Montréal</text>
-          <text data-l="en" x="580" y="128" fill="#97a6c2" font-size="13">Apple Silicon · dedicated</text><text data-l="fr" x="580" y="128" fill="#97a6c2" font-size="13">Apple Silicon · dédié</text>
+          <text data-l="en" x="580" y="128" fill="#97a6c2" font-size="13">dedicated bare-metal GPUs</text><text data-l="fr" x="580" y="128" fill="#97a6c2" font-size="13">GPU dédiés, sans virtualisation</text>
           <text x="580" y="150" fill="#7fa8ff" font-size="12" font-family="JetBrains Mono">24B · 70B · LoRA</text>
 
           <rect x="850" y="80" width="170" height="84" rx="14" fill="#121c33" stroke="rgba(150,175,220,.3)"/>
-          <text data-l="en" x="870" y="114" font-weight="600">Unified memory</text><text data-l="fr" x="870" y="114" font-weight="600">Mémoire unifiée</text>
-          <text data-l="en" x="870" y="138" fill="#41d99b" font-size="13">wiped after reply</text><text data-l="fr" x="870" y="138" fill="#41d99b" font-size="13">effacée après réponse</text>
+          <text data-l="en" x="866" y="108" font-weight="600">Volatile memory</text><text data-l="fr" x="866" y="108" font-weight="600">Mémoire volatile</text>
+          <text x="866" y="128" fill="#97a6c2" font-size="12" font-family="JetBrains Mono">RAM / VRAM</text>
+          <text data-l="en" x="866" y="148" fill="#41d99b" font-size="13">wiped after reply</text><text data-l="fr" x="866" y="148" fill="#41d99b" font-size="13">effacée après réponse</text>
         </g>
-        <!-- flows -->
-        <path d="M210 122H292" stroke="url(#flow)" stroke-width="2.5" marker-end="url(#arr)" class="flowline"/>
-        <path d="M500 122H552" stroke="url(#flow)" stroke-width="2.5" marker-end="url(#arr)" class="flowline"/>
-        <path d="M790 122H842" stroke="url(#flow)" stroke-width="2.5" marker-end="url(#arr)" class="flowline"/>
-        <path d="M675 174C675 200 120 200 115 168" stroke="#7fa8ff" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="4 5" class="flowback"/>
-        <text data-l="en" x="330" y="208" fill="#97a6c2" font-family="JetBrains Mono" font-size="11">← streamed tokens back to your users</text><text data-l="fr" x="330" y="208" fill="#97a6c2" font-family="JetBrains Mono" font-size="11">← jetons renvoyés à vos utilisateurs</text>
-        <!-- blocked -->
+        <path d="M210 122H292" stroke="url(#flow)" stroke-width="2.5" marker-end="url(#arr)"/>
+        <path d="M500 122H552" stroke="url(#flow)" stroke-width="2.5" marker-end="url(#arr)"/>
+        <path d="M790 122H842" stroke="url(#flow)" stroke-width="2.5" marker-end="url(#arr)"/>
+        <path d="M675 174C675 200 120 200 115 168" stroke="#7fa8ff" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="4 5"/>
+        <text data-l="en" x="330" y="208" fill="#97a6c2" font-family="JetBrains Mono" font-size="11">← streamed tokens back to your users</text>
+        <text data-l="fr" x="330" y="208" fill="#97a6c2" font-family="JetBrains Mono" font-size="11">← jetons renvoyés à vos utilisateurs</text>
         <g font-family="JetBrains Mono" font-size="12">
           <rect x="250" y="240" width="790" height="46" rx="12" stroke="#ff6b7a" stroke-opacity=".45" stroke-dasharray="4 5"/>
           <text data-l="en" x="272" y="268" fill="#ff6b7a">✕ NEVER IN THE PATH</text><text data-l="fr" x="272" y="268" fill="#ff6b7a">✕ JAMAIS SUR LE TRAJET</text>
-          <text data-l="en" x="440" y="268" fill="#97a6c2">AWS US-East · OpenAI · Anthropic · US edge proxies · US CLOUD Act reach</text><text data-l="fr" x="460" y="268" fill="#97a6c2">AWS US-East · OpenAI · Anthropic · proxys américains · CLOUD Act</text>
+          <text data-l="en" x="440" y="268" fill="#97a6c2">AWS US-East · OpenAI · Anthropic · US edge proxies · US CLOUD Act reach</text>
+          <text data-l="fr" x="460" y="268" fill="#97a6c2">AWS US-East · OpenAI · Anthropic · proxys américains · CLOUD Act</text>
         </g>
       </svg>
       <div class="path-mobile">
-        <div class="pm-step"><span class="pm-dot">1</span><div><b><span data-l="en">Your app</span><span data-l="fr">Votre application</span></b><span data-l="en">SaaS · EHR · legal tool</span><span data-l="fr">SaaS · DME · outil juridique</span></div></div>
+        <div class="pm-step"><span class="pm-dot">1</span><div><b><span data-l="en">Your app</span><span data-l="fr">Votre application</span></b><span data-l="en">SaaS · health · legal</span><span data-l="fr">SaaS · santé · juridique</span></div></div>
         <div class="pm-step"><span class="pm-dot">2</span><div><b><span data-l="en">Encrypted tunnel</span><span data-l="fr">Tunnel chiffré</span></b><span data-l="en">terminates in Beauharnois, QC</span><span data-l="fr">aboutit à Beauharnois (QC)</span></div></div>
-        <div class="pm-step"><span class="pm-dot">3</span><div><b><span data-l="en">Montréal bare metal</span><span data-l="fr">Serveurs dédiés à Montréal</span></b><span>Apple Silicon · 24B · 70B · LoRA</span></div></div>
-        <div class="pm-step"><span class="pm-dot">4</span><div><b><span data-l="en">Unified memory, wiped after reply</span><span data-l="fr">Mémoire unifiée, effacée après la réponse</span></b><span data-l="en">tokens stream back to your users</span><span data-l="fr">les jetons reviennent à vos utilisateurs</span></div></div>
+        <div class="pm-step"><span class="pm-dot">3</span><div><b><span data-l="en">Dedicated Montréal bare-metal GPUs</span><span data-l="fr">GPU dédiés à Montréal</span></b><span>24B · 70B · LoRA</span></div></div>
+        <div class="pm-step"><span class="pm-dot">4</span><div><b><span data-l="en">Volatile memory (RAM/VRAM), wiped after reply</span><span data-l="fr">Mémoire volatile (RAM/VRAM), effacée après la réponse</span></b><span data-l="en">tokens stream back to your users</span><span data-l="fr">les jetons reviennent à vos utilisateurs</span></div></div>
         <div class="pm-blocked"><b>✕ <span data-l="en">Never in the path:</span><span data-l="fr">Jamais sur le trajet :</span></b> AWS US-East · OpenAI · Anthropic · <span data-l="en">US edge proxies</span><span data-l="fr">proxys américains</span></div>
       </div>
       <div class="path-note">
@@ -527,35 +464,28 @@ resp = client.chat.completions.<span class="c-f">create</span>(
       </div>
     </div>
 
-    <div class="grid4">
-      <article class="card reveal">
-        <span class="num">01</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
-        <h3><span data-l="en">Physical hardware in Canada (Montréal, QC)</span><span data-l="fr">Matériel physique au Canada (Montréal, QC)</span></h3>
-        <p><span data-l="en">Inference runs on dedicated bare-metal Apple Silicon in Montréal, fronted by an encrypted tunnel terminating in Beauharnois, QC.</span><span data-l="fr">L’inférence tourne sur des serveurs Apple Silicon dédiés à Montréal, derrière un tunnel chiffré qui aboutit à Beauharnois (QC).</span></p>
-        <span class="tag">mtl-1 · beauharnois-edge</span>
-      </article>
-      <article class="card reveal">
-        <span class="num">02</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.4 8.6-8 9.9C7.4 20.6 4 17 4 12V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3><span data-l="en">100% Canadian jurisdiction — zero US CLOUD Act</span><span data-l="fr">100 % juridiction canadienne — aucun CLOUD Act américain</span></h3>
-        <p><span data-l="en">Canadian-owned and operated. Your users’ prompts never touch AWS US-East, OpenAI, Anthropic, or US edge proxies.</span><span data-l="fr">Propriété et exploitation canadiennes. Les invites de vos utilisateurs ne touchent jamais AWS US-East, OpenAI, Anthropic ni aucun proxy américain.</span></p>
-        <span class="tag"><span data-l="en">Canadian-owned &amp; operated</span><span data-l="fr">Propriété canadienne</span></span>
-      </article>
-      <article class="card reveal">
-        <span class="num">03</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div>
-        <h3><span data-l="en">Strict zero-retention policy</span><span data-l="fr">Politique stricte de zéro conservation</span></h3>
-        <p><span data-l="en">Prompts and completions live only in unified memory during generation and are discarded immediately — never logged, never stored, never trained on.</span><span data-l="fr">Les invites et les réponses n’existent qu’en mémoire unifiée pendant la génération, puis sont effacées aussitôt : jamais journalisées, jamais stockées, jamais utilisées pour l’entraînement.</span></p>
-        <span class="tag"><span data-l="en">no logs · no storage · no training</span><span data-l="fr">aucun journal · aucun stockage · aucun entraînement</span></span>
-      </article>
-      <article class="card reveal">
-        <span class="num">04</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg></div>
-        <h3><span data-l="en">Law 25 &amp; PIPEDA ready out of the box</span><span data-l="fr">Prêt pour la Loi 25 et la LPRPDE dès le départ</span></h3>
-        <p><span data-l="en">Eliminate cross-border data transfer headaches and simplify your Privacy Impact Assessments (PIAs) from day one.</span><span data-l="fr">Éliminez les casse-têtes des transferts transfrontaliers et simplifiez vos évaluations des facteurs relatifs à la vie privée (EFVP) dès le premier jour.</span></p>
-        <span class="tag"><span data-l="en">simpler PIA · no cross-border transfer</span><span data-l="fr">EFVP simplifiée · aucun transfert hors Québec</span></span>
-      </article>
+    <div class="pia">
+      <div class="reveal">
+        <p class="kicker"><span data-l="en">For the AI architect</span><span data-l="fr">Pour l’architecte IA</span></p>
+        <h2><span data-l="en">The PIA section you can fill in five minutes.</span><span data-l="fr">La section d’EFVP que vous remplissez en cinq minutes.</span></h2>
+        <p class="sub"><span data-l="en">When compliance asks “where does the AI send our data?”, the answer fits on one card — no cross-border transfer to assess under Law 25 or PIPEDA. Founding members get it as a signed one-pager for their PIA file.</span><span data-l="fr">Quand la conformité demande « où l’IA envoie-t-elle nos données? », la réponse tient sur une fiche — aucun transfert hors Québec à évaluer sous la Loi 25 ou la LPRPDE. Les membres fondateurs la reçoivent en version signée pour leur dossier d’EFVP.</span></p>
+        <p style="margin-top:28px"><a class="btn btn-ghost" href="#claim"><span data-l="en">Get the founding one-pager →</span><span data-l="fr">Obtenir la fiche fondatrice →</span></a></p>
+      </div>
+      <div class="sheet reveal" aria-label="Data processing summary">
+        <div class="sh-head"><b><span data-l="en">AI sub-processor summary</span><span data-l="fr">Sommaire du sous-traitant IA</span></b><span>v0.1 · POC</span></div>
+        <dl>
+          <dt><span data-l="en">Processing location</span><span data-l="fr">Lieu du traitement</span></dt><dd>Montréal, QC</dd>
+          <dt><span data-l="en">Hardware</span><span data-l="fr">Matériel</span></dt><dd><span data-l="en">Dedicated bare-metal GPUs</span><span data-l="fr">GPU dédiés</span></dd>
+          <dt><span data-l="en">Network edge</span><span data-l="fr">Point d’entrée réseau</span></dt><dd>Beauharnois, QC</dd>
+          <dt><span data-l="en">Transfer outside Québec</span><span data-l="fr">Transfert hors Québec</span></dt><dd><span class="y"><span data-l="en">None</span><span data-l="fr">Aucun</span></span></dd>
+          <dt><span data-l="en">US sub-processors</span><span data-l="fr">Sous-traitants américains</span></dt><dd><span class="y"><span data-l="en">None</span><span data-l="fr">Aucun</span></span></dd>
+          <dt><span data-l="en">Prompt / output storage</span><span data-l="fr">Stockage invites / réponses</span></dt><dd><span class="y"><span data-l="en">Volatile memory only (RAM/VRAM)</span><span data-l="fr">Mémoire volatile seulement (RAM/VRAM)</span></span></dd>
+          <dt><span data-l="en">Retention after generation</span><span data-l="fr">Conservation après génération</span></dt><dd><span class="y"><span data-l="en">None — never logged</span><span data-l="fr">Aucune — jamais journalisé</span></span></dd>
+          <dt><span data-l="en">Used for training</span><span data-l="fr">Utilisé pour l’entraînement</span></dt><dd><span class="y"><span data-l="en">Never</span><span data-l="fr">Jamais</span></span></dd>
+          <dt><span data-l="en">Governing law</span><span data-l="fr">Droit applicable</span></dt><dd>Québec · Canada</dd>
+        </dl>
+        <div class="sh-foot">Law 25 · PIPEDA / LPRPDE</div>
+      </div>
     </div>
   </div>
 </section>
@@ -580,64 +510,40 @@ resp = client.chat.completions.<span class="c-f">create</span>(
         <div class="model">→ qc-chat-24b</div>
       </article>
       <article class="use reveal">
-        <div class="who">Healthtech</div>
-        <h3><span data-l="en">Patient data that never leaves the province.</span><span data-l="fr">Des données patients qui ne quittent jamais la province.</span></h3>
-        <p><span data-l="en">Intake triage chat, clinical note summaries, discharge instructions in plain French — without a US sub-processor in your PIA.</span><span data-l="fr">Clavardage de triage à l’accueil, résumés de notes cliniques, consignes de congé en français clair — sans sous-traitant américain dans votre EFVP.</span></p>
+        <div class="who"><span data-l="en">Healthtech · privacy-first AI &amp; evaluations</span><span data-l="fr">Santé · IA et évaluations axées sur la vie privée</span></div>
+        <h3><span data-l="en">Evaluate open models without a US sub-processor.</span><span data-l="fr">Évaluez des modèles ouverts sans sous-traitant américain.</span></h3>
+        <p><span data-l="en">Benchmark 24B and 70B on your own French and English test sets, prototype internal tools, and compare against your current vendor — while your data stays in Québec and out of anyone’s logs.</span><span data-l="fr">Comparez le 24B et le 70B sur vos propres jeux de tests en français et en anglais, prototypez vos outils internes et mesurez-les face à votre fournisseur actuel — pendant que vos données restent au Québec, hors de tout journal.</span></p>
         <ul>
-          <li><span data-l="en">PHI held only in memory, then wiped</span><span data-l="fr">Renseignements de santé en mémoire seulement, puis effacés</span></li>
-          <li><span data-l="en">No cross-border transfer to assess</span><span data-l="fr">Aucun transfert hors Québec à évaluer</span></li>
-          <li><span data-l="en">Fine-tune your vocabulary with a LoRA</span><span data-l="fr">Adaptez votre vocabulaire avec une LoRA</span></li>
+          <li><span data-l="en">Run your eval suite through the same OpenAI client</span><span data-l="fr">Lancez vos évaluations avec le même client OpenAI</span></li>
+          <li><span data-l="en">Nothing logged, nothing trained on</span><span data-l="fr">Rien de journalisé, rien d’entraîné</span></li>
+          <li><span data-l="en">A one-page answer for your PIA</span><span data-l="fr">Une fiche toute prête pour votre EFVP</span></li>
         </ul>
-        <div class="model">→ qc-chat-24b · lora/clinical-fr</div>
+        <div class="model">→ qc-chat-24b · qc-reason-70b</div>
       </article>
       <article class="use reveal">
-        <div class="who">Lawtech</div>
-        <h3><span data-l="en">Reason over contracts in both official languages.</span><span data-l="fr">Raisonnez sur des contrats dans les deux langues officielles.</span></h3>
-        <p><span data-l="en">Clause review, Civil Code research, bilingual drafting — 70B reasoning where privilege and confidentiality stay under Canadian law.</span><span data-l="fr">Révision de clauses, recherche en droit civil, rédaction bilingue — un raisonnement 70B où le secret professionnel reste sous la loi canadienne.</span></p>
+        <div class="who"><span data-l="en">Lawtech · privacy-first AI &amp; evaluations</span><span data-l="fr">Droit · IA et évaluations axées sur la vie privée</span></div>
+        <h3><span data-l="en">Test 70B reasoning on bilingual documents, in Canada.</span><span data-l="fr">Testez le raisonnement 70B sur des documents bilingues, au Canada.</span></h3>
+        <p><span data-l="en">Measure how a 70B model handles your French and English material, try a firm-tuned LoRA, and build internal research prototypes — confidentiality stays under Canadian law.</span><span data-l="fr">Mesurez comment un modèle 70B traite vos documents en français et en anglais, essayez une LoRA adaptée à votre cabinet et bâtissez des prototypes de recherche internes — la confidentialité reste sous la loi canadienne.</span></p>
         <ul>
           <li><span data-l="en">Dedicated 70B stream on Pro</span><span data-l="fr">Flux 70B dédié avec Pro</span></li>
-          <li><span data-l="en">Bring your own firm-tuned LoRA</span><span data-l="fr">Apportez votre LoRA adaptée à votre cabinet</span></li>
-          <li><span data-l="en">Nothing logged, nothing trained on</span><span data-l="fr">Rien de journalisé, rien d’entraîné</span></li>
+          <li><span data-l="en">Bring your own fine-tuned LoRA</span><span data-l="fr">Apportez votre propre LoRA affinée</span></li>
+          <li><span data-l="en">No cross-border transfer to assess</span><span data-l="fr">Aucun transfert hors Québec à évaluer</span></li>
         </ul>
-        <div class="model">→ qc-reason-70b</div>
+        <div class="model">→ qc-reason-70b · lora/&lt;your-adapter&gt;</div>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= PIA CHEAT SHEET ======================= -->
-<section style="padding-top:24px">
-  <div class="wrap pia">
-    <div class="reveal">
-      <p class="kicker"><span data-l="en">For the AI architect</span><span data-l="fr">Pour l’architecte IA</span></p>
-      <h2><span data-l="en">The PIA section you can fill in five minutes.</span><span data-l="fr">La section d’EFVP que vous remplissez en cinq minutes.</span></h2>
-      <p class="sub"><span data-l="en">When compliance asks “where does the AI send our data?”, the answer fits on one card. Founding members get this as a signed one-pager for their PIA file.</span><span data-l="fr">Quand la conformité demande « où l’IA envoie-t-elle nos données? », la réponse tient sur une fiche. Les membres fondateurs la reçoivent en version signée pour leur dossier d’EFVP.</span></p>
-      <p style="margin-top:28px"><a class="btn btn-ghost" href="#claim"><span data-l="en">Get the founding one-pager →</span><span data-l="fr">Obtenir la fiche fondatrice →</span></a></p>
-    </div>
-    <div class="sheet reveal" aria-label="Data processing summary">
-      <div class="sh-head"><b><span data-l="en">AI sub-processor summary</span><span data-l="fr">Sommaire du sous-traitant IA</span></b><span>v0.1 · POC</span></div>
-      <dl>
-        <dt><span data-l="en">Processing location</span><span data-l="fr">Lieu du traitement</span></dt><dd>Montréal, QC</dd>
-        <dt><span data-l="en">Network edge</span><span data-l="fr">Point d’entrée réseau</span></dt><dd>Beauharnois, QC</dd>
-        <dt><span data-l="en">Transfer outside Québec</span><span data-l="fr">Transfert hors Québec</span></dt><dd><span class="y"><span data-l="en">None</span><span data-l="fr">Aucun</span></span></dd>
-        <dt><span data-l="en">US sub-processors</span><span data-l="fr">Sous-traitants américains</span></dt><dd><span class="y"><span data-l="en">None</span><span data-l="fr">Aucun</span></span></dd>
-        <dt><span data-l="en">Prompt / output retention</span><span data-l="fr">Conservation invites / réponses</span></dt><dd><span class="y"><span data-l="en">0 s after generation</span><span data-l="fr">0 s après génération</span></span></dd>
-        <dt><span data-l="en">Used for training</span><span data-l="fr">Utilisé pour l’entraînement</span></dt><dd><span class="y"><span data-l="en">Never</span><span data-l="fr">Jamais</span></span></dd>
-        <dt><span data-l="en">Governing law</span><span data-l="fr">Droit applicable</span></dt><dd>Québec · Canada</dd>
-      </dl>
-      <div class="sh-foot">Law 25 · PIPEDA / LPRPDE</div>
     </div>
   </div>
 </section>
 
 <!-- ======================= PRICING ======================= -->
-<section id="pricing">
+<section id="pricing" style="padding-top:40px">
   <div class="wrap">
-    <div class="head reveal">
+    <div class="head reveal" style="margin-bottom:28px">
       <p class="kicker"><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></p>
       <h2><span data-l="en">Flat monthly pricing. In Canadian dollars.</span><span data-l="fr">Forfait mensuel fixe. En dollars canadiens.</span></h2>
       <p class="sub"><span data-l="en">No per-token meter, no USD exchange fees, no surprise invoice after a good launch day.</span><span data-l="fr">Aucun compteur par jeton, aucuns frais de change en USD, aucune facture surprise après une bonne journée de lancement.</span></p>
     </div>
+    <p class="anchor reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span><span data-l="en">Cheaper than Claude Sonnet or Grok — and cheaper than a single hour of Law 25 legal review.</span><span data-l="fr">Moins cher que Claude Sonnet ou Grok — et moins cher qu’une seule heure de révision juridique Loi 25.</span></span></p>
     <div class="plans">
       <article class="plan reveal">
         <h3><span data-l="en">Free Trial</span><span data-l="fr">Essai gratuit</span></h3>
@@ -658,11 +564,11 @@ resp = client.chat.completions.<span class="c-f">create</span>(
         <div class="price"><b><span data-l="en">$19</span><span data-l="fr">19 $</span></b><span><span data-l="en">CAD / mo</span><span data-l="fr">CAD / mois</span></span></div>
         <div class="price-note"></div>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Fast 24B/26B bilingual chat on Apple Silicon</span><span data-l="fr">Clavardage bilingue rapide 24B/26B sur Apple Silicon</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Fast 24B/26B bilingual chat on dedicated Montréal bare-metal GPUs</span><span data-l="fr">Clavardage bilingue rapide 24B/26B sur GPU dédiés à Montréal</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Up to 2 concurrent streams</span><span data-l="fr">Jusqu’à 2 flux simultanés</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Fair-use monthly volume — no surprise overages</span><span data-l="fr">Volume mensuel raisonnable — aucun dépassement surprise</span></li>
         </ul>
-        <a class="btn btn-primary" href="#claim" data-pick="indie"><span data-l="en">Start free, then $19 →</span><span data-l="fr">Commencer gratuitement →</span></a>
+        <a class="btn btn-primary" href="#claim" data-pick="saas_chat"><span data-l="en">Start free, then $19 →</span><span data-l="fr">Commencer gratuitement →</span></a>
       </article>
       <article class="plan reveal">
         <h3>Pro &amp; Custom</h3>
@@ -674,7 +580,7 @@ resp = client.chat.completions.<span class="c-f">create</span>(
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">1 dedicated concurrent stream</span><span data-l="fr">1 flux simultané dédié</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Priority onboarding</span><span data-l="fr">Accueil prioritaire</span></li>
         </ul>
-        <a class="btn btn-ghost" href="#claim" data-pick="pro"><span data-l="en">Start free, then $49 →</span><span data-l="fr">Commencer gratuitement →</span></a>
+        <a class="btn btn-ghost" href="#claim" data-pick="reasoning_70b"><span data-l="en">Start free, then $49 →</span><span data-l="fr">Commencer gratuitement →</span></a>
       </article>
     </div>
     <ul class="foot-notes">
@@ -702,11 +608,11 @@ resp = client.chat.completions.<span class="c-f">create</span>(
       </details>
       <details>
         <summary><span data-l="en">Do you log or keep my prompts?</span><span data-l="fr">Conservez-vous mes invites?</span></summary>
-        <p><span data-l="en">No. Prompts and completions exist only in memory while the answer is generated, then they are discarded. Nothing is written to disk, logged, or used for training.</span><span data-l="fr">Non. Les invites et les réponses n’existent qu’en mémoire pendant la génération, puis elles sont effacées. Rien n’est écrit sur disque, journalisé ni utilisé pour l’entraînement.</span></p>
+        <p><span data-l="en">No. Prompts and completions exist only in volatile memory (RAM/VRAM) while the answer is generated, then they are discarded. Nothing is written to disk, logged, or used for training.</span><span data-l="fr">Non. Les invites et les réponses n’existent qu’en mémoire volatile (RAM/VRAM) pendant la génération, puis elles sont effacées. Rien n’est écrit sur disque, journalisé ni utilisé pour l’entraînement.</span></p>
       </details>
       <details>
-        <summary><span data-l="en">How does bring-your-own LoRA work?</span><span data-l="fr">Comment fonctionne l’apport de votre propre LoRA?</span></summary>
-        <p><span data-l="en">On Pro, you send us an adapter trained on a supported base model. We load it on the Montréal node and give you a model ID to call through the same API.</span><span data-l="fr">Avec Pro, vous nous envoyez un adaptateur entraîné sur un modèle de base pris en charge. Nous le chargeons sur le nœud de Montréal et vous donnons un identifiant de modèle à appeler par la même API.</span></p>
+        <summary><span data-l="en">How does a custom fine-tune / bring-your-own LoRA work?</span><span data-l="fr">Comment fonctionne un modèle affiné / votre propre LoRA?</span></summary>
+        <p><span data-l="en">On Pro, you send us an adapter trained on a supported base model. We load it on the Montréal GPUs and give you a model ID to call through the same API.</span><span data-l="fr">Avec Pro, vous nous envoyez un adaptateur entraîné sur un modèle de base pris en charge. Nous le chargeons sur les GPU de Montréal et vous donnons un identifiant de modèle à appeler par la même API.</span></p>
       </details>
       <details>
         <summary><span data-l="en">Is there an SLA?</span><span data-l="fr">Y a-t-il une entente de niveau de service?</span></summary>
@@ -720,41 +626,23 @@ resp = client.chat.completions.<span class="c-f">create</span>(
   </div>
 </section>
 
-<!-- ======================= FINAL CTA ======================= -->
+<!-- ======================= FOUNDER NOTE + FINAL CTA ======================= -->
 <section class="final">
   <div class="glow"></div>
   <div class="wrap" style="position:relative">
+    <figure class="note reveal">
+      <p class="kicker"><span data-l="en">A note from the founder</span><span data-l="fr">Un mot du fondateur</span></p>
+      <p class="lead"><span data-l="en">Built by a Montréal software architect for Canadian indie hackers and micro-SaaS founders.</span><span data-l="fr">Conçu par un architecte logiciel de Montréal pour les indie hackers et fondateurs de micro-SaaS canadiens.</span></p>
+      <p><span data-l="en">Enterprise sovereign clouds charge $30k+ minimums, while US APIs trigger Law 25 headaches and surprise USD bills. We’re starting with bare-metal Québec inference at indie prices — with a long-term roadmap toward commercial Canadian datacenter scale for regulated healthcare and enterprise AI.</span><span data-l="fr">Les clouds souverains d’entreprise exigent des minimums de 30 000 $ et plus, tandis que les API américaines amènent des maux de tête liés à la Loi 25 et des factures surprises en USD. Nous commençons avec de l’inférence sur serveurs dédiés au Québec à prix d’indé — avec une feuille de route vers l’échelle d’un centre de données commercial canadien pour la santé réglementée et l’IA d’entreprise.</span></p>
+      <p><span data-l="en">Join the first 30 builders to lock in 6 weeks free.</span><span data-l="fr">Joignez-vous aux 30 premiers bâtisseurs pour obtenir 6 semaines gratuites.</span></p>
+      <figcaption class="sig"><span class="av">QC</span><span><b><span data-l="en">Founder, Sovereign Québec AI</span><span data-l="fr">Fondateur, Sovereign Québec AI</span></b>Montréal, QC</span></figcaption>
+    </figure>
+
     <p class="kicker reveal"><span data-l="en">30 founding spots</span><span data-l="fr">30 places fondatrices</span></p>
     <h2 class="reveal"><span data-l="en">Keep your users’ words in Québec.</span><span data-l="fr">Gardez les mots de vos utilisateurs au Québec.</span></h2>
     <p class="sub reveal"><span data-l="en">Six weeks free for the first 30 builders. Your spot is locked in the moment the Montréal node opens.</span><span data-l="fr">Six semaines gratuites pour les 30 premiers bâtisseurs. Votre place est bloquée dès l’ouverture du nœud de Montréal.</span></p>
-    <div class="signup reveal">
-      <form class="signup-form" novalidate>
-        <label class="lbl" for="email-2"><span data-l="en">Work email</span><span data-l="fr">Courriel professionnel</span></label>
-        <div class="row">
-          <input id="email-2" type="email" name="email" autocomplete="email" required placeholder="you@yourdomain.ca" data-ph-en="you@yourdomain.ca" data-ph-fr="vous@votredomaine.ca">
-          <button class="btn btn-primary" type="submit"><span data-l="en">Claim 6 Weeks Free →</span><span data-l="fr">Réclamer 6 semaines gratuites →</span></button>
-        </div>
-        <div class="err" role="alert"><span data-l="en">Please enter a valid email address.</span><span data-l="fr">Veuillez entrer une adresse courriel valide.</span></div>
-        <fieldset>
-          <legend><span data-l="en">What are you building? <span>(optional)</span></span><span data-l="fr">Que construisez-vous? <span>(facultatif)</span></span></legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="building" value="indie"><span><b><span data-l="en">SaaS Chat / MVP</span><span data-l="fr">Clavardage SaaS / MVP</span></b><em data-l="en">$19/mo</em><em data-l="fr">19 $/mois</em></span></label>
-            <label class="opt"><input type="radio" name="building" value="pro"><span><b><span data-l="en">70B Reasoning / BYO LoRA</span><span data-l="fr">Raisonnement 70B / votre LoRA</span></b><em data-l="en">$49/mo</em><em data-l="fr">49 $/mois</em></span></label>
-            <label class="opt"><input type="radio" name="building" value="exploring"><span><b><span data-l="en">Just exploring</span><span data-l="fr">J’explore</span></b><em data-l="en">free trial</em><em data-l="fr">essai gratuit</em></span></label>
-          </div>
-        </fieldset>
-        <div class="micro">
-          <span data-l="en">No credit card. Zero spam. Spot <b class="next-spot">#1</b>/30 locked in as soon as our Québec node opens.</span>
-          <span data-l="fr">Aucune carte de crédit. Zéro pourriel. Place <b class="next-spot">no 1</b>/30 bloquée dès l’ouverture de notre nœud québécois.</span>
-        </div>
-      </form>
-      <div class="confirm" aria-live="polite">
-        <div class="tick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-        <h3><span data-l="en">You’re on the founding list!</span><span data-l="fr">Vous êtes sur la liste fondatrice!</span></h3>
-        <p data-l="en">Spot <span class="spotnum">#<span class="my-spot">1</span></span> of 30 reserved for 6 weeks free. Reply to our welcome email with your SaaS or LoRA use case for priority onboarding.</p>
-        <p data-l="fr">Place <span class="spotnum">no <span class="my-spot">1</span></span> sur 30 réservée pour 6 semaines gratuites. Répondez à notre courriel de bienvenue avec votre cas d’usage SaaS ou LoRA pour un accueil prioritaire.</p>
-      </div>
-    </div>
+    <a class="btn btn-primary btn-lg reveal" href="#claim"><span data-l="en">Claim 6 Weeks Free →</span><span data-l="fr">Réclamer 6 semaines gratuites →</span></a>
+    <div class="micro reveal"><span data-l="en">No credit card. Zero spam. Limited to the first 30 verified builders.</span><span data-l="fr">Aucune carte de crédit. Zéro pourriel. Limité aux 30 premiers bâtisseurs vérifiés.</span></div>
   </div>
 </section>
 
@@ -766,18 +654,17 @@ resp = client.chat.completions.<span class="c-f">create</span>(
 </footer>
 
 <script>
-/* ---- Config: wire these when a backend exists ---- */
+/* ---- Config ---- */
 const CONFIG = {
-  totalSpots: 30,
-  spotsTaken: 0,          // replace with the real count from the waitlist backend
-  endpoint: ""            // POST {email, building, lang}; empty = demo mode (no request sent)
+  // Google Apps Script web app URL (see backend/README.md). Empty = demo mode: nothing is sent.
+  endpoint: ""
 };
 
 /* ---- Language ---- */
 const root = document.documentElement;
 function setLang(l){
   root.dataset.lang = l; root.lang = l === "fr" ? "fr-CA" : "en-CA";
-  document.querySelectorAll("[data-ph-en]").forEach(i => i.placeholder = i.dataset["ph" + (l === "fr" ? "Fr" : "En")]);
+  document.querySelectorAll("[data-ph-en]").forEach(i => i.placeholder = i.dataset[l === "fr" ? "phFr" : "phEn"]);
   try { localStorage.setItem("sqai-lang", l); } catch (e) {}
   const u = new URL(location); u.searchParams.set("lang", l); history.replaceState(null, "", u);
 }
@@ -789,40 +676,71 @@ function setLang(l){
 })();
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { setLang(b.dataset.set); typeStart(); }));
 
-/* ---- Spots ---- */
-function renderSpots(){
-  const next = Math.min(CONFIG.spotsTaken + 1, CONFIG.totalSpots);
-  document.querySelectorAll(".next-spot").forEach(e => e.textContent = (e.closest("[data-l=fr]") ? "no " : "#") + next);
-  document.querySelectorAll(".spots .left").forEach(e => e.textContent = CONFIG.totalSpots - CONFIG.spotsTaken);
-  document.querySelectorAll(".spots .bar i").forEach(e => e.style.width = Math.max(4, CONFIG.spotsTaken / CONFIG.totalSpots * 100) + "%");
+/* ---- Attribution: a new UTM-tagged visit replaces the saved one; referrer + landing kept from first visit ---- */
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+function attribution(){
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem("sqai-attr") || "{}"); } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  if (UTM_KEYS.some(k => q.get(k))) {
+    UTM_KEYS.forEach(k => { delete saved[k]; if (q.get(k)) saved[k] = q.get(k).slice(0, 200); });
+  }
+  if (!saved.referrer && document.referrer && !document.referrer.startsWith(location.origin)) saved.referrer = document.referrer.slice(0, 500);
+  if (!saved.landing) saved.landing = (location.pathname + location.search).slice(0, 500);
+  try { localStorage.setItem("sqai-attr", JSON.stringify(saved)); } catch (e) {}
+  return saved;
 }
-renderSpots();
-
-/* ---- Forms (two copies share state) ---- */
-document.querySelectorAll(".signup-form").forEach(form => {
-  form.addEventListener("submit", async ev => {
-    ev.preventDefault();
-    const email = form.email.value.trim();
-    const err = form.querySelector(".err");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.style.display = "block"; form.email.focus(); return; }
-    err.style.display = "none";
-    const building = (form.querySelector("input[name=building]:checked") || {}).value || null;
-    if (CONFIG.endpoint) {
-      try { await fetch(CONFIG.endpoint, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({email, building, lang: root.dataset.lang})}); } catch (e) {}
-    }
-    const spot = Math.min(CONFIG.spotsTaken + 1, CONFIG.totalSpots);
-    document.querySelectorAll(".my-spot").forEach(e => e.textContent = spot);
-    document.querySelectorAll(".signup").forEach(s => s.classList.add("done"));
-    form.closest(".signup").scrollIntoView({behavior: "smooth", block: "center"});
-  });
-  form.email.addEventListener("input", () => form.querySelector(".err").style.display = "none");
+const ATTR = attribution();
+document.querySelectorAll(".signup-form").forEach(f => {
+  [...UTM_KEYS, "referrer", "landing"].forEach(k => { if (f.elements[k] && ATTR[k]) f.elements[k].value = ATTR[k]; });
 });
 
-/* ---- Pricing buttons preselect the plan in the hero form ---- */
+/* ---- Signup ---- */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+document.querySelectorAll(".signup-form").forEach(form => {
+  const box = form.closest(".signup");
+  const btn = form.querySelector(".submit");
+  const el = n => form.elements[n];
+  const show = (sel, on) => form.querySelector(sel).style.display = on ? "block" : "none";
+
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    show(".err-email", false); show(".err-send", false);
+    const name = el("name").value.trim(), email = el("email").value.trim();
+    el("name").classList.toggle("bad", !name);
+    el("email").classList.toggle("bad", !EMAIL_RE.test(email));
+    if (!name || !EMAIL_RE.test(email)) { show(".err-email", true); (name ? el("email") : el("name")).focus(); return; }
+
+    const data = Object.fromEntries(new FormData(form));
+    data.building = data.building || "";
+    data.lang = root.dataset.lang;
+
+    let v = "plain";
+    if (CONFIG.endpoint) {
+      btn.disabled = true;
+      try {
+        // no Content-Type header = text/plain "simple" request, so Apps Script needs no CORS preflight
+        const res = await fetch(CONFIG.endpoint, {method: "POST", body: JSON.stringify(data)});
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || "failed");
+        if (out.spot) { box.querySelectorAll(".my-spot").forEach(e => e.textContent = out.spot); v = "spot"; }
+        else if (out.full) v = "full";
+      } catch (e) {
+        btn.disabled = false; show(".err-send", true); return;
+      }
+    }
+    box.querySelector(".confirm").dataset.v = v;
+    box.classList.add("done");
+    box.scrollIntoView({behavior: "smooth", block: "center"});
+  });
+  form.querySelectorAll("input,textarea").forEach(i => i.addEventListener("input", () => i.classList.remove("bad")));
+});
+
+/* ---- Pricing buttons preselect the matching option ---- */
 document.querySelectorAll("[data-pick]").forEach(a => a.addEventListener("click", () => {
   const r = document.querySelector('#claim input[name=building][value="' + a.dataset.pick + '"]');
   if (r) r.checked = true;
-  setTimeout(() => { const i = document.getElementById("email-1"); if (i) i.focus({preventScroll: true}); }, 500);
+  setTimeout(() => { const i = document.getElementById("f-name"); if (i) i.focus({preventScroll: true}); }, 500);
 }));
 
 /* ---- Code tabs + copy ---- */
@@ -831,8 +749,10 @@ document.querySelectorAll(".tabs [data-tab]").forEach(t => t.addEventListener("c
   document.querySelectorAll(".panel-code").forEach(p => p.hidden = p.dataset.panel !== t.dataset.tab);
 }));
 document.querySelector(".tabs .copy").addEventListener("click", e => {
-  const p = document.querySelector(".panel-code:not([hidden])");
-  navigator.clipboard && navigator.clipboard.writeText(p.innerText);
+  const p = document.querySelector(".panel-code:not([hidden])").cloneNode(true);
+  p.querySelectorAll(".c-del").forEach(d => d.remove());
+  p.querySelectorAll(".c-add").forEach(d => d.append("\n"));
+  navigator.clipboard && navigator.clipboard.writeText(p.textContent);
   const b = e.currentTarget, old = b.innerHTML;
   b.innerHTML = root.dataset.lang === "fr" ? "Copié ✓" : "Copied ✓";
   setTimeout(() => b.innerHTML = old, 1400);
@@ -840,8 +760,8 @@ document.querySelector(".tabs .copy").addEventListener("click", e => {
 
 /* ---- Streaming demo in the hero terminal ---- */
 const LINES = {
-  en: "Sure — here’s the summary in plain French for your patient: « Prenez 1 comprimé matin et soir pendant 7 jours. Si la fièvre dépasse 39 °C, appelez le 811. » Processed in Montréal. Nothing kept.",
-  fr: "Bien sûr — voici le résumé en français clair pour votre patient : « Prenez 1 comprimé matin et soir pendant 7 jours. Si la fièvre dépasse 39 °C, appelez le 811. » Traité à Montréal. Rien de conservé."
+  en: "Sure — here’s the ticket summary: the customer hasn’t received invoices since the March migration. Likely cause: the billing email still points to the old domain. Suggested reply drafted in French and English.",
+  fr: "Bien sûr — voici le résumé du billet : le client ne reçoit plus ses factures depuis la migration de mars. Cause probable : le courriel de facturation pointe encore vers l’ancien domaine. Réponse suggérée rédigée en français et en anglais."
 };
 let typeTimer;
 function typeStart(){
