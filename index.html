@@ -157,6 +157,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
 @media (max-width:980px){.api{grid-template-columns:1fr}}
 .feats{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .feats li{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 20px;display:grid;gap:4px}
+.feats li > span code{font-size:12.5px;color:var(--ice)}
 .feats code{font:500 12.5px var(--mono);color:var(--ice);overflow-wrap:anywhere}
 .feats b{font-family:var(--display);font-size:18px;letter-spacing:-.01em;margin-top:4px}
 .feats li > span{color:var(--muted);font-size:14.5px}
@@ -170,6 +171,16 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
 .play-status{font:500 12px var(--mono);color:var(--ok)}
 .play-out{min-height:230px;font-size:11.5px}
 .play-note{margin:14px 0 0;font-size:13px;color:var(--dim)}
+
+/* residency vs sovereignty */
+.why{list-style:none;counter-reset:why;margin:0 0 72px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:980px){.why{grid-template-columns:1fr}}
+.why li{counter-increment:why;border-top:2px solid var(--blue);padding:18px 4px 0}
+.why li::before{content:counter(why,decimal-leading-zero);font:600 12px var(--mono);color:var(--blue-2)}
+.why h3{font-family:var(--display);font-size:20px;letter-spacing:-.01em;line-height:1.3;margin:8px 0 10px}
+.why p{margin:0;color:var(--muted);font-size:15px}
+.why code{font:500 13px var(--mono);color:var(--ice)}
+.path-title{font-family:var(--display);font-size:20px;letter-spacing:-.01em;margin:0 0 16px}
 
 /* data path */
 .path{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--panel),var(--bg-2));padding:28px}
@@ -211,6 +222,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
 .use ul{margin:auto 0 0;padding:16px 0 0;list-style:none;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px;color:var(--muted)}
 .use li{display:flex;gap:8px}
 .use li::before{content:"→";color:var(--blue-2)}
+.use .model span{white-space:nowrap}
 .use .model{margin-top:16px;font:500 12.5px var(--mono);color:var(--ice)}
 
 /* pricing */
@@ -273,7 +285,6 @@ details p{margin:0 0 20px;color:var(--muted);max-width:720px}
 .final .glow{position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 60%,rgba(61,123,255,.22),transparent 70%);pointer-events:none}
 .note{position:relative;max-width:760px;margin:0 auto 72px;text-align:left;border:1px solid var(--line-2);border-radius:20px;background:var(--panel);padding:36px 36px 30px}
 @media (max-width:640px){.note{padding:26px 22px 22px}}
-.note::before{content:"“";position:absolute;top:-6px;right:26px;font:800 96px/1 var(--display);color:var(--blue);opacity:.5}
 .note .kicker{margin-bottom:16px}
 .note p:not(.kicker){margin:0 0 14px;font-size:17.5px;line-height:1.65;color:var(--text)}
 .note p.lead{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
@@ -393,7 +404,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
             <p data-l="fr">Votre demande pour l’une des 30 places fondatrices (6 semaines gratuites) est reçue. Répondez à notre courriel de bienvenue avec votre cas d’usage SaaS ou LoRA pour un accueil prioritaire.</p>
           </div>
           <div class="v v-full">
-            <p data-l="en">The 30 founding spots are taken, but you’re on the list for the standard 2-week free trial. Reply to our welcome email with your use case — strong fits still get priority onboarding.</p>
+            <p data-l="en">The 30 founding spots are taken, but you’re on the list for the standard 2-week free trial. Reply to our welcome email with your use case. Strong fits still get priority onboarding.</p>
             <p data-l="fr">Les 30 places fondatrices sont prises, mais vous êtes inscrit pour l’essai gratuit standard de 2 semaines. Répondez à notre courriel de bienvenue avec votre cas d’usage : les meilleurs projets ont quand même un accueil prioritaire.</p>
           </div>
         </div>
@@ -414,7 +425,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <span class="c-k">from</span> openai <span class="c-k">import</span> OpenAI
 
 client = <span class="c-f">OpenAI</span>(
-<span class="c-add">    base_url=<span class="c-s">"https://mtl.sovereign.qc/v1"</span>,  <span class="c-c"># 🇨🇦</span></span>    api_key=os.environ[<span class="c-s">"SQAI_KEY"</span>],
+<span class="c-add">    base_url=<span class="c-s">"https://mtl.sovereign.qc/v1"</span>,</span>    api_key=os.environ[<span class="c-s">"SQAI_KEY"</span>],
 )
 
 stream = client.chat.completions.<span class="c-f">create</span>(
@@ -443,7 +454,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
   }'</span></pre>
         <div class="stream" aria-live="off"><span class="who">▸ sovereign-fast-24b · Montréal, QC</span><span id="typed"></span><span class="caret"></span></div>
       </div>
-      <p class="side-note"><span data-l="en"><b>Change one line, keep your stack.</b> Same <code>/v1/chat/completions</code>, same request shape, same streaming — works with the SDKs you already ship:</span><span data-l="fr"><b>Changez une ligne, gardez votre code.</b> Même <code>/v1/chat/completions</code>, même format, même diffusion en continu — avec les SDK que vous utilisez déjà :</span></p>
+      <p class="side-note"><span data-l="en"><b>Change one line, keep your stack.</b> Same <code>/v1/chat/completions</code>, request shape and streaming. Works with:</span><span data-l="fr"><b>Changez une ligne, gardez votre code.</b> Même <code>/v1/chat/completions</code>, même format, même diffusion en continu. Fonctionne avec :</span></p>
       <div class="compat"><span>openai-python</span><span>openai-node</span><span>LangChain</span><span>LlamaIndex</span><span>Vercel AI SDK</span><span>LiteLLM</span></div>
     </div>
   </div>
@@ -453,9 +464,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 <section id="api" style="padding-top:56px">
   <div class="wrap">
     <div class="head reveal">
-      <p class="kicker"><span data-l="en">Production API</span><span data-l="fr">API de production</span></p>
-      <h2><span data-l="en">Everything your AI feature needs. OpenAI-shaped.</span><span data-l="fr">Tout ce qu’il faut à votre fonctionnalité IA. Au format OpenAI.</span></h2>
-      <p class="sub"><span data-l="en">Chat, embeddings, strict JSON and tool calling behind the same endpoints and parameters you already use.</span><span data-l="fr">Clavardage, plongements, JSON strict et appels d’outils, derrière les mêmes points de terminaison et paramètres que vous utilisez déjà.</span></p>
+            <h2><span data-l="en">Embeddings, strict JSON and tool calling, with the same OpenAI parameters.</span><span data-l="fr">Plongements, JSON strict et appels d’outils, avec les mêmes paramètres OpenAI.</span></h2>
     </div>
     <div class="api">
       <ul class="feats reveal">
@@ -468,12 +477,12 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <li>
           <code>response_format: { type: "json_schema", strict: true }</code>
           <b><span data-l="en">Strict JSON Schema</span><span data-l="fr">Schéma JSON strict</span></b>
-          <span><span data-l="en">Guaranteed valid JSON that conforms to your exact schema — no regex repair, no retry loops.</span><span data-l="fr">Un JSON valide garanti, conforme à votre schéma exact — sans réparation par regex ni boucles de relance.</span></span>
+          <span><span data-l="en">Guaranteed valid JSON that matches your exact schema. No regex repair, no retry loops.</span><span data-l="fr">Un JSON valide garanti, conforme à votre schéma exact. Sans réparation par regex ni boucles de relance.</span></span>
         </li>
         <li>
           <code>tools + tool_choice</code>
           <b><span data-l="en">Function / tool calling</span><span data-l="fr">Appels de fonctions et d’outils</span></b>
-          <span><span data-l="en">OpenAI-compatible tool calling on sovereign-fast-24b, with strong native function-calling templates.</span><span data-l="fr">Appels d’outils compatibles OpenAI sur sovereign-fast-24b, grâce à de solides gabarits natifs d’appel de fonctions.</span></span>
+          <span><span data-l="en"><code>tools</code> and <code>tool_choice</code> work as in the OpenAI API, on sovereign-fast-24b.</span><span data-l="fr"><code>tools</code> et <code>tool_choice</code> fonctionnent comme dans l’API OpenAI, sur sovereign-fast-24b.</span></span>
         </li>
         <li>
           <code>stream: true</code>
@@ -512,9 +521,26 @@ stream = client.chat.completions.<span class="c-f">create</span>(
   <div class="wrap">
     <div class="head reveal">
       <p class="kicker"><span data-l="en">Why builders switch</span><span data-l="fr">Pourquoi les bâtisseurs changent</span></p>
-      <h2><span data-l="en">Every prompt stays in Québec. Here’s the whole path.</span><span data-l="fr">Chaque invite reste au Québec. Voici tout le trajet.</span></h2>
-      <p class="sub"><span data-l="en">Canadian-owned and operated. No US hyperscaler, no US model vendor, no US edge proxy anywhere between your user and the GPU — and nothing kept once the answer is sent.</span><span data-l="fr">Propriété et exploitation canadiennes. Aucun infonuagique américain, aucun fournisseur de modèle américain, aucun proxy américain entre votre utilisateur et le GPU — et rien de conservé une fois la réponse envoyée.</span></p>
+      <h2><span data-l="en">A server in Montréal is not the same as Canadian control.</span><span data-l="fr">Un serveur à Montréal, ce n’est pas un contrôle canadien.</span></h2>
+      <p class="sub"><span data-l="en">Vertex AI and Azure both run Canadian regions. That gives you data residency: where the server sits. Data sovereignty is whose laws govern it, and that depends on who owns the company.</span><span data-l="fr">Vertex AI et Azure ont des régions canadiennes. Ça règle la résidence des données : où se trouve le serveur. La souveraineté, c’est de savoir quelles lois s’appliquent, et ça dépend de qui possède l’entreprise.</span></p>
     </div>
+
+    <ol class="why reveal">
+      <li>
+        <h3><span data-l="en">The US CLOUD Act follows the company, not the server</span><span data-l="fr">Le CLOUD Act suit l’entreprise, pas le serveur</span></h3>
+        <p><span data-l="en">Google and Microsoft are headquartered in the US. Under 18 U.S.C. § 2713, US authorities can compel them to hand over data in their custody or control, even when the servers are in Montréal or Toronto, often with a gag order that stops them from telling you. Canada still has no bilateral CLOUD Act exemption agreement with the US.</span><span data-l="fr">Google et Microsoft ont leur siège aux États-Unis. En vertu du 18 U.S.C. § 2713, les autorités américaines peuvent les obliger à remettre les données sous leur garde ou leur contrôle, même quand les serveurs sont à Montréal ou à Toronto, souvent avec une ordonnance de non-divulgation qui les empêche de vous en informer. Le Canada n’a toujours pas d’accord bilatéral d’exemption au CLOUD Act avec les États-Unis.</span></p>
+      </li>
+      <li>
+        <h3><span data-l="en">Ottawa draws the same line</span><span data-l="fr">Ottawa fait la même distinction</span></h3>
+        <p><span data-l="en">Under Canada’s AI Compute Access Fund, US hyperscalers running in Canada only qualify for the 50% foreign-owned tier. 100% Canadian-owned and operated infrastructure qualifies for the 80% sovereign tier.</span><span data-l="fr">Dans le Fonds d’accès au calcul pour l’IA du Canada, les infonuagiques américains établis au Canada n’ont droit qu’au palier de 50 % des entreprises sous contrôle étranger. Une infrastructure à 100 % de propriété et d’exploitation canadiennes a droit au palier souverain de 80 %.</span></p>
+      </li>
+      <li>
+        <h3><span data-l="en">Less setup, billed in CAD</span><span data-l="fr">Moins de configuration, facturé en dollars canadiens</span></h3>
+        <p><span data-l="en">On Vertex or Azure you deal with IAM policies, quota approvals, USD billing and provisioned-throughput minimums for larger open models. Here you swap one <code>baseURL</code> and pay a flat $19–$49 CAD a month, on Canadian-incorporated bare metal in Québec with no US corporate parent.</span><span data-l="fr">Sur Vertex ou Azure, vous gérez des politiques IAM, des demandes de quota, une facturation en USD et des minimums de débit provisionné pour les grands modèles ouverts. Ici, vous changez une <code>baseURL</code> et payez un forfait fixe de 19 $ à 49 $ CAD par mois, sur des serveurs dédiés au Québec, exploités par une société canadienne sans société mère américaine.</span></p>
+      </li>
+    </ol>
+
+    <h3 class="path-title reveal"><span data-l="en">The whole request path</span><span data-l="fr">Le trajet complet d’une requête</span></h3>
 
     <div class="path reveal" role="img" aria-label="Data path: your app, encrypted tunnel terminating in Beauharnois QC, inference on dedicated Montréal bare-metal GPUs, prompts held only in volatile memory and wiped after the reply. US clouds and model vendors are never in the path.">
       <svg viewBox="0 0 1060 300" fill="none" aria-hidden="true">
@@ -575,7 +601,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <div class="reveal">
         <p class="kicker"><span data-l="en">For the AI architect</span><span data-l="fr">Pour l’architecte IA</span></p>
         <h2><span data-l="en">The PIA section you can fill in five minutes.</span><span data-l="fr">La section d’EFVP que vous remplissez en cinq minutes.</span></h2>
-        <p class="sub"><span data-l="en">When compliance asks “where does the AI send our data?”, the answer fits on one card — no cross-border transfer to assess under Law 25 or PIPEDA. Founding members get it as a signed one-pager for their PIA file.</span><span data-l="fr">Quand la conformité demande « où l’IA envoie-t-elle nos données? », la réponse tient sur une fiche — aucun transfert hors Québec à évaluer sous la Loi 25 ou la LPRPDE. Les membres fondateurs la reçoivent en version signée pour leur dossier d’EFVP.</span></p>
+        <p class="sub"><span data-l="en">When compliance asks “where does the AI send our data?”, the answer fits on one card, with no cross-border transfer to assess under Law 25 or PIPEDA. Founding members get it as a signed one-pager for their PIA file.</span><span data-l="fr">Quand la conformité demande « où l’IA envoie-t-elle nos données? », la réponse tient sur une fiche, sans transfert hors Québec à évaluer sous la Loi 25 ou la LPRPDE. Les membres fondateurs la reçoivent en version signée pour leur dossier d’EFVP.</span></p>
         <p style="margin-top:28px"><a class="btn btn-ghost" href="#claim"><span data-l="en">Get the founding one-pager →</span><span data-l="fr">Obtenir la fiche fondatrice →</span></a></p>
       </div>
       <div class="sheet reveal" aria-label="Data processing summary">
@@ -587,7 +613,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
           <dt><span data-l="en">Transfer outside Québec</span><span data-l="fr">Transfert hors Québec</span></dt><dd><span class="y"><span data-l="en">None</span><span data-l="fr">Aucun</span></span></dd>
           <dt><span data-l="en">US sub-processors</span><span data-l="fr">Sous-traitants américains</span></dt><dd><span class="y"><span data-l="en">None</span><span data-l="fr">Aucun</span></span></dd>
           <dt><span data-l="en">Prompt / output storage</span><span data-l="fr">Stockage invites / réponses</span></dt><dd><span class="y"><span data-l="en">Volatile memory only (RAM/VRAM)</span><span data-l="fr">Mémoire volatile seulement (RAM/VRAM)</span></span></dd>
-          <dt><span data-l="en">Retention after generation</span><span data-l="fr">Conservation après génération</span></dt><dd><span class="y"><span data-l="en">None — never logged</span><span data-l="fr">Aucune — jamais journalisé</span></span></dd>
+          <dt><span data-l="en">Retention after generation</span><span data-l="fr">Conservation après génération</span></dt><dd><span class="y"><span data-l="en">None, never logged</span><span data-l="fr">Aucune, jamais journalisé</span></span></dd>
           <dt><span data-l="en">Used for training</span><span data-l="fr">Utilisé pour l’entraînement</span></dt><dd><span class="y"><span data-l="en">Never</span><span data-l="fr">Jamais</span></span></dd>
           <dt><span data-l="en">Governing law</span><span data-l="fr">Droit applicable</span></dt><dd>Québec · Canada</dd>
         </dl>
@@ -601,42 +627,26 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 <section id="use-cases">
   <div class="wrap">
     <div class="head reveal">
-      <p class="kicker"><span data-l="en">Built for</span><span data-l="fr">Conçu pour</span></p>
-      <h2><span data-l="en">For builders who answer to users — and to a privacy officer.</span><span data-l="fr">Pour ceux qui répondent à leurs utilisateurs… et à un responsable de la vie privée.</span></h2>
+            <h2><span data-l="en">Who it’s for</span><span data-l="fr">Pour qui</span></h2>
     </div>
     <div class="uses">
       <article class="use reveal">
         <div class="who"><span data-l="en">Indie SaaS</span><span data-l="fr">SaaS indépendant</span></div>
         <h3><span data-l="en">Ship a bilingual chat feature this weekend.</span><span data-l="fr">Lancez un clavardage bilingue cette fin de semaine.</span></h3>
-        <p><span data-l="en">Support bots, in-app copilots, onboarding assistants — in natural Québec French and English, on a flat bill that never spikes when you hit Product Hunt.</span><span data-l="fr">Agents de soutien, copilotes intégrés, assistants d’accueil — dans un français québécois naturel et en anglais, sur une facture fixe qui ne grimpe pas le jour de votre lancement.</span></p>
-        <ul>
-          <li><span data-l="en">$19 CAD flat, no per-token math</span><span data-l="fr">19 $ CAD fixe, aucun calcul par jeton</span></li>
-          <li><span data-l="en">“Hosted in Québec” on your own privacy page</span><span data-l="fr">« Hébergé au Québec » sur votre propre page de confidentialité</span></li>
-          <li><span data-l="en">Same OpenAI client you already ship</span><span data-l="fr">Le même client OpenAI que vous utilisez déjà</span></li>
-        </ul>
-        <div class="model">→ sovereign-fast-24b</div>
+        <p><span data-l="en">Support bots, in-app copilots and onboarding assistants in natural Québec French and English, on a flat bill that doesn’t spike on launch day.</span><span data-l="fr">Agents de soutien, copilotes intégrés et assistants d’accueil, dans un français québécois naturel et en anglais, sur une facture fixe qui ne grimpe pas le jour du lancement.</span></p>
+        <div class="model">→ <span>sovereign-fast-24b</span></div>
       </article>
       <article class="use reveal">
         <div class="who"><span data-l="en">Healthtech · privacy-first AI</span><span data-l="fr">Santé · IA axée sur la vie privée</span></div>
-        <h3><span data-l="en">Turn French clinical text into typed data — in Québec.</span><span data-l="fr">Transformez le texte clinique en données typées — au Québec.</span></h3>
-        <p><span data-l="en">Extract medications, dosages and follow-ups into your own JSON schema, power bilingual search over your documentation, and keep every request inside Québec and out of anyone’s logs.</span><span data-l="fr">Extrayez médicaments, dosages et suivis selon votre propre schéma JSON, alimentez une recherche bilingue dans votre documentation, et gardez chaque requête au Québec, hors de tout journal.</span></p>
-        <ul>
-          <li><span data-l="en">Strict JSON Schema output, valid every time</span><span data-l="fr">Sortie conforme à votre schéma JSON, à tout coup</span></li>
-          <li><span data-l="en">Bilingual embeddings for search and RAG</span><span data-l="fr">Plongements bilingues pour la recherche et le RAG</span></li>
-          <li><span data-l="en">A one-page answer for your PIA</span><span data-l="fr">Une fiche toute prête pour votre EFVP</span></li>
-        </ul>
-        <div class="model">→ sovereign-fast-24b · sovereign-embed-m3</div>
+        <h3><span data-l="en">Turn French clinical notes into typed data.</span><span data-l="fr">Transformez des notes cliniques en données typées.</span></h3>
+        <p><span data-l="en">Extract medications, dosages and follow-ups into your own JSON schema, and search your documentation in both languages with embeddings.</span><span data-l="fr">Extrayez médicaments, dosages et suivis selon votre propre schéma JSON, et cherchez dans votre documentation en français comme en anglais grâce aux plongements.</span></p>
+        <div class="model">→ <span>sovereign-fast-24b</span> · <span>sovereign-embed-m3</span></div>
       </article>
       <article class="use reveal">
         <div class="who"><span data-l="en">Lawtech · privacy-first AI</span><span data-l="fr">Droit · IA axée sur la vie privée</span></div>
-        <h3><span data-l="en">Bilingual legal reasoning that stays under Canadian law.</span><span data-l="fr">Un raisonnement juridique bilingue qui reste sous la loi canadienne.</span></h3>
-        <p><span data-l="en">Search contracts and case files with bilingual embeddings, extract clauses into structured JSON, and run deep French synthesis on the 70B — confidentiality never leaves Canadian jurisdiction.</span><span data-l="fr">Fouillez contrats et dossiers avec des plongements bilingues, extrayez les clauses en JSON structuré et confiez la synthèse approfondie en français au 70B — la confidentialité ne quitte jamais la juridiction canadienne.</span></p>
-        <ul>
-          <li><span data-l="en">FR-70B reasoning included in Pro App</span><span data-l="fr">Raisonnement FR-70B inclus dans Pro App</span></li>
-          <li><span data-l="en">Bring your own fine-tuned LoRA</span><span data-l="fr">Apportez votre propre LoRA affinée</span></li>
-          <li><span data-l="en">No cross-border transfer to assess</span><span data-l="fr">Aucun transfert hors Québec à évaluer</span></li>
-        </ul>
-        <div class="model">→ sovereign-fr-70b · sovereign-embed-m3</div>
+        <h3><span data-l="en">Read contracts and case files in both languages.</span><span data-l="fr">Lisez contrats et dossiers dans les deux langues.</span></h3>
+        <p><span data-l="en">Search contracts and case files with bilingual embeddings, extract clauses into structured JSON, and run deep French synthesis on the 70B or your own LoRA.</span><span data-l="fr">Fouillez contrats et dossiers avec des plongements bilingues, extrayez les clauses en JSON structuré et confiez la synthèse approfondie en français au 70B ou à votre propre LoRA.</span></p>
+        <div class="model">→ <span>sovereign-fr-70b</span> · <span>sovereign-embed-m3</span></div>
       </article>
     </div>
   </div>
@@ -646,11 +656,10 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 <section id="pricing" style="padding-top:40px">
   <div class="wrap">
     <div class="head reveal" style="margin-bottom:28px">
-      <p class="kicker"><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></p>
-      <h2><span data-l="en">Predictable flat monthly plans — zero surprise bills.</span><span data-l="fr">Des forfaits mensuels fixes et prévisibles — zéro facture surprise.</span></h2>
-      <p class="sub"><span data-l="en">Start at $19 CAD/month. Every plan includes a generous unified token pool covering Embeddings, Fast-24B Chat and FR-70B Reasoning. Hit your limit? Your API pauses cleanly instead of racking up surprise overages — or enable optional auto-top-up for uninterrupted production scale.</span><span data-l="fr">À partir de 19 $ CAD par mois. Chaque forfait inclut une généreuse réserve unifiée de jetons pour les plongements, le clavardage Fast-24B et le raisonnement FR-70B. Limite atteinte? Votre API se met proprement en pause au lieu d’accumuler des dépassements surprises — ou activez la recharge automatique facultative pour une production sans interruption.</span></p>
+            <h2><span data-l="en">Predictable flat monthly plans. Zero surprise bills.</span><span data-l="fr">Des forfaits mensuels fixes et prévisibles. Zéro facture surprise.</span></h2>
+      <p class="sub"><span data-l="en">Start at $19 CAD/month. Every plan includes a generous unified token pool covering Embeddings, Fast-24B Chat and FR-70B Reasoning. Hit your limit? Your API pauses cleanly instead of racking up surprise overages, or you can enable optional auto-top-up for uninterrupted production scale.</span><span data-l="fr">À partir de 19 $ CAD par mois. Chaque forfait inclut une généreuse réserve unifiée de jetons pour les plongements, le clavardage Fast-24B et le raisonnement FR-70B. Limite atteinte? Votre API se met proprement en pause au lieu d’accumuler des dépassements surprises, ou activez la recharge automatique facultative pour une production sans interruption.</span></p>
     </div>
-    <p class="anchor reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span><span data-l="en">Cheaper than Claude Sonnet or Grok — and cheaper than a single hour of Law 25 legal review.</span><span data-l="fr">Moins cher que Claude Sonnet ou Grok — et moins cher qu’une seule heure de révision juridique Loi 25.</span></span></p>
+    <p class="anchor reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span><span data-l="en">Cheaper than Claude Sonnet or Grok, and cheaper than a single hour of Law 25 legal review.</span><span data-l="fr">Moins cher que Claude Sonnet ou Grok, et moins cher qu’une seule heure de révision juridique Loi 25.</span></span></p>
 
     <div class="tiers reveal" role="table" aria-label="Plan comparison">
       <div class="tier-labels" role="rowgroup" aria-hidden="true">
@@ -672,7 +681,6 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </article>
 
       <article class="tier hot" role="rowgroup">
-        <span class="badge"><span data-l="en">Indie favourite</span><span data-l="fr">Choix des indés</span></span>
         <h3 class="t-head">Builder</h3>
         <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b><span data-l="en">$19</span><span data-l="fr">19 $</span></b><span class="per"><span data-l="en">/ mo</span><span data-l="fr">/ mois</span></span></div>
         <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">$25 worth of tokens</span><span data-l="fr">25 $ de jetons</span></b><span data-l="en">~25M fast-24b tokens <em>or</em> 500M embedding tokens</span><span data-l="fr">~25 M de jetons fast-24b <em>ou</em> 500 M de jetons de plongement</span></div>
@@ -692,7 +700,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
     </div>
 
     <ul class="foot-notes">
-      <li><span data-l="en">Billed in CAD</span><span data-l="fr">Facturé en CAD</span><span class="dot">•</span><span data-l="en">No USD FX fees</span><span data-l="fr">Aucuns frais de change USD</span><span class="dot">•</span><span data-l="en">API pauses at your limit — no overages unless you turn on auto-top-up</span><span data-l="fr">L’API se met en pause à la limite — aucun dépassement sans recharge automatique</span><span class="dot">•</span><span data-l="en">Cancel anytime.</span><span data-l="fr">Annulez en tout temps.</span></li>
+      <li><span data-l="en">Billed in CAD</span><span data-l="fr">Facturé en CAD</span><span class="dot">•</span><span data-l="en">No USD FX fees</span><span data-l="fr">Aucuns frais de change USD</span><span class="dot">•</span><span data-l="en">API pauses at your limit, no overages unless you turn on auto-top-up</span><span data-l="fr">L’API se met en pause à la limite, aucun dépassement sans recharge automatique</span><span class="dot">•</span><span data-l="en">Cancel anytime.</span><span data-l="fr">Annulez en tout temps.</span></li>
       <li><span data-l="en">Builder &amp; Pro App run on dedicated Montréal bare metal (MVP / best-effort uptime; enterprise SLA clusters coming in Phase 2).</span><span data-l="fr">Builder et Pro App tournent sur des serveurs dédiés à Montréal (MVP / disponibilité au mieux; grappes avec SLA entreprise prévues en phase 2).</span></li>
     </ul>
   </div>
@@ -702,8 +710,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 <section id="faq" style="padding-top:40px">
   <div class="wrap">
     <div class="head reveal">
-      <p class="kicker">FAQ</p>
-      <h2><span data-l="en">Questions architects ask first.</span><span data-l="fr">Les questions que les architectes posent d’abord.</span></h2>
+            <h2><span data-l="en">Questions architects ask first.</span><span data-l="fr">Les questions que les architectes posent d’abord.</span></h2>
     </div>
     <div class="faq reveal">
       <details>
@@ -717,7 +724,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
           <div><code>sovereign-fast-24b</code><span>/v1/chat/completions</span><p><span data-l="en">Low-latency chat, tool calling &amp; strict JSON extraction</span><span data-l="fr">Clavardage à faible latence, appels d’outils et extraction JSON stricte</span></p><em><span data-l="en">$0.25 in / $0.75 out CAD per 1M tokens</span><span data-l="fr">0,25 $ entrée / 0,75 $ sortie CAD par 1 M de jetons</span></em></div>
           <div><code>sovereign-fr-70b</code><span>/v1/chat/completions</span><p><span data-l="en">Deep French reasoning &amp; clinical/legal synthesis</span><span data-l="fr">Raisonnement approfondi en français et synthèse clinique ou juridique</span></p><em><span data-l="en">$0.75 in / $2.25 out CAD per 1M tokens</span><span data-l="fr">0,75 $ entrée / 2,25 $ sortie CAD par 1 M de jetons</span></em></div>
         </div>
-        <p><span data-l="en">These rates are drawn from your plan’s monthly credit pool — you never get a separate per-token bill. On Pro App you can also call your own LoRA adapter as <code>lora/&lt;your-adapter&gt;</code>.</span><span data-l="fr">Ces tarifs sont prélevés sur la réserve de crédits mensuelle de votre forfait — jamais de facture séparée par jeton. Avec Pro App, vous pouvez aussi appeler votre propre adaptateur LoRA avec <code>lora/&lt;votre-adaptateur&gt;</code>.</span></p>
+        <p><span data-l="en">These rates are drawn from your plan’s monthly credit pool. You never get a separate per-token bill. On Pro App you can also call your own LoRA adapter as <code>lora/&lt;your-adapter&gt;</code>.</span><span data-l="fr">Ces tarifs sont prélevés sur la réserve de crédits mensuelle de votre forfait. Jamais de facture séparée par jeton. Avec Pro App, vous pouvez aussi appeler votre propre adaptateur LoRA avec <code>lora/&lt;votre-adaptateur&gt;</code>.</span></p>
       </details>
       <details>
         <summary><span data-l="en">What is the zero-retention &amp; no-training guarantee?</span><span data-l="fr">En quoi consiste la garantie zéro conservation et zéro entraînement?</span></summary>
@@ -725,11 +732,11 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </details>
       <details>
         <summary><span data-l="en">Can I create several API keys?</span><span data-l="fr">Puis-je créer plusieurs clés API?</span></summary>
-        <p><span data-l="en">Yes — one per app, environment or client if you like. Your dashboard shows total usage and usage per API key, and you can set usage limits with alerts on each key.</span><span data-l="fr">Oui — une par application, environnement ou client si vous le voulez. Votre tableau de bord affiche l’usage total et l’usage par clé API, et vous pouvez fixer des limites d’usage avec alertes pour chaque clé.</span></p>
+        <p><span data-l="en">Yes, one per app, environment or client. Your dashboard shows total usage and usage per API key, and you can set usage limits with alerts on each key.</span><span data-l="fr">Oui, une par application, environnement ou client. Votre tableau de bord affiche l’usage total et l’usage par clé API, et vous pouvez fixer des limites d’usage avec alertes pour chaque clé.</span></p>
       </details>
       <details>
         <summary><span data-l="en">How do you handle security?</span><span data-l="fr">Comment gérez-vous la sécurité?</span></summary>
-        <p><span data-l="en">We follow security best practices: multi-factor authentication on accounts, usage alerts, all client data encrypted at rest, traffic encrypted end to end from your app to the Montréal node, and API keys you can revoke at any time.</span><span data-l="fr">Nous suivons les meilleures pratiques de sécurité : authentification multifacteur sur les comptes, alertes d’usage, chiffrement de toutes les données clients au repos, trafic chiffré de bout en bout entre votre application et le nœud de Montréal, et clés API révocables en tout temps.</span></p>
+        <p><span data-l="en">Accounts use multi-factor authentication. You get usage alerts, all client data is encrypted at rest, traffic is encrypted end to end from your app to the Montréal node, and you can revoke any API key at any time.</span><span data-l="fr">Les comptes utilisent l’authentification multifacteur. Vous recevez des alertes d’usage, toutes les données clients sont chiffrées au repos, le trafic est chiffré de bout en bout entre votre application et le nœud de Montréal, et vous pouvez révoquer une clé API en tout temps.</span></p>
       </details>
       <details>
         <summary><span data-l="en">How does a custom fine-tune / bring-your-own LoRA work?</span><span data-l="fr">Comment fonctionne un modèle affiné / votre propre LoRA?</span></summary>
@@ -754,16 +761,13 @@ stream = client.chat.completions.<span class="c-f">create</span>(
     <figure class="note reveal">
       <p class="kicker"><span data-l="en">A note from the founder</span><span data-l="fr">Un mot du fondateur</span></p>
       <p class="lead"><span data-l="en">Built by a Montréal software architect for Canadian indie hackers and micro-SaaS founders.</span><span data-l="fr">Conçu par un architecte logiciel de Montréal pour les indie hackers et fondateurs de micro-SaaS canadiens.</span></p>
-      <p><span data-l="en">Enterprise sovereign clouds charge $30k+ minimums, while US APIs trigger Law 25 headaches and surprise USD bills. We’re starting with bare-metal Québec inference at indie prices — with a long-term roadmap toward commercial Canadian datacenter scale for regulated healthcare and enterprise AI.</span><span data-l="fr">Les clouds souverains d’entreprise exigent des minimums de 30 000 $ et plus, tandis que les API américaines amènent des maux de tête liés à la Loi 25 et des factures surprises en USD. Nous commençons avec de l’inférence sur serveurs dédiés au Québec à prix d’indé — avec une feuille de route vers l’échelle d’un centre de données commercial canadien pour la santé réglementée et l’IA d’entreprise.</span></p>
+      <p><span data-l="en">Enterprise sovereign clouds charge $30k+ minimums, while US APIs trigger Law 25 headaches and surprise USD bills. We’re starting with bare-metal Québec inference at indie prices, with a long-term roadmap toward commercial Canadian datacenter scale for regulated healthcare and enterprise AI.</span><span data-l="fr">Les clouds souverains d’entreprise exigent des minimums de 30 000 $ et plus, tandis que les API américaines amènent des maux de tête liés à la Loi 25 et des factures surprises en USD. Nous commençons avec de l’inférence sur serveurs dédiés au Québec à prix d’indé, avec une feuille de route vers l’échelle d’un centre de données commercial canadien pour la santé réglementée et l’IA d’entreprise.</span></p>
       <p><span data-l="en">Join the first 30 builders to lock in 6 weeks free.</span><span data-l="fr">Joignez-vous aux 30 premiers bâtisseurs pour obtenir 6 semaines gratuites.</span></p>
       <figcaption class="sig"><span class="av">HR</span><span><b>Heri Rakotomalala <span class="handle">@heri</span></b><span data-l="en">Founder of <a href="https://castoros.app">castoros.app</a> and <a href="https://mychallengecoin.app">mychallengecoin.app</a> · co-founder of MTLTechWatch and MTLNewtech</span><span data-l="fr">Fondateur de <a href="https://castoros.app">castoros.app</a> et de <a href="https://mychallengecoin.app">mychallengecoin.app</a> · cofondateur de MTLTechWatch et MTLNewtech</span><span class="links"><a href="https://studiozenkai.com/">studiozenkai.com</a> · <a href="https://www.linkedin.com/in/herirakotomalala/">LinkedIn</a></span></span></figcaption>
     </figure>
 
-    <p class="kicker reveal"><span data-l="en">30 founding spots</span><span data-l="fr">30 places fondatrices</span></p>
-    <h2 class="reveal"><span data-l="en">Keep your users’ words in Québec.</span><span data-l="fr">Gardez les mots de vos utilisateurs au Québec.</span></h2>
-    <p class="sub reveal"><span data-l="en">Six weeks free for the first 30 builders. Your spot is locked in the moment the Montréal node opens.</span><span data-l="fr">Six semaines gratuites pour les 30 premiers bâtisseurs. Votre place est bloquée dès l’ouverture du nœud de Montréal.</span></p>
+        <h2 class="reveal"><span data-l="en">Keep your users’ words in Québec.</span><span data-l="fr">Gardez les mots de vos utilisateurs au Québec.</span></h2>
     <a class="btn btn-primary btn-lg reveal" href="#claim"><span data-l="en">Claim 6 Weeks Free →</span><span data-l="fr">Réclamer 6 semaines gratuites →</span></a>
-    <div class="micro reveal"><span data-l="en">No credit card. Zero spam. Limited to the first 30 verified builders.</span><span data-l="fr">Aucune carte de crédit. Zéro pourriel. Limité aux 30 premiers bâtisseurs vérifiés.</span></div>
   </div>
 </section>
 
@@ -913,8 +917,8 @@ if ("IntersectionObserver" in window) {
 
 /* ---- Streaming demo in the hero terminal ---- */
 const LINES = {
-  en: "Sure — here’s the ticket summary: the customer hasn’t received invoices since the March migration. Likely cause: the billing email still points to the old domain. Suggested reply drafted in French and English.",
-  fr: "Bien sûr — voici le résumé du billet : le client ne reçoit plus ses factures depuis la migration de mars. Cause probable : le courriel de facturation pointe encore vers l’ancien domaine. Réponse suggérée rédigée en français et en anglais."
+  en: "Ticket summary: the customer hasn’t received invoices since the March migration. Likely cause: the billing email still points to the old domain. Suggested reply drafted in French and English.",
+  fr: "Résumé du billet : le client ne reçoit plus ses factures depuis la migration de mars. Cause probable : le courriel de facturation pointe encore vers l’ancien domaine. Réponse suggérée rédigée en français et en anglais."
 };
 let typeTimer;
 function typeStart(){
