@@ -10,5 +10,5 @@ This page is for discussion with the team. Hardware, domain, legal claims (Law 2
 
 Placeholders to replace:
 - `https://mtl.sovereign.qc/v1`: API domain (we don't own one yet)
-- `qc-chat-24b`, `qc-reason-70b`, `lora/<your-adapter>`: model IDs
+- `sovereign-fast-24b`, `sovereign-fr-70b`, `sovereign-embed-m3`, `lora/<your-adapter>`: model IDs
 - `CONFIG.endpoint` at the top of the `<script>`: the signup backend URL. Empty = demo mode, nothing is sent. Setup in [backend/README.md](backend/README.md).
