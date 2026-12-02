@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sovereign Québec AI — OpenAI-compatible inference that never leaves Canada</title>
+<title>St Laurent AI — OpenAI-compatible inference that never leaves Canada</title>
 <meta name="description" content="Zero data crosses the US border. Drop-in OpenAI-compatible inference for indie SaaS chat, 70B bilingual reasoning and custom LoRA hosting on dedicated Montréal bare-metal GPUs. Canadian jurisdiction, zero retention, Law 25 ready, flat pricing in CAD.">
-<meta property="og:title" content="Sovereign Québec AI — Zero data crosses the US border">
+<meta property="og:title" content="St Laurent AI — Zero data crosses the US border">
 <meta property="og:description" content="Drop-in OpenAI-compatible inference on dedicated Montréal bare-metal GPUs. 24B bilingual chat, 70B reasoning, bring your own LoRA. Flat CAD pricing.">
+<link rel="canonical" href="https://stlaurentai.ca/">
+<meta property="og:url" content="https://stlaurentai.ca/">
+<meta property="og:site_name" content="St Laurent AI">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7bff'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z' fill='none' stroke='white' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -313,9 +316,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <!-- ======================= NAV ======================= -->
 <nav class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Sovereign Québec AI">
+    <a class="brand" href="#top" aria-label="St Laurent AI">
       <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d7bff"/><path d="M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="15" r="2.6" fill="#fff"/></svg>
-      Sovereign Québec AI <small>POC</small>
+      St Laurent AI
     </a>
     <div class="navlinks">
       <a href="#api">API</a>
@@ -425,34 +428,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <span class="c-k">from</span> openai <span class="c-k">import</span> OpenAI
 
 client = <span class="c-f">OpenAI</span>(
-<span class="c-add">    base_url=<span class="c-s">"https://mtl.sovereign.qc/v1"</span>,</span>    api_key=os.environ[<span class="c-s">"SQAI_KEY"</span>],
+<span class="c-add">    base_url=<span class="c-s">"https://mtl.stlaurentai.ca/v1"</span>,</span>    api_key=os.environ[<span class="c-s">"STLAURENT_API_KEY"</span>],
 )
 
 stream = client.chat.completions.<span class="c-f">create</span>(
-    model=<span class="c-s">"sovereign-fast-24b"</span>,
+    model=<span class="c-s">"stlaurent-fast-24b"</span>,
     messages=[{<span class="c-s">"role"</span>: <span class="c-s">"user"</span>, <span class="c-s">"content"</span>: ticket}],
     stream=<span class="c-n">True</span>,
 )</pre>
 <pre class="panel-code" data-panel="ts" hidden><span class="c-k">import</span> OpenAI <span class="c-k">from</span> <span class="c-s">"openai"</span>;
 
 <span class="c-k">const</span> client = <span class="c-k">new</span> <span class="c-f">OpenAI</span>({
-  baseURL: <span class="c-s">"https://mtl.sovereign.qc/v1"</span>,
-  apiKey: process.env.SQAI_KEY,
+  baseURL: <span class="c-s">"https://mtl.stlaurentai.ca/v1"</span>,
+  apiKey: process.env.STLAURENT_API_KEY,
 });
 
 <span class="c-k">const</span> stream = <span class="c-k">await</span> client.chat.completions.<span class="c-f">create</span>({
-  model: <span class="c-s">"sovereign-fast-24b"</span>,
+  model: <span class="c-s">"stlaurent-fast-24b"</span>,
   messages: [{ role: <span class="c-s">"user"</span>, content: ticket }],
   stream: <span class="c-n">true</span>,
 });</pre>
-<pre class="panel-code" data-panel="sh" hidden>curl https://mtl.sovereign.qc/v1/chat/completions \
-  -H <span class="c-s">"Authorization: Bearer $SQAI_KEY"</span> \
+<pre class="panel-code" data-panel="sh" hidden>curl https://mtl.stlaurentai.ca/v1/chat/completions \
+  -H <span class="c-s">"Authorization: Bearer $STLAURENT_API_KEY"</span> \
   -d <span class="c-s">'{
-    "model": "sovereign-fast-24b",
+    "model": "stlaurent-fast-24b",
     "messages": [{"role": "user", "content": "…"}],
     "stream": true
   }'</span></pre>
-        <div class="stream" aria-live="off"><span class="who">▸ sovereign-fast-24b · Montréal, QC</span><span id="typed"></span><span class="caret"></span></div>
+        <div class="stream" aria-live="off"><span class="who">▸ stlaurent-fast-24b · Montréal, QC</span><span id="typed"></span><span class="caret"></span></div>
       </div>
       <p class="side-note"><span data-l="en"><b>Change one line, keep your stack.</b> Same <code>/v1/chat/completions</code>, request shape and streaming. Works with:</span><span data-l="fr"><b>Changez une ligne, gardez votre code.</b> Même <code>/v1/chat/completions</code>, même format, même diffusion en continu. Fonctionne avec :</span></p>
       <div class="compat"><span>openai-python</span><span>openai-node</span><span>LangChain</span><span>LlamaIndex</span><span>Vercel AI SDK</span><span>LiteLLM</span></div>
@@ -482,7 +485,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <li>
           <code>tools + tool_choice</code>
           <b><span data-l="en">Function / tool calling</span><span data-l="fr">Appels de fonctions et d’outils</span></b>
-          <span><span data-l="en"><code>tools</code> and <code>tool_choice</code> work as in the OpenAI API, on sovereign-fast-24b.</span><span data-l="fr"><code>tools</code> et <code>tool_choice</code> fonctionnent comme dans l’API OpenAI, sur sovereign-fast-24b.</span></span>
+          <span><span data-l="en"><code>tools</code> and <code>tool_choice</code> work as in the OpenAI API, on stlaurent-fast-24b.</span><span data-l="fr"><code>tools</code> et <code>tool_choice</code> fonctionnent comme dans l’API OpenAI, sur stlaurent-fast-24b.</span></span>
         </li>
         <li>
           <code>stream: true</code>
@@ -492,7 +495,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </ul>
 
       <div class="term play reveal" aria-label="Structured output example: lease clauses to JSON">
-        <div class="term-head"><i></i><i></i><i></i><span class="tt"><span data-l="en">Structured output · sovereign-fast-24b</span><span data-l="fr">Sortie structurée · sovereign-fast-24b</span></span></div>
+        <div class="term-head"><i></i><i></i><i></i><span class="tt"><span data-l="en">Structured output · stlaurent-fast-24b</span><span data-l="fr">Sortie structurée · stlaurent-fast-24b</span></span></div>
         <div class="play-in">
           <span class="who"><span data-l="en">input · residential lease (FR)</span><span data-l="fr">entrée · bail résidentiel</span></span>
           <p>« Loyer mensuel de 1 450 $, payable le 1<sup>er</sup> de chaque mois. Bail de 12 mois à compter du 1<sup>er</sup> juillet 2026. Animaux interdits. Sous-location permise avec l’accord écrit du locateur. Chauffage à la charge du locataire. »</p>
@@ -633,19 +636,19 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <div class="who"><span data-l="en">Indie SaaS</span><span data-l="fr">SaaS indépendant</span></div>
         <h3><span data-l="en">Ship a bilingual chat feature this weekend.</span><span data-l="fr">Lancez un clavardage bilingue cette fin de semaine.</span></h3>
         <p><span data-l="en">Support bots, in-app copilots and onboarding assistants in natural Québec French and English, on a flat bill that doesn’t spike on launch day.</span><span data-l="fr">Agents de soutien, copilotes intégrés et assistants d’accueil, dans un français québécois naturel et en anglais, sur une facture fixe qui ne grimpe pas le jour du lancement.</span></p>
-        <div class="model">→ <span>sovereign-fast-24b</span></div>
+        <div class="model">→ <span>stlaurent-fast-24b</span></div>
       </article>
       <article class="use reveal">
         <div class="who"><span data-l="en">Healthtech · privacy-first AI</span><span data-l="fr">Santé · IA axée sur la vie privée</span></div>
         <h3><span data-l="en">Turn French clinical notes into typed data.</span><span data-l="fr">Transformez des notes cliniques en données typées.</span></h3>
         <p><span data-l="en">Extract medications, dosages and follow-ups into your own JSON schema, and search your documentation in both languages with embeddings.</span><span data-l="fr">Extrayez médicaments, dosages et suivis selon votre propre schéma JSON, et cherchez dans votre documentation en français comme en anglais grâce aux plongements.</span></p>
-        <div class="model">→ <span>sovereign-fast-24b</span> · <span>sovereign-embed-m3</span></div>
+        <div class="model">→ <span>stlaurent-fast-24b</span> · <span>stlaurent-embed-m3</span></div>
       </article>
       <article class="use reveal">
         <div class="who"><span data-l="en">Lawtech · privacy-first AI</span><span data-l="fr">Droit · IA axée sur la vie privée</span></div>
         <h3><span data-l="en">Read contracts and case files in both languages.</span><span data-l="fr">Lisez contrats et dossiers dans les deux langues.</span></h3>
         <p><span data-l="en">Search contracts and case files with bilingual embeddings, extract clauses into structured JSON, and run deep French synthesis on the 70B or your own LoRA.</span><span data-l="fr">Fouillez contrats et dossiers avec des plongements bilingues, extrayez les clauses en JSON structuré et confiez la synthèse approfondie en français au 70B ou à votre propre LoRA.</span></p>
-        <div class="model">→ <span>sovereign-fr-70b</span> · <span>sovereign-embed-m3</span></div>
+        <div class="model">→ <span>stlaurent-fr-70b</span> · <span>stlaurent-embed-m3</span></div>
       </article>
     </div>
   </div>
@@ -718,9 +721,9 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <details>
         <summary><span data-l="en">Which models are available?</span><span data-l="fr">Quels modèles sont offerts?</span></summary>
         <div class="mtable">
-          <div><code>sovereign-embed-m3</code><span>/v1/embeddings</span><p><span data-l="en">Bilingual 8K-context embeddings</span><span data-l="fr">Plongements bilingues, contexte de 8K</span></p><em><span data-l="en">$0.05 CAD / 1M tokens</span><span data-l="fr">0,05 $ CAD / 1 M de jetons</span></em></div>
-          <div><code>sovereign-fast-24b</code><span>/v1/chat/completions</span><p><span data-l="en">Low-latency chat, tool calling &amp; strict JSON extraction</span><span data-l="fr">Clavardage à faible latence, appels d’outils et extraction JSON stricte</span></p><em><span data-l="en">$0.25 in / $0.75 out CAD per 1M tokens</span><span data-l="fr">0,25 $ entrée / 0,75 $ sortie CAD par 1 M de jetons</span></em></div>
-          <div><code>sovereign-fr-70b</code><span>/v1/chat/completions</span><p><span data-l="en">Deep French reasoning &amp; clinical/legal synthesis</span><span data-l="fr">Raisonnement approfondi en français et synthèse clinique ou juridique</span></p><em><span data-l="en">$0.75 in / $2.25 out CAD per 1M tokens</span><span data-l="fr">0,75 $ entrée / 2,25 $ sortie CAD par 1 M de jetons</span></em></div>
+          <div><code>stlaurent-embed-m3</code><span>/v1/embeddings</span><p><span data-l="en">Bilingual 8K-context embeddings</span><span data-l="fr">Plongements bilingues, contexte de 8K</span></p><em><span data-l="en">$0.05 CAD / 1M tokens</span><span data-l="fr">0,05 $ CAD / 1 M de jetons</span></em></div>
+          <div><code>stlaurent-fast-24b</code><span>/v1/chat/completions</span><p><span data-l="en">Low-latency chat, tool calling &amp; strict JSON extraction</span><span data-l="fr">Clavardage à faible latence, appels d’outils et extraction JSON stricte</span></p><em><span data-l="en">$0.25 in / $0.75 out CAD per 1M tokens</span><span data-l="fr">0,25 $ entrée / 0,75 $ sortie CAD par 1 M de jetons</span></em></div>
+          <div><code>stlaurent-fr-70b</code><span>/v1/chat/completions</span><p><span data-l="en">Deep French reasoning &amp; clinical/legal synthesis</span><span data-l="fr">Raisonnement approfondi en français et synthèse clinique ou juridique</span></p><em><span data-l="en">$0.75 in / $2.25 out CAD per 1M tokens</span><span data-l="fr">0,75 $ entrée / 2,25 $ sortie CAD par 1 M de jetons</span></em></div>
         </div>
         <p><span data-l="en">These rates are drawn from your plan’s monthly credit pool. You never get a separate per-token bill. On Pro App you can also call your own LoRA adapter as <code>lora/&lt;your-adapter&gt;</code>.</span><span data-l="fr">Ces tarifs sont prélevés sur la réserve de crédits mensuelle de votre forfait. Jamais de facture séparée par jeton. Avec Pro App, vous pouvez aussi appeler votre propre adaptateur LoRA avec <code>lora/&lt;votre-adaptateur&gt;</code>.</span></p>
       </details>
@@ -771,7 +774,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Sovereign Québec AI · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
+    <span>© 2026 St Laurent AI · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
     <span><a href="#pricing"><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="#faq">FAQ</a> · <a href="#claim"><span data-l="en">Founding list</span><span data-l="fr">Liste fondatrice</span></a></span>
   </div>
 </footer>
@@ -789,12 +792,12 @@ function setLang(l){
   root.dataset.lang = l; root.lang = l === "fr" ? "fr-CA" : "en-CA";
   document.querySelectorAll("[data-ph-en]").forEach(i => i.placeholder = i.dataset[l === "fr" ? "phFr" : "phEn"]);
   document.querySelectorAll("[data-t-en]").forEach(e => e.textContent = e.dataset[l === "fr" ? "tFr" : "tEn"]);
-  try { localStorage.setItem("sqai-lang", l); } catch (e) {}
+  try { localStorage.setItem("stl-lang", l); } catch (e) {}
   const u = new URL(location); u.searchParams.set("lang", l); history.replaceState(null, "", u);
 }
 (function(){
   let l = new URLSearchParams(location.search).get("lang");
-  if (!l) { try { l = localStorage.getItem("sqai-lang"); } catch (e) {} }
+  if (!l) { try { l = localStorage.getItem("stl-lang"); } catch (e) {} }
   if (!l) l = (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
   setLang(l === "fr" ? "fr" : "en");
 })();
@@ -804,14 +807,14 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 function attribution(){
   let saved = {};
-  try { saved = JSON.parse(localStorage.getItem("sqai-attr") || "{}"); } catch (e) {}
+  try { saved = JSON.parse(localStorage.getItem("stl-attr") || "{}"); } catch (e) {}
   const q = new URLSearchParams(location.search);
   if (UTM_KEYS.some(k => q.get(k))) {
     UTM_KEYS.forEach(k => { delete saved[k]; if (q.get(k)) saved[k] = q.get(k).slice(0, 200); });
   }
   if (!saved.referrer && document.referrer && !document.referrer.startsWith(location.origin)) saved.referrer = document.referrer.slice(0, 500);
   if (!saved.landing) saved.landing = (location.pathname + location.search).slice(0, 500);
-  try { localStorage.setItem("sqai-attr", JSON.stringify(saved)); } catch (e) {}
+  try { localStorage.setItem("stl-attr", JSON.stringify(saved)); } catch (e) {}
   return saved;
 }
 const ATTR = attribution();
