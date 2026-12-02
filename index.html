@@ -214,21 +214,38 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
 .use .model{margin-top:16px;font:500 12.5px var(--mono);color:var(--ice)}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
-@media (max-width:980px){.plans{grid-template-columns:1fr;max-width:520px}}
-.plan{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:28px;display:flex;flex-direction:column}
-.plan.hot{border-color:rgba(61,123,255,.6);background:linear-gradient(180deg,rgba(61,123,255,.14),var(--panel) 45%);box-shadow:0 30px 80px -40px rgba(61,123,255,.7)}
-.plan .badge{position:absolute;top:-12px;left:28px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--blue);color:#fff;padding:4px 10px;border-radius:999px}
-.plan h3{font-family:var(--display);font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
-.plan .for{color:var(--muted);font-size:14px;margin:0 0 20px;min-height:42px}
-.price{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
-.price b{font-family:var(--display);font-size:46px;letter-spacing:-.03em;line-height:1}
-.price > span{color:var(--muted);font-size:15px}
-.price-note{font:500 12.5px var(--mono);color:var(--ok);min-height:20px;margin-bottom:20px}
-.plan ul{list-style:none;padding:20px 0 0;margin:0 0 24px;border-top:1px solid var(--line);display:grid;gap:11px;font-size:14.5px}
-.plan li{display:grid;grid-template-columns:20px 1fr;gap:8px;color:var(--text)}
-.plan li svg{width:18px;height:18px;color:var(--ok);margin-top:2px}
-.plan .btn{margin-top:auto;width:100%}
+.tiers{display:grid;grid-template-columns:200px repeat(3,1fr);gap:0 14px;align-items:stretch}
+.tier-labels,.tier{display:grid;grid-template-rows:64px 104px 120px 84px 96px 80px}
+.tier-labels > div{display:flex;flex-direction:column;justify-content:center;font-size:13px;font-weight:600;color:var(--muted);border-top:1px solid var(--line);padding-right:12px}
+.tier-labels > div small{font:500 11.5px var(--mono);color:var(--dim);font-weight:500;margin-top:2px}
+.tier-labels .tl-head,.tier-labels .tl-foot{border-top:0}
+.tier{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:0 22px}
+.tier.hot{border-color:rgba(61,123,255,.6);background:linear-gradient(180deg,rgba(61,123,255,.14),var(--panel) 45%);box-shadow:0 30px 80px -40px rgba(61,123,255,.7)}
+.tier .badge{position:absolute;top:-12px;left:22px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--blue);color:#fff;padding:4px 10px;border-radius:999px}
+.t-head{font-family:var(--display);font-size:20px;letter-spacing:-.01em;margin:0;align-self:end;padding-bottom:12px}
+.t-cell{border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;font-size:14.5px;color:var(--text);padding:10px 0}
+.t-cell em{font-style:normal;color:var(--blue-2);font-weight:600}
+.t-cell .pool{font-weight:700;color:var(--ok);font-size:15px;margin-bottom:2px}
+.t-price{justify-content:flex-start;flex-direction:row;flex-wrap:wrap;align-items:baseline;align-content:center;gap:0 6px}
+.t-price b{font-family:var(--display);font-size:42px;letter-spacing:-.03em;line-height:1.05}
+.t-price .per{color:var(--muted);font-size:15px}
+.t-price small{flex-basis:100%;font:500 12px var(--mono);color:var(--ok);margin-top:6px}
+.t-who{color:var(--muted)}
+.t-cta{display:flex;align-items:center}
+.t-cta .btn{width:100%}
+@media (max-width:1060px){
+  .tiers{grid-template-columns:1fr;gap:20px;max-width:540px}
+  .tier-labels{display:none}
+  .tier{grid-template-rows:none;padding:4px 22px 22px}
+  .t-head{padding:22px 0 12px}
+  .t-cell{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;align-items:baseline}
+  .t-cell::before{font:500 12px var(--mono);color:var(--dim);grid-row:span 3}
+  html[data-lang="en"] .t-cell::before{content:attr(data-k-en)}
+  html[data-lang="fr"] .t-cell::before{content:attr(data-k-fr)}
+  .t-price{display:flex}
+  .t-price::before{content:none !important}
+  .t-cta{padding-top:16px}
+}
 .anchor{display:flex;align-items:center;gap:14px;margin:0 0 36px;padding:16px 20px;border:1px solid rgba(255,210,122,.3);background:rgba(255,210,122,.06);border-radius:14px;font-size:16px;color:var(--text);max-width:820px}
 .anchor svg{flex:none;color:var(--gold)}
 .foot-notes{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;color:var(--muted)}
@@ -339,9 +356,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
             <fieldset class="full">
               <legend><span data-l="en">What are you building?</span><span data-l="fr">Que construisez-vous?</span> <span class="opt-tag"><span data-l="en">(optional)</span><span data-l="fr">(facultatif)</span></span></legend>
               <div class="opts">
-                <label class="opt"><input type="radio" name="building" value="saas_chat"><span><b><span data-l="en">SaaS Chat / MVP</span><span data-l="fr">Clavardage SaaS / MVP</span></b><em data-l="en">24B · $19/mo</em><em data-l="fr">24B · 19 $/mois</em></span></label>
-                <label class="opt"><input type="radio" name="building" value="reasoning_70b"><span><b><span data-l="en">70B Reasoning</span><span data-l="fr">Raisonnement 70B</span></b><em data-l="en">Pro · $49/mo</em><em data-l="fr">Pro · 49 $/mois</em></span></label>
-                <label class="opt"><input type="radio" name="building" value="lora"><span><b><span data-l="en">Custom Fine-Tune / BYO LoRA</span><span data-l="fr">Modèle affiné / votre LoRA</span></b><em data-l="en">Pro · $49/mo</em><em data-l="fr">Pro · 49 $/mois</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="saas_chat"><span><b><span data-l="en">SaaS Chat / MVP</span><span data-l="fr">Clavardage SaaS / MVP</span></b><em data-l="en">Builder · $19/mo</em><em data-l="fr">Builder · 19 $/mois</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="reasoning_70b"><span><b><span data-l="en">70B Reasoning</span><span data-l="fr">Raisonnement 70B</span></b><em data-l="en">Pro App · $49/mo</em><em data-l="fr">Pro App · 49 $/mois</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="lora"><span><b><span data-l="en">Custom Fine-Tune / BYO LoRA</span><span data-l="fr">Modèle affiné / votre LoRA</span></b><em data-l="en">Pro App · $49/mo</em><em data-l="fr">Pro App · 49 $/mois</em></span></label>
                 <label class="opt"><input type="radio" name="building" value="exploring"><span><b><span data-l="en">Just exploring</span><span data-l="fr">J’explore</span></b><em data-l="en">free trial</em><em data-l="fr">essai gratuit</em></span></label>
               </div>
             </fieldset>
@@ -465,17 +482,19 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         </li>
       </ul>
 
-      <div class="term play reveal" aria-label="Structured output example">
+      <div class="term play reveal" aria-label="Structured output example: lease clauses to JSON">
         <div class="term-head"><i></i><i></i><i></i><span class="tt"><span data-l="en">Structured output · sovereign-fast-24b</span><span data-l="fr">Sortie structurée · sovereign-fast-24b</span></span></div>
         <div class="play-in">
-          <span class="who"><span data-l="en">input · clinical note (FR)</span><span data-l="fr">entrée · note clinique</span></span>
-          <p>« Patiente de 72 ans sous warfarine 5 mg die. Ajout de clarithromycine 500 mg BID × 7 jours. Ibuprofène 400 mg PRN pour douleur. Contrôle de l’INR dans 3 jours. »</p>
+          <span class="who"><span data-l="en">input · residential lease (FR)</span><span data-l="fr">entrée · bail résidentiel</span></span>
+          <p>« Loyer mensuel de 1 450 $, payable le 1<sup>er</sup> de chaque mois. Bail de 12 mois à compter du 1<sup>er</sup> juillet 2026. Animaux interdits. Sous-location permise avec l’accord écrit du locateur. Chauffage à la charge du locataire. »</p>
         </div>
 <pre class="play-schema"><span class="c-c">// response_format: json_schema, strict: true</span>
 {
-  medications:  [{ drug_name: <span class="c-k">string</span>, dosage_mg: <span class="c-k">number</span> }],
-  interactions: [{ drugs: <span class="c-k">string</span>[],
-                   severity: <span class="c-s">"high"</span> | <span class="c-s">"moderate"</span> }]
+  rent: { amount_cad: <span class="c-k">number</span>, due_day: <span class="c-k">number</span> },
+  term_months: <span class="c-k">number</span>, start_date: <span class="c-k">string</span>,
+  clauses: [{ topic: <span class="c-k">string</span>,
+              status: <span class="c-s">"allowed"</span> | <span class="c-s">"forbidden"</span> | <span class="c-s">"conditional"</span> }],
+  paid_by_tenant: <span class="c-k">string</span>[]
 }</pre>
         <div class="play-bar">
           <button type="button" class="btn btn-primary btn-sm play-run"><span data-l="en">Run ▸</span><span data-l="fr">Lancer ▸</span></button>
@@ -613,7 +632,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <h3><span data-l="en">Bilingual legal reasoning that stays under Canadian law.</span><span data-l="fr">Un raisonnement juridique bilingue qui reste sous la loi canadienne.</span></h3>
         <p><span data-l="en">Search contracts and case files with bilingual embeddings, extract clauses into structured JSON, and run deep French synthesis on the 70B — confidentiality never leaves Canadian jurisdiction.</span><span data-l="fr">Fouillez contrats et dossiers avec des plongements bilingues, extrayez les clauses en JSON structuré et confiez la synthèse approfondie en français au 70B — la confidentialité ne quitte jamais la juridiction canadienne.</span></p>
         <ul>
-          <li><span data-l="en">Dedicated 70B stream on Pro</span><span data-l="fr">Flux 70B dédié avec Pro</span></li>
+          <li><span data-l="en">FR-70B reasoning included in Pro App</span><span data-l="fr">Raisonnement FR-70B inclus dans Pro App</span></li>
           <li><span data-l="en">Bring your own fine-tuned LoRA</span><span data-l="fr">Apportez votre propre LoRA affinée</span></li>
           <li><span data-l="en">No cross-border transfer to assess</span><span data-l="fr">Aucun transfert hors Québec à évaluer</span></li>
         </ul>
@@ -628,52 +647,53 @@ stream = client.chat.completions.<span class="c-f">create</span>(
   <div class="wrap">
     <div class="head reveal" style="margin-bottom:28px">
       <p class="kicker"><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></p>
-      <h2><span data-l="en">Flat monthly pricing. In Canadian dollars.</span><span data-l="fr">Forfait mensuel fixe. En dollars canadiens.</span></h2>
-      <p class="sub"><span data-l="en">No per-token meter, no USD exchange fees, no surprise invoice after a good launch day.</span><span data-l="fr">Aucun compteur par jeton, aucuns frais de change en USD, aucune facture surprise après une bonne journée de lancement.</span></p>
+      <h2><span data-l="en">Predictable flat monthly plans — zero surprise bills.</span><span data-l="fr">Des forfaits mensuels fixes et prévisibles — zéro facture surprise.</span></h2>
+      <p class="sub"><span data-l="en">Start at $19 CAD/month. Every plan includes a generous unified token pool covering Embeddings, Fast-24B Chat and FR-70B Reasoning. Hit your limit? Your API pauses cleanly instead of racking up surprise overages — or enable optional auto-top-up for uninterrupted production scale.</span><span data-l="fr">À partir de 19 $ CAD par mois. Chaque forfait inclut une généreuse réserve unifiée de jetons pour les plongements, le clavardage Fast-24B et le raisonnement FR-70B. Limite atteinte? Votre API se met proprement en pause au lieu d’accumuler des dépassements surprises — ou activez la recharge automatique facultative pour une production sans interruption.</span></p>
     </div>
     <p class="anchor reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span><span data-l="en">Cheaper than Claude Sonnet or Grok — and cheaper than a single hour of Law 25 legal review.</span><span data-l="fr">Moins cher que Claude Sonnet ou Grok — et moins cher qu’une seule heure de révision juridique Loi 25.</span></span></p>
-    <div class="plans">
-      <article class="plan reveal">
-        <h3><span data-l="en">Free Trial</span><span data-l="fr">Essai gratuit</span></h3>
-        <p class="for"><span data-l="en">Testing latency, French quality &amp; Law 25 fit</span><span data-l="fr">Tester la latence, la qualité du français et l’arrimage à la Loi 25</span></p>
-        <div class="price"><b><span data-l="en">$0</span><span data-l="fr">0 $</span></b></div>
-        <div class="price-note"><span data-l="en">6 weeks for the first 30 · 2 weeks standard</span><span data-l="fr">6 semaines pour les 30 premiers · 2 semaines ensuite</span></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Access to 24B Chat or 70B Reasoning</span><span data-l="fr">Accès au clavardage 24B ou au raisonnement 70B</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">1 concurrent stream</span><span data-l="fr">1 flux simultané</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Up to 100 calls / day · 400 calls / week</span><span data-l="fr">Jusqu’à 100 appels par jour · 400 par semaine</span></li>
-        </ul>
-        <a class="btn btn-ghost" href="#claim" data-pick="exploring"><span data-l="en">Claim 6 weeks free</span><span data-l="fr">Réclamer 6 semaines</span></a>
+
+    <div class="tiers reveal" role="table" aria-label="Plan comparison">
+      <div class="tier-labels" role="rowgroup" aria-hidden="true">
+        <div class="tl-head"></div>
+        <div><span data-l="en">Monthly flat price (CAD)</span><span data-l="fr">Prix mensuel fixe (CAD)</span></div>
+        <div><span data-l="en">Included monthly quota</span><span data-l="fr">Quota mensuel inclus</span><small><span data-l="en">unified credit pool</span><span data-l="fr">réserve de crédits unifiée</span></small></div>
+        <div><span data-l="en">Rate limit</span><span data-l="fr">Limite de débit</span><small><span data-l="en">anti-abuse guardrail</span><span data-l="fr">garde-fou anti-abus</span></small></div>
+        <div><span data-l="en">Who it’s for</span><span data-l="fr">Pour qui</span></div>
+        <div class="tl-foot"></div>
+      </div>
+
+      <article class="tier" role="rowgroup">
+        <h3 class="t-head"><span data-l="en">Free Trial</span><span data-l="fr">Essai gratuit</span></h3>
+        <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b><span data-l="en">$0</span><span data-l="fr">0 $</span></b><small><span data-l="en">6 weeks for the first 30 · 2 weeks standard</span><span data-l="fr">6 semaines pour les 30 premiers · 2 semaines ensuite</span></small></div>
+        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><span data-l="en">Fast-24B Chat or FR-70B Reasoning · up to 100 calls/day, 400 calls/week</span><span data-l="fr">Clavardage Fast-24B ou raisonnement FR-70B · jusqu’à 100 appels par jour, 400 par semaine</span></div>
+        <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">1 concurrent stream</span><span data-l="fr">1 flux simultané</span></div>
+        <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Testing latency, French quality &amp; Law 25 fit.</span><span data-l="fr">Tester la latence, la qualité du français et l’arrimage à la Loi 25.</span></div>
+        <div class="t-cta"><a class="btn btn-ghost" href="#claim" data-pick="exploring"><span data-l="en">Claim 6 weeks free</span><span data-l="fr">Réclamer 6 semaines</span></a></div>
       </article>
-      <article class="plan hot reveal">
+
+      <article class="tier hot" role="rowgroup">
         <span class="badge"><span data-l="en">Indie favourite</span><span data-l="fr">Choix des indés</span></span>
-        <h3>Indie SaaS</h3>
-        <p class="for"><span data-l="en">Indie devs launching SaaS chat features &amp; MVPs</span><span data-l="fr">Devs indépendants qui lancent un clavardage SaaS ou un MVP</span></p>
-        <div class="price"><b><span data-l="en">$19</span><span data-l="fr">19 $</span></b><span><span data-l="en">CAD / mo</span><span data-l="fr">CAD / mois</span></span></div>
-        <div class="price-note"></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Fast 24B bilingual chat, tool calling &amp; strict JSON on dedicated Montréal bare-metal GPUs</span><span data-l="fr">Clavardage bilingue rapide 24B, appels d’outils et JSON strict sur GPU dédiés à Montréal</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Up to 2 concurrent streams</span><span data-l="fr">Jusqu’à 2 flux simultanés</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Fair-use monthly volume — no surprise overages</span><span data-l="fr">Volume mensuel raisonnable — aucun dépassement surprise</span></li>
-        </ul>
-        <a class="btn btn-primary" href="#claim" data-pick="saas_chat"><span data-l="en">Start free, then $19 →</span><span data-l="fr">Commencer gratuitement →</span></a>
+        <h3 class="t-head">Builder</h3>
+        <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b><span data-l="en">$19</span><span data-l="fr">19 $</span></b><span class="per"><span data-l="en">/ mo</span><span data-l="fr">/ mois</span></span></div>
+        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">$25 worth of tokens</span><span data-l="fr">25 $ de jetons</span></b><span data-l="en">~25M fast-24b tokens <em>or</em> 500M embedding tokens</span><span data-l="fr">~25 M de jetons fast-24b <em>ou</em> 500 M de jetons de plongement</span></div>
+        <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">20 req/min · max 16K context/req</span><span data-l="fr">20 req./min · contexte max. 16K par requête</span></div>
+        <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Solo vibe-coders testing &amp; launching their MVP.</span><span data-l="fr">Les vibe-codeurs solo qui testent et lancent leur MVP.</span></div>
+        <div class="t-cta"><a class="btn btn-primary" href="#claim" data-pick="saas_chat"><span data-l="en">Start free, then $19 →</span><span data-l="fr">Commencer gratuitement →</span></a></div>
       </article>
-      <article class="plan reveal">
-        <h3>Pro &amp; Custom</h3>
-        <p class="for"><span data-l="en">Deep reasoning, regulated workflows &amp; specialized models</span><span data-l="fr">Raisonnement approfondi, secteurs réglementés et modèles spécialisés</span></p>
-        <div class="price"><b><span data-l="en">$49</span><span data-l="fr">49 $</span></b><span><span data-l="en">CAD / mo</span><span data-l="fr">CAD / mois</span></span></div>
-        <div class="price-note"></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">70B bilingual reasoning or bring your own LoRA adapter</span><span data-l="fr">Raisonnement bilingue 70B ou votre propre adaptateur LoRA</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">1 dedicated concurrent stream</span><span data-l="fr">1 flux simultané dédié</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Priority onboarding</span><span data-l="fr">Accueil prioritaire</span></li>
-        </ul>
-        <a class="btn btn-ghost" href="#claim" data-pick="reasoning_70b"><span data-l="en">Start free, then $49 →</span><span data-l="fr">Commencer gratuitement →</span></a>
+
+      <article class="tier" role="rowgroup">
+        <h3 class="t-head">Pro App</h3>
+        <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b><span data-l="en">$49</span><span data-l="fr">49 $</span></b><span class="per"><span data-l="en">/ mo</span><span data-l="fr">/ mois</span></span></div>
+        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">$65 worth of tokens</span><span data-l="fr">65 $ de jetons</span></b><span data-l="en">~65M fast-24b tokens <em>+</em> ~10M fr-70b tokens · bring your own LoRA</span><span data-l="fr">~65 M de jetons fast-24b <em>+</em> ~10 M de jetons fr-70b · votre propre LoRA</span></div>
+        <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">60 req/min · max 32K context/req</span><span data-l="fr">60 req./min · contexte max. 32K par requête</span></div>
+        <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Live micro-SaaS apps in production with daily users.</span><span data-l="fr">Les micro-SaaS en production avec des utilisateurs quotidiens.</span></div>
+        <div class="t-cta"><a class="btn btn-ghost" href="#claim" data-pick="reasoning_70b"><span data-l="en">Start free, then $49 →</span><span data-l="fr">Commencer gratuitement →</span></a></div>
       </article>
     </div>
+
     <ul class="foot-notes">
-      <li><span data-l="en">Billed in CAD</span><span data-l="fr">Facturé en CAD</span><span class="dot">•</span><span data-l="en">No USD FX fees</span><span data-l="fr">Aucuns frais de change USD</span><span class="dot">•</span><span data-l="en">No per-token billing surprises</span><span data-l="fr">Aucune surprise de facturation par jeton</span><span class="dot">•</span><span data-l="en">Cancel anytime.</span><span data-l="fr">Annulez en tout temps.</span></li>
-      <li><span data-l="en">Indie &amp; Pro run on dedicated Montréal bare metal (MVP / best-effort uptime; enterprise SLA clusters coming in Phase 2).</span><span data-l="fr">Indie et Pro tournent sur des serveurs dédiés à Montréal (MVP / disponibilité au mieux; grappes avec SLA entreprise prévues en phase 2).</span></li>
+      <li><span data-l="en">Billed in CAD</span><span data-l="fr">Facturé en CAD</span><span class="dot">•</span><span data-l="en">No USD FX fees</span><span data-l="fr">Aucuns frais de change USD</span><span class="dot">•</span><span data-l="en">API pauses at your limit — no overages unless you turn on auto-top-up</span><span data-l="fr">L’API se met en pause à la limite — aucun dépassement sans recharge automatique</span><span class="dot">•</span><span data-l="en">Cancel anytime.</span><span data-l="fr">Annulez en tout temps.</span></li>
+      <li><span data-l="en">Builder &amp; Pro App run on dedicated Montréal bare metal (MVP / best-effort uptime; enterprise SLA clusters coming in Phase 2).</span><span data-l="fr">Builder et Pro App tournent sur des serveurs dédiés à Montréal (MVP / disponibilité au mieux; grappes avec SLA entreprise prévues en phase 2).</span></li>
     </ul>
   </div>
 </section>
@@ -697,7 +717,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
           <div><code>sovereign-fast-24b</code><span>/v1/chat/completions</span><p><span data-l="en">Low-latency chat, tool calling &amp; strict JSON extraction</span><span data-l="fr">Clavardage à faible latence, appels d’outils et extraction JSON stricte</span></p><em><span data-l="en">$0.25 in / $0.75 out CAD per 1M tokens</span><span data-l="fr">0,25 $ entrée / 0,75 $ sortie CAD par 1 M de jetons</span></em></div>
           <div><code>sovereign-fr-70b</code><span>/v1/chat/completions</span><p><span data-l="en">Deep French reasoning &amp; clinical/legal synthesis</span><span data-l="fr">Raisonnement approfondi en français et synthèse clinique ou juridique</span></p><em><span data-l="en">$0.75 in / $2.25 out CAD per 1M tokens</span><span data-l="fr">0,75 $ entrée / 2,25 $ sortie CAD par 1 M de jetons</span></em></div>
         </div>
-        <p><span data-l="en">On Pro you can also call your own LoRA adapter as <code>lora/&lt;your-adapter&gt;</code>.</span><span data-l="fr">Avec Pro, vous pouvez aussi appeler votre propre adaptateur LoRA avec <code>lora/&lt;votre-adaptateur&gt;</code>.</span></p>
+        <p><span data-l="en">These rates are drawn from your plan’s monthly credit pool — you never get a separate per-token bill. On Pro App you can also call your own LoRA adapter as <code>lora/&lt;your-adapter&gt;</code>.</span><span data-l="fr">Ces tarifs sont prélevés sur la réserve de crédits mensuelle de votre forfait — jamais de facture séparée par jeton. Avec Pro App, vous pouvez aussi appeler votre propre adaptateur LoRA avec <code>lora/&lt;votre-adaptateur&gt;</code>.</span></p>
       </details>
       <details>
         <summary><span data-l="en">What is the zero-retention &amp; no-training guarantee?</span><span data-l="fr">En quoi consiste la garantie zéro conservation et zéro entraînement?</span></summary>
@@ -713,7 +733,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </details>
       <details>
         <summary><span data-l="en">How does a custom fine-tune / bring-your-own LoRA work?</span><span data-l="fr">Comment fonctionne un modèle affiné / votre propre LoRA?</span></summary>
-        <p><span data-l="en">On Pro, you send us an adapter trained on a supported base model. We load it on the Montréal GPUs and give you a model ID to call through the same API.</span><span data-l="fr">Avec Pro, vous nous envoyez un adaptateur entraîné sur un modèle de base pris en charge. Nous le chargeons sur les GPU de Montréal et vous donnons un identifiant de modèle à appeler par la même API.</span></p>
+        <p><span data-l="en">On Pro App, you send us an adapter trained on a supported base model. We load it on the Montréal GPUs and give you a model ID to call through the same API.</span><span data-l="fr">Avec Pro App, vous nous envoyez un adaptateur entraîné sur un modèle de base pris en charge. Nous le chargeons sur les GPU de Montréal et vous donnons un identifiant de modèle à appeler par la même API.</span></p>
       </details>
       <details>
         <summary><span data-l="en">Is there an SLA?</span><span data-l="fr">Y a-t-il une entente de niveau de service?</span></summary>
@@ -861,15 +881,14 @@ document.querySelector(".hero .tabs .copy").addEventListener("click", e => {
 /* ---- Structured output playground (sample output, no network call) ---- */
 const PLAY_RAW = [
   '{',
-  '  "medications": [',
-  '    { "drug_name": "warfarine", "dosage_mg": 5 },',
-  '    { "drug_name": "clarithromycine", "dosage_mg": 500 },',
-  '    { "drug_name": "ibuprofène", "dosage_mg": 400 }',
+  '  "rent": { "amount_cad": 1450, "due_day": 1 },',
+  '  "term_months": 12,',
+  '  "start_date": "2026-07-01",',
+  '  "clauses": [',
+  '    { "topic": "animaux", "status": "forbidden" },',
+  '    { "topic": "sous-location", "status": "conditional" }',
   '  ],',
-  '  "interactions": [',
-  '    { "drugs": ["warfarine", "clarithromycine"], "severity": "high" },',
-  '    { "drugs": ["warfarine", "ibuprofène"], "severity": "moderate" }',
-  '  ]',
+  '  "paid_by_tenant": ["chauffage"]',
   '}'
 ];
 const PLAY_LINES = PLAY_RAW.map(l => l.replace(/"[^"]*"(?=\s*:)|"[^"]*"|\b\d+\b/g, (m, i, str) =>
@@ -883,7 +902,7 @@ function playRun(){
   (function step(){
     out.innerHTML += (i ? "\n" : "") + PLAY_LINES[i++];
     if (i < PLAY_LINES.length) playTimer = setTimeout(step, 60);
-    else st.textContent = "✓ " + (root.dataset.lang === "fr" ? "valide selon le schéma" : "valid against schema") + " · usage: 96 in / 118 out";
+    else st.textContent = "✓ " + (root.dataset.lang === "fr" ? "valide selon le schéma" : "valid against schema") + " · usage: 74 in / 61 out";
   })();
 }
 document.querySelector(".play-run").addEventListener("click", playRun);
