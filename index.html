@@ -571,7 +571,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 
     <h3 class="path-title reveal"><span data-l="en">The whole request path</span><span data-l="fr">Le trajet complet d’une requête</span></h3>
 
-    <div class="path reveal" role="img" aria-label="Data path: your app, encrypted tunnel terminating in Beauharnois QC, inference on dedicated Montréal bare-metal GPUs, prompts held only in volatile memory and wiped after the reply. US clouds and model vendors are never in the path.">
+    <div class="path reveal" role="img" aria-label="Data path: your app, post-quantum encrypted tunnel terminating in Beauharnois QC, inference on dedicated Montréal bare-metal GPUs, prompts held only in volatile memory and wiped after the reply. US clouds and model vendors are never in the path.">
       <svg viewBox="0 0 1060 300" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="flow" x1="0" x2="1"><stop offset="0" stop-color="#3d7bff"/><stop offset="1" stop-color="#41d99b"/></linearGradient>
@@ -586,7 +586,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
           <text data-l="en" x="40" y="138" fill="#97a6c2" font-size="13">SaaS · health · legal</text><text data-l="fr" x="40" y="138" fill="#97a6c2" font-size="13">SaaS · santé · juridique</text>
 
           <rect x="300" y="80" width="200" height="84" rx="14" fill="#121c33" stroke="rgba(150,175,220,.3)"/>
-          <text data-l="en" x="320" y="114" font-weight="600">Encrypted tunnel</text><text data-l="fr" x="320" y="114" font-weight="600">Tunnel chiffré</text>
+          <text data-l="en" x="320" y="114" font-weight="600">Post-quantum tunnel</text><text data-l="fr" x="320" y="114" font-weight="600">Tunnel post-quantique</text>
           <text data-l="en" x="320" y="138" fill="#97a6c2" font-size="13">terminates in Beauharnois</text><text data-l="fr" x="320" y="138" fill="#97a6c2" font-size="13">aboutit à Beauharnois</text>
 
           <rect x="560" y="70" width="230" height="104" rx="14" fill="#13234a" stroke="#3d7bff"/>
@@ -614,7 +614,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </svg>
       <div class="path-mobile">
         <div class="pm-step"><span class="pm-dot">1</span><div><b><span data-l="en">Your app</span><span data-l="fr">Votre application</span></b><span data-l="en">SaaS · health · legal</span><span data-l="fr">SaaS · santé · juridique</span></div></div>
-        <div class="pm-step"><span class="pm-dot">2</span><div><b><span data-l="en">Encrypted tunnel</span><span data-l="fr">Tunnel chiffré</span></b><span data-l="en">terminates in Beauharnois, QC</span><span data-l="fr">aboutit à Beauharnois (QC)</span></div></div>
+        <div class="pm-step"><span class="pm-dot">2</span><div><b><span data-l="en">Post-quantum encrypted tunnel</span><span data-l="fr">Tunnel à chiffrement post-quantique</span></b><span data-l="en">terminates in Beauharnois, QC</span><span data-l="fr">aboutit à Beauharnois (QC)</span></div></div>
         <div class="pm-step"><span class="pm-dot">3</span><div><b><span data-l="en">Dedicated Montréal bare-metal GPUs</span><span data-l="fr">GPU dédiés à Montréal</span></b><span>24B · 70B · embed · LoRA</span></div></div>
         <div class="pm-step"><span class="pm-dot">4</span><div><b><span data-l="en">Volatile memory (RAM/VRAM), wiped after reply</span><span data-l="fr">Mémoire volatile (RAM/VRAM), effacée après la réponse</span></b><span data-l="en">tokens stream back to your users</span><span data-l="fr">les jetons reviennent à vos utilisateurs</span></div></div>
         <div class="pm-blocked"><b>✕ <span data-l="en">Never in the path:</span><span data-l="fr">Jamais sur le trajet :</span></b> AWS US-East · OpenAI · Anthropic · <span data-l="en">US edge proxies</span><span data-l="fr">proxys américains</span></div>
@@ -638,6 +638,8 @@ stream = client.chat.completions.<span class="c-f">create</span>(
           <dt><span data-l="en">Processing location</span><span data-l="fr">Lieu du traitement</span></dt><dd>Montréal, QC</dd>
           <dt><span data-l="en">Hardware</span><span data-l="fr">Matériel</span></dt><dd><span data-l="en">Dedicated bare-metal GPUs</span><span data-l="fr">GPU dédiés</span></dd>
           <dt><span data-l="en">Network edge</span><span data-l="fr">Point d’entrée réseau</span></dt><dd>Beauharnois, QC</dd>
+          <dt><span data-l="en">Encryption in transit</span><span data-l="fr">Chiffrement en transit</span></dt><dd><span class="y"><span data-l="en">TLS 1.3 + ML-KEM (post-quantum)</span><span data-l="fr">TLS 1.3 + ML-KEM (post-quantique)</span></span></dd>
+          <dt><span data-l="en">Encryption at rest</span><span data-l="fr">Chiffrement au repos</span></dt><dd>AES-256</dd>
           <dt><span data-l="en">Transfer outside Québec</span><span data-l="fr">Transfert hors Québec</span></dt><dd><span class="y"><span data-l="en">None</span><span data-l="fr">Aucun</span></span></dd>
           <dt><span data-l="en">US sub-processors</span><span data-l="fr">Sous-traitants américains</span></dt><dd><span class="y"><span data-l="en">None</span><span data-l="fr">Aucun</span></span></dd>
           <dt><span data-l="en">Prompt / output storage</span><span data-l="fr">Stockage invites / réponses</span></dt><dd><span class="y"><span data-l="en">Volatile memory only (RAM/VRAM)</span><span data-l="fr">Mémoire volatile seulement (RAM/VRAM)</span></span></dd>
@@ -762,7 +764,11 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </details>
       <details>
         <summary><span data-l="en">How do you handle security?</span><span data-l="fr">Comment gérez-vous la sécurité?</span></summary>
-        <p><span data-l="en">Accounts use multi-factor authentication. You get usage alerts, all client data is encrypted at rest, traffic is encrypted end to end from your app to the Montréal node, and you can revoke any API key at any time.</span><span data-l="fr">Les comptes utilisent l’authentification multifacteur. Vous recevez des alertes d’usage, toutes les données clients sont chiffrées au repos, le trafic est chiffré de bout en bout entre votre application et le nœud de Montréal, et vous pouvez révoquer une clé API en tout temps.</span></p>
+        <p><span data-l="en">Accounts use multi-factor authentication. You get usage alerts, account data is encrypted at rest with AES-256, every network hop from your app to our GPUs is encrypted with post-quantum key exchange, and you can revoke any API key at any time.</span><span data-l="fr">Les comptes utilisent l’authentification multifacteur. Vous recevez des alertes d’usage, les données de compte sont chiffrées au repos en AES-256, chaque segment réseau entre votre application et nos GPU est chiffré avec un échange de clés post-quantique, et vous pouvez révoquer une clé API en tout temps.</span></p>
+      </details>
+      <details>
+        <summary><span data-l="en">Is the connection post-quantum?</span><span data-l="fr">La connexion est-elle post-quantique?</span></summary>
+        <p><span data-l="en">Yes, on every hop. Your app reaches our Beauharnois edge over TLS 1.3 with hybrid <b>X25519MLKEM768</b> key exchange (ML-KEM, NIST FIPS 203, combined with classical X25519). From the edge to our GPUs, traffic runs through WireGuard with a pre-shared key that <b>Rosenpass</b> renews every two minutes using post-quantum key exchange. This protects your prompts against “harvest now, decrypt later” attacks. Recent browsers, OpenSSL 3.5+ and Go 1.24+ use the hybrid exchange automatically, while older TLS libraries fall back to X25519. Every API response includes an <code>x-stlaurent-tls-group</code> header, so you can check which key exchange your connection used.</span><span data-l="fr">Oui, sur chaque segment. Votre application joint notre point d’entrée de Beauharnois en TLS 1.3 avec l’échange de clés hybride <b>X25519MLKEM768</b> (ML-KEM, NIST FIPS 203, combiné au X25519 classique). Entre ce point d’entrée et nos GPU, le trafic passe par WireGuard avec une clé prépartagée que <b>Rosenpass</b> renouvelle toutes les deux minutes par un échange de clés post-quantique. Vos invites sont ainsi protégées contre les attaques « collecter maintenant, déchiffrer plus tard ». Les navigateurs récents, OpenSSL 3.5+ et Go 1.24+ utilisent l’échange hybride automatiquement, tandis que les bibliothèques TLS plus anciennes se rabattent sur X25519. Chaque réponse de l’API comprend un en-tête <code>x-stlaurent-tls-group</code> qui vous permet de vérifier l’échange de clés utilisé par votre connexion.</span></p>
       </details>
       <details>
         <summary><span data-l="en">How does a custom fine-tune / bring-your-own LoRA work?</span><span data-l="fr">Comment fonctionne un modèle affiné / votre propre LoRA?</span></summary>
