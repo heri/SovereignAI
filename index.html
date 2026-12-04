@@ -119,6 +119,8 @@ h1 .grad{background:linear-gradient(90deg,#fff 0%,var(--ice) 40%,var(--blue-2) 1
 .confirm .spotnum{font-family:var(--mono);color:var(--ice);font-weight:600}
 .confirm .v{display:none}
 .confirm[data-v="spot"] .v-spot,.confirm[data-v="full"] .v-full,.confirm[data-v="plain"] .v-plain{display:block}
+.confirm[data-v="full"] .h-found,.confirm:not([data-v="full"]) .h-wait{display:none}
+.confirm .wl-pos[hidden]{display:none}
 .signup.done form{display:none}
 .signup.done .confirm{display:block;animation:pop .4s ease}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -353,6 +355,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       <a href="#use-cases"><span data-l="en">Use cases</span><span data-l="fr">Cas d’usage</span></a>
       <a href="#pricing"><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a>
       <a href="#faq">FAQ</a>
+      <a href="/blog/"><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language / Langue">
       <button type="button" data-set="en" aria-label="English">EN</button>
@@ -419,13 +422,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
           <div class="err err-email" role="alert"><span data-l="en">Please enter your name and a valid email address.</span><span data-l="fr">Veuillez entrer votre nom et une adresse courriel valide.</span></div>
           <div class="err err-send" role="alert"><span data-l="en">We couldn’t save your spot. Please try again in a moment.</span><span data-l="fr">Nous n’avons pas pu réserver votre place. Réessayez dans un instant.</span></div>
           <div class="micro">
-            <span data-l="en">No credit card. Zero spam. <b>Limited to the first 30 verified builders.</b></span>
-            <span data-l="fr">Aucune carte de crédit. Zéro pourriel. <b>Limité aux 30 premiers bâtisseurs vérifiés.</b></span>
+            <span data-l="en">No credit card. Zero spam. <b>6 weeks free for the first 30 verified builders, then a waiting list.</b></span>
+            <span data-l="fr">Aucune carte de crédit. Zéro pourriel. <b>6 semaines gratuites pour les 30 premiers bâtisseurs vérifiés, puis une liste d’attente.</b></span>
           </div>
         </form>
         <div class="confirm" aria-live="polite" data-v="plain">
           <div class="tick"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-          <h3><span data-l="en">You’re on the founding list!</span><span data-l="fr">Vous êtes sur la liste fondatrice!</span></h3>
+          <h3><span class="h-found"><span data-l="en">You’re on the founding list!</span><span data-l="fr">Vous êtes sur la liste fondatrice!</span></span><span class="h-wait"><span data-l="en">You’re on the waiting list</span><span data-l="fr">Vous êtes sur la liste d’attente</span></span></h3>
           <div class="v v-spot">
             <p data-l="en">Spot <span class="spotnum">#<span class="my-spot"></span></span> of 30 reserved for 6 weeks free. Reply to our welcome email with your SaaS or LoRA use case for priority onboarding.</p>
             <p data-l="fr">Place <span class="spotnum">no <span class="my-spot"></span></span> sur 30 réservée pour 6 semaines gratuites. Répondez à notre courriel de bienvenue avec votre cas d’usage SaaS ou LoRA pour un accueil prioritaire.</p>
@@ -435,8 +438,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
             <p data-l="fr">Votre demande pour l’une des 30 places fondatrices (6 semaines gratuites) est reçue. Répondez à notre courriel de bienvenue avec votre cas d’usage SaaS ou LoRA pour un accueil prioritaire.</p>
           </div>
           <div class="v v-full">
-            <p data-l="en">The 30 founding spots are taken, but you’re on the list for the standard 2-week free trial. Reply to our welcome email with your use case. Strong fits still get priority onboarding.</p>
-            <p data-l="fr">Les 30 places fondatrices sont prises, mais vous êtes inscrit pour l’essai gratuit standard de 2 semaines. Répondez à notre courriel de bienvenue avec votre cas d’usage : les meilleurs projets ont quand même un accueil prioritaire.</p>
+            <p data-l="en">The 30 founding spots are taken, but your request is saved<span class="wl-pos" hidden>: you’re <span class="spotnum">#<span class="my-wait"></span></span> on the waiting list</span>. We’ll contact you by email as soon as we can let you in. Tell us about your project in the meantime: strong fits get priority.</p>
+            <p data-l="fr">Les 30 places fondatrices sont prises, mais votre demande est enregistrée<span class="wl-pos" hidden> : vous êtes <span class="spotnum">no <span class="my-wait"></span></span> sur la liste d’attente</span>. Nous vous contacterons par courriel dès que nous pourrons vous accueillir. Parlez-nous de votre projet d’ici là : les meilleurs projets ont la priorité.</p>
           </div>
         </div>
       </div>
@@ -855,7 +858,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 <footer>
   <div class="wrap">
     <span>© 2026 St Laurent AI · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
-    <span><a href="#pricing"><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="#faq">FAQ</a> · <a href="#claim"><span data-l="en">Founding list</span><span data-l="fr">Liste fondatrice</span></a></span>
+    <span><a href="#pricing"><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="#faq">FAQ</a> · <a href="#claim"><span data-l="en">Founding list</span><span data-l="fr">Liste fondatrice</span></a> · <a href="/blog/"><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a></span>
   </div>
 </footer>
 
@@ -931,7 +934,13 @@ document.querySelectorAll(".signup-form").forEach(form => {
         const out = await res.json();
         if (!out.ok) throw new Error(out.error || "failed");
         if (out.spot) { box.querySelectorAll(".my-spot").forEach(e => e.textContent = out.spot); v = "spot"; }
-        else if (out.full) v = "full";
+        else if (out.full) {
+          v = "full";
+          if (out.waitlist) {
+            box.querySelectorAll(".my-wait").forEach(e => e.textContent = out.waitlist);
+            box.querySelectorAll(".wl-pos").forEach(e => e.hidden = false);
+          }
+        }
       } catch (e) {
         btn.disabled = false; show(".err-send", true); return;
       }

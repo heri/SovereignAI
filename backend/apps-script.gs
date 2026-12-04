@@ -1,11 +1,13 @@
 // Founding-list backend: appends each signup to a Google Sheet and returns the spot number.
+// Nobody is turned away: after the 30 founding spots, signups are saved with status "waitlist".
 // Setup: backend/README.md
 
 const SHEET_NAME = "Signups";
 const FOUNDING_SPOTS = 30;
 const COLUMNS = [
   "timestamp", "name", "email", "website", "building", "details", "lang",
-  "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "referrer", "landing"
+  "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "referrer", "landing",
+  "status" // "founding" (first 30) or "waitlist"; last, so older sheets only gain a column
 ];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_LEN = { details: 2000, referrer: 500, landing: 500 };
@@ -26,6 +28,7 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sheet.getLastRow() === 0) sheet.appendRow(COLUMNS);
+    else if (sheet.getRange(1, COLUMNS.length).getValue() !== "status") sheet.getRange(1, COLUMNS.length).setValue("status");
 
     const rows = sheet.getLastRow() - 1;
     const emailCol = COLUMNS.indexOf("email") + 1;
@@ -39,13 +42,16 @@ function doPost(e) {
       const row = COLUMNS.map(c => {
         if (c === "timestamp") return new Date();
         if (c === "email") return email;
+        if (c === "status") return emails.length < FOUNDING_SPOTS ? "founding" : "waitlist";
         // leading "=" would turn user input into a formula
         return String(data[c] || "").trim().slice(0, MAX_LEN[c] || 300).replace(/^[=+\-@]/, "'$&");
       });
       sheet.appendRow(row);
       spot = emails.length + 1;
     }
-    return json(spot <= FOUNDING_SPOTS ? { ok: true, spot } : { ok: true, full: true });
+    if (spot <= FOUNDING_SPOTS) return json({ ok: true, spot });
+    // "full" kept for pages loaded before this version
+    return json({ ok: true, full: true, waitlist: spot - FOUNDING_SPOTS });
   } finally {
     lock.releaseLock();
   }

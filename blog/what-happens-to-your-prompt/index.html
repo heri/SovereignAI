@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="What happens to your prompt: every hop, from your app to our hardware and back · St Laurent AI" data-title-fr="Ce qui arrive à votre requête : chaque étape, de votre application à notre matériel, aller-retour · St Laurent AI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens to your prompt: every hop, from your app to our hardware and back · St Laurent AI</title>
+<meta name="description" content="The whole path a request takes, what protects it at each step, and what is left behind when the answer is sent.">
+<link rel="canonical" href="https://stlaurentai.ca/blog/what-happens-to-your-prompt/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What happens to your prompt: every hop, from your app to our hardware and back · St Laurent AI">
+<meta property="og:description" content="The whole path a request takes, what protects it at each step, and what is left behind when the answer is sent.">
+<meta property="og:url" content="https://stlaurentai.ca/blog/what-happens-to-your-prompt/">
+<meta property="og:site_name" content="St Laurent AI">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7bff'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-keep-lang aria-label="St Laurent AI"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d7bff"/><path d="M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="15" r="2.6" fill="#fff"/></svg> St Laurent AI</a>
+    <div class="navlinks">
+      <a href="/#api" data-keep-lang>API</a>
+      <a href="/#sovereignty" data-keep-lang><span data-l="en">Sovereignty</span><span data-l="fr">Souveraineté</span></a>
+      <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a>
+      <a class="keep" href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set="en" aria-label="English">EN</button>
+      <button type="button" data-set="fr" aria-label="Français">FR</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/#claim" data-keep-lang><span data-l="en">Try it free</span><span data-l="fr">Essai gratuit</span></a>
+  </div>
+</nav>
+<main id="main">
+  <div class="wrap">
+    <article>
+      <p class="kicker"><a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <span data-l="en">Security</span><span data-l="fr">Sécurité</span></p>
+      <h1 data-l="en">What happens to your prompt: every hop, from your app to our hardware and back</h1><h1 data-l="fr">Ce qui arrive à votre requête : chaque étape, de votre application à notre matériel, aller-retour</h1>
+      <p class="meta">St Laurent AI · <time datetime="2026-12-04"><span data-l="en">December 4, 2026</span><span data-l="fr">4 décembre 2026</span></time> · <span data-l="en">6 min read</span><span data-l="fr">6 min de lecture</span></p>
+      <div data-l="en">
+<p class="lede">Sovereignty claims are easy to write and hard to check. So instead of telling you we’re secure, here is the whole path a prompt takes, hop by hop: what protects it at each step, and what is left behind once the answer is sent. Everything here is something you, or your security reviewer, can ask us to show.</p>
+
+<h2>1. Your app to our gateway, in Beauharnois</h2>
+<p>Your app calls an OpenAI-compatible endpoint over TLS 1.3. On every connection we offer a hybrid post-quantum key exchange, X25519 combined with ML-KEM-768. If your TLS library supports it (current browsers, Go 1.24 and later, OpenSSL 3.5 and later), it’s used. Older runtimes fall back to classic X25519.</p>
+<p>You don’t have to take our word for it. Every response carries an <code>x-stlaurent-tls-group</code> header that names the key exchange that protected your connection. <code>x25519mlkem768</code> means post-quantum.</p>
+<p>Why it matters: “harvest now, decrypt later”. Traffic recorded today could be decrypted by a quantum computer years from now. Health records and legal files stay sensitive for decades, so the key exchange is what needs protecting today.</p>
+<div class="note">Certificates still use classical signatures, because the web has no post-quantum certificates yet. That doesn’t help someone decrypt traffic they recorded: the key exchange does that job.</div>
+
+<h2>2. The gateway checks, in memory, and keeps no copy</h2>
+<p>The gateway runs on a server in OVHcloud’s data centre in Beauharnois, south of Montréal. We name our host because you should know it: OVHcloud Canada belongs to a French group. We don’t treat any host as invisible, so the gateway is designed to hold nothing worth taking.</p>
+<ul>
+<li>It checks your key, your limits and your balance in memory, then forwards the request. Your prompt is never written to disk, to a log or to a database.</li>
+<li>Its database holds account emails, hashed keys and usage counts per minute. No prompt and no answer, ever.</li>
+<li>That database sits on an encrypted volume that only our own hardware in Montréal can unlock. A copy of the disk taken at the host can’t be read.</li>
+<li>Backups are encrypted before they leave the server.</li>
+</ul>
+
+<h2>3. Gateway to our hardware: a second post-quantum tunnel</h2>
+<p>From Beauharnois, the request travels to our own machines in Montréal through a WireGuard tunnel. Its key is renewed about every two minutes by Rosenpass, a post-quantum key exchange. Our machines connect out to the gateway, so no port is open to the internet on our side.</p>
+
+<h2>4. The model runs, in memory only</h2>
+<p>The model reads your prompt and writes the answer in memory. The answer streams back to you along the same path as it’s produced. When the reply is done, that memory is released. Nothing is written to disk, and nothing is used to train any model.</p>
+
+<h2>What stays behind</h2>
+<p>For each request we keep: which key made it, which model answered, how many tokens went in and out, how long it took, whether it succeeded, and which key exchange protected it. That’s what billing, limits and your usage dashboard need.</p>
+<p>We don’t keep the text of your prompt or of the answer: not in logs, not in the database, not in crash reports.</p>
+<p>“Zero retention” is easy to promise and easy to break by accident: one debug line in a log is enough. So we test it. Our test suite sends a unique marker string through every endpoint, error paths included, then searches every log and every table. If the marker turns up anywhere, the test fails and nothing ships.</p>
+
+<h2>What is never in the path</h2>
+<ul>
+<li><strong>No US cloud.</strong> Not for the gateway, not for the models.</li>
+<li><strong>No US model vendor.</strong> OpenAI, Anthropic and Google never see your request: we serve open-weight models on our own hardware.</li>
+<li><strong>No US proxy or CDN</strong> in front of the API.</li>
+</ul>
+
+<h2>Ask us</h2>
+<p>If you’re running a security review, a Law 25 privacy impact assessment or a vendor questionnaire, write to us. We’ll walk through this path with you and show you what we’ve described here.</p>
+</div>
+      <div data-l="fr">
+<p class="lede">Il est facile d’écrire qu’on est souverain, et difficile de le vérifier. Alors au lieu de vous dire que nous sommes sécuritaires, voici le trajet complet d’une requête, étape par étape : ce qui la protège à chaque étape, et ce qui reste une fois la réponse envoyée. Tout ce qui suit, vous ou la personne qui fait votre revue de sécurité pouvez nous demander de le montrer.</p>
+
+<h2>1. De votre application à notre passerelle, à Beauharnois</h2>
+<p>Votre application appelle un point d’accès compatible OpenAI en TLS 1.3. À chaque connexion, nous offrons un échange de clés hybride post-quantique : X25519 combiné à ML-KEM-768. Si votre bibliothèque TLS le prend en charge (navigateurs récents, Go 1.24 et plus, OpenSSL 3.5 et plus), il est utilisé. Les environnements plus anciens se rabattent sur X25519 classique.</p>
+<p>Vous n’avez pas à nous croire sur parole. Chaque réponse porte un en-tête <code>x-stlaurent-tls-group</code> qui nomme l’échange de clés qui a protégé votre connexion. <code>x25519mlkem768</code> veut dire post-quantique.</p>
+<p>Pourquoi c’est important : « récolter maintenant, déchiffrer plus tard ». Le trafic enregistré aujourd’hui pourrait être déchiffré par un ordinateur quantique dans quelques années. Les dossiers médicaux et juridiques restent sensibles pendant des décennies : c’est l’échange de clés qu’il faut protéger dès aujourd’hui.</p>
+<div class="note">Les certificats utilisent encore des signatures classiques, parce que le Web n’a pas encore de certificats post-quantiques. Ça n’aide pas quelqu’un à déchiffrer du trafic enregistré : c’est l’échange de clés qui protège contre ça.</div>
+
+<h2>2. La passerelle vérifie, en mémoire, et ne garde aucune copie</h2>
+<p>La passerelle roule sur un serveur du centre de données d’OVHcloud à Beauharnois, au sud de Montréal. Nous nommons notre hébergeur parce que vous devez le savoir : OVHcloud Canada appartient à un groupe français. Nous ne considérons aucun hébergeur comme invisible : la passerelle est donc conçue pour ne rien contenir qui vaille la peine d’être saisi.</p>
+<ul>
+<li>Elle vérifie votre clé, vos limites et votre solde en mémoire, puis transmet la requête. Votre requête n’est jamais écrite sur disque, dans un journal ou dans une base de données.</li>
+<li>Sa base de données contient les courriels des comptes, des clés hachées et des compteurs d’utilisation par minute. Jamais de requête ni de réponse.</li>
+<li>Cette base de données est sur un volume chiffré que seul notre propre matériel à Montréal peut déverrouiller. Une copie du disque prise chez l’hébergeur est illisible.</li>
+<li>Les sauvegardes sont chiffrées avant de quitter le serveur.</li>
+</ul>
+
+<h2>3. De la passerelle à notre matériel : un deuxième tunnel post-quantique</h2>
+<p>De Beauharnois, la requête se rend à nos propres machines à Montréal par un tunnel WireGuard. Sa clé est renouvelée environ toutes les deux minutes par Rosenpass, un échange de clés post-quantique. Ce sont nos machines qui se connectent à la passerelle : aucun port n’est ouvert sur Internet de notre côté.</p>
+
+<h2>4. Le modèle travaille, en mémoire seulement</h2>
+<p>Le modèle lit votre requête et rédige la réponse en mémoire. La réponse vous revient en continu par le même trajet, au fur et à mesure. Une fois la réponse terminée, cette mémoire est libérée. Rien n’est écrit sur disque, et rien ne sert à entraîner un modèle.</p>
+
+<h2>Ce qui reste</h2>
+<p>Pour chaque requête, nous gardons : quelle clé l’a faite, quel modèle a répondu, combien de jetons sont entrés et sortis, combien de temps ça a pris, si ça a réussi, et quel échange de clés l’a protégée. C’est ce qu’il faut pour la facturation, les limites et votre tableau de bord d’utilisation.</p>
+<p>Nous ne gardons pas le texte de votre requête ni celui de la réponse : ni dans les journaux, ni dans la base de données, ni dans les rapports de plantage.</p>
+<p>« Zéro conservation », c’est facile à promettre et facile à briser par accident : une seule ligne de débogage dans un journal suffit. Alors nous le testons. Notre suite de tests envoie une chaîne témoin unique dans chaque point d’accès, y compris les cas d’erreur, puis fouille chaque journal et chaque table. Si la chaîne apparaît quelque part, le test échoue et rien n’est déployé.</p>
+
+<h2>Ce qui n’est jamais dans le trajet</h2>
+<ul>
+<li><strong>Aucun nuage américain.</strong> Ni pour la passerelle, ni pour les modèles.</li>
+<li><strong>Aucun fournisseur de modèles américain.</strong> OpenAI, Anthropic et Google ne voient jamais votre requête : nous servons des modèles à poids ouverts sur notre propre matériel.</li>
+<li><strong>Aucun mandataire ni CDN américain</strong> devant l’API.</li>
+</ul>
+
+<h2>Posez-nous la question</h2>
+<p>Si vous faites une revue de sécurité, une évaluation des facteurs relatifs à la vie privée (Loi 25) ou un questionnaire fournisseur, écrivez-nous. Nous parcourrons ce trajet avec vous et vous montrerons ce que nous décrivons ici.</p>
+</div>
+      <aside class="cta">
+      <p><b><span data-l="en">Try it on your own data</span><span data-l="fr">Essayez-le sur vos propres données</span></b><span data-l="en">Free trial, no credit card. The API is OpenAI-compatible: change one baseURL.</span><span data-l="fr">Essai gratuit, sans carte de crédit. L’API est compatible OpenAI : changez une baseURL.</span></p>
+      <a class="btn btn-primary" href="/#claim" data-keep-lang><span data-l="en">Start free →</span><span data-l="fr">Commencer gratuitement →</span></a>
+    </aside>
+      <section class="more">
+        <h2><span data-l="en">Also on the blog</span><span data-l="fr">Aussi sur le blogue</span></h2>
+        <ul class="posts">
+      <li><a href="/blog/why-quebec-french-first/" data-keep-lang>
+        <h3><span data-l="en">Why we build in Québec, in French first</span><span data-l="fr">Pourquoi nous bâtissons au Québec, en français d’abord</span></h3>
+        <p><span data-l="en">Canada’s strictest privacy law, French as a first language, clean energy, and hardware we own.</span><span data-l="fr">La loi sur la vie privée la plus exigeante au Canada, le français comme première langue, une énergie propre, et du matériel qui nous appartient.</span></p>
+        <p class="meta"><span data-l="en">Why Québec</span><span data-l="fr">Pourquoi le Québec</span> · <time datetime="2026-12-04"><span data-l="en">December 4, 2026</span><span data-l="fr">4 décembre 2026</span></time> · <span data-l="en">5 min read</span><span data-l="fr">5 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/who-its-for/" data-keep-lang>
+        <h3><span data-l="en">Who St Laurent AI is for, and who it isn’t</span><span data-l="fr">À qui s’adresse St Laurent AI, et à qui il ne s’adresse pas</span></h3>
+        <p><span data-l="en">Indie builders, small businesses with sensitive data, teams that outgrow shared plans, and the cases where you should look elsewhere.</span><span data-l="fr">Les bâtisseurs indépendants, les petites entreprises aux données sensibles, les équipes qui dépassent les forfaits partagés, et les cas où il vaut mieux regarder ailleurs.</span></p>
+        <p class="meta"><span data-l="en">How we think</span><span data-l="fr">Notre approche</span> · <time datetime="2026-12-04"><span data-l="en">December 4, 2026</span><span data-l="fr">4 décembre 2026</span></time> · <span data-l="en">4 min read</span><span data-l="fr">4 min de lecture</span></p>
+      </a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 St-LaurentAI inc. · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
+    <span><a href="/" data-keep-lang><span data-l="en">Home</span><span data-l="fr">Accueil</span></a> · <a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="/#faq" data-keep-lang>FAQ</a></span>
+  </div>
+</footer>
+<script src="/blog/blog.js"></script>
+</body>
+</html>
