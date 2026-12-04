@@ -261,6 +261,22 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
 .t-who{color:var(--muted)}
 .t-cta{display:flex;align-items:center}
 .t-cta .btn{width:100%}
+/* dedicated (by agreement) */
+.dedicated{margin-top:28px;border:1px solid var(--line-2);border-radius:20px;background:linear-gradient(135deg,var(--panel-2),var(--panel) 60%);padding:32px;display:grid;grid-template-columns:1fr 1.25fr .8fr;gap:36px}
+.dedicated .d-tag{display:inline-block;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ice);border:1px solid var(--line-2);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.dedicated h3{font-family:var(--display);font-size:28px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.15}
+.dedicated .d-price{font:500 13px var(--mono);color:var(--blue-2);margin:0 0 14px}
+.dedicated p{color:var(--muted);font-size:15px;margin:0 0 12px}
+.dedicated ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px}
+.dedicated ul li{display:flex;gap:10px}
+.dedicated ul li::before{content:"→";color:var(--blue-2);flex:none}
+.dedicated ol li::marker{color:var(--blue-2);font-weight:600}
+.dedicated ol{margin:0 0 18px;padding-left:1.2em;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.dedicated .d-cta{display:flex;flex-direction:column;gap:10px}
+.dedicated .d-cta .btn{width:100%}
+.dedicated .d-note{font-size:12.5px;color:var(--dim);margin:6px 0 0}
+@media (max-width:1060px){.dedicated{grid-template-columns:1fr;gap:24px;max-width:540px;padding:26px 22px}}
+
 @media (max-width:1060px){
   .tiers{grid-template-columns:1fr;gap:20px;max-width:540px}
   .tier-labels{display:none}
@@ -381,9 +397,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
             <fieldset class="full">
               <legend><span data-l="en">What are you building?</span><span data-l="fr">Que construisez-vous?</span> <span class="opt-tag"><span data-l="en">(optional)</span><span data-l="fr">(facultatif)</span></span></legend>
               <div class="opts">
-                <label class="opt"><input type="radio" name="building" value="saas_chat"><span><b><span data-l="en">SaaS Chat / MVP</span><span data-l="fr">Clavardage SaaS / MVP</span></b><em data-l="en">Builder · $19/mo</em><em data-l="fr">Builder · 19 $/mois</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="saas_chat"><span><b><span data-l="en">SaaS Chat / MVP</span><span data-l="fr">Clavardage SaaS / MVP</span></b><em data-l="en">Builder · $14/mo</em><em data-l="fr">Builder · 14 $/mois</em></span></label>
                 <label class="opt"><input type="radio" name="building" value="reasoning_70b"><span><b><span data-l="en">70B Reasoning</span><span data-l="fr">Raisonnement 70B</span></b><em data-l="en">Pro App · $49/mo</em><em data-l="fr">Pro App · 49 $/mois</em></span></label>
                 <label class="opt"><input type="radio" name="building" value="lora"><span><b><span data-l="en">Custom Fine-Tune / BYO LoRA</span><span data-l="fr">Modèle affiné / votre LoRA</span></b><em data-l="en">Pro App · $49/mo</em><em data-l="fr">Pro App · 49 $/mois</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="dedicated"><span><b><span data-l="en">Dedicated hardware</span><span data-l="fr">Matériel dédié</span></b><em data-l="en">by agreement</em><em data-l="fr">sur entente</em></span></label>
                 <label class="opt"><input type="radio" name="building" value="exploring"><span><b><span data-l="en">Just exploring</span><span data-l="fr">J’explore</span></b><em data-l="en">free trial</em><em data-l="fr">essai gratuit</em></span></label>
               </div>
             </fieldset>
@@ -486,7 +503,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
           <code>POST /v1/embeddings</code>
           <b><span data-l="en">Bilingual embeddings for search &amp; RAG</span><span data-l="fr">Plongements bilingues pour la recherche et le RAG</span></b>
           <span><span data-l="en">8K context. Hundreds of chunks per second (~5–15 ms per document chunk).</span><span data-l="fr">Contexte de 8K. Des centaines de segments par seconde (~5 à 15 ms par segment).</span></span>
-          <em><span data-l="en">$0.05 CAD / 1M tokens</span><span data-l="fr">0,05 $ CAD / 1 M de jetons</span></em>
+          <em><span data-l="en">$0.01 CAD / 1M tokens</span><span data-l="fr">0,01 $ CAD / 1 M de jetons</span></em>
         </li>
         <li>
           <code>response_format: { type: "json_schema", strict: true }</code>
@@ -545,18 +562,18 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <p><span data-l="en">Google and Microsoft are headquartered in the US. Under 18 U.S.C. § 2713, US authorities can compel them to hand over data in their custody or control, even when the servers are in Montréal or Toronto, often with a gag order that stops them from telling you. Canada still has no bilateral CLOUD Act exemption agreement with the US.</span><span data-l="fr">Google et Microsoft ont leur siège aux États-Unis. En vertu du 18 U.S.C. § 2713, les autorités américaines peuvent les obliger à remettre les données sous leur garde ou leur contrôle, même quand les serveurs sont à Montréal ou à Toronto, souvent avec une ordonnance de non-divulgation qui les empêche de vous en informer. Le Canada n’a toujours pas d’accord bilatéral d’exemption au CLOUD Act avec les États-Unis.</span></p>
       </li>
       <li>
-        <h3><span data-l="en">Ottawa draws the same line</span><span data-l="fr">Ottawa fait la même distinction</span></h3>
-        <p><span data-l="en">Under Canada’s AI Compute Access Fund, US hyperscalers running in Canada only qualify for the 50% foreign-owned tier. 100% Canadian-owned and operated infrastructure qualifies for the 80% sovereign tier.</span><span data-l="fr">Dans le Fonds d’accès au calcul pour l’IA du Canada, les infonuagiques américains établis au Canada n’ont droit qu’au palier de 50 % des entreprises sous contrôle étranger. Une infrastructure à 100 % de propriété et d’exploitation canadiennes a droit au palier souverain de 80 %.</span></p>
+        <h3><span data-l="en">Open models, nothing locked in</span><span data-l="fr">Des modèles ouverts, rien de verrouillé</span></h3>
+        <p><span data-l="en">Every model we serve has open weights. Your prompts, your fine-tunes and your LoRA adapters stay yours, and they run anywhere. Choosing us is never a one-way door.</span><span data-l="fr">Chaque modèle que nous servons a des poids ouverts. Vos requêtes, vos modèles affinés et vos adaptateurs LoRA restent à vous et fonctionnent partout. Nous choisir n’est jamais une porte à sens unique.</span></p>
       </li>
       <li>
         <h3><span data-l="en">Less setup, billed in CAD</span><span data-l="fr">Moins de configuration, facturé en dollars canadiens</span></h3>
-        <p><span data-l="en">On Vertex or Azure you deal with IAM policies, quota approvals, USD billing and provisioned-throughput minimums for larger open models. Here you swap one <code>baseURL</code> and pay a flat $19–$49 CAD a month, on Canadian-incorporated bare metal in Québec with no US corporate parent.</span><span data-l="fr">Sur Vertex ou Azure, vous gérez des politiques IAM, des demandes de quota, une facturation en USD et des minimums de débit provisionné pour les grands modèles ouverts. Ici, vous changez une <code>baseURL</code> et payez un forfait fixe de 19 $ à 49 $ CAD par mois, sur des serveurs dédiés au Québec, exploités par une société canadienne sans société mère américaine.</span></p>
+        <p><span data-l="en">On Vertex or Azure you deal with IAM policies, quota approvals, USD billing and provisioned-throughput minimums for larger open models. Here you swap one <code>baseURL</code> and pay a flat $14–$49 CAD a month, on Canadian-incorporated bare metal in Québec with no US corporate parent.</span><span data-l="fr">Sur Vertex ou Azure, vous gérez des politiques IAM, des demandes de quota, une facturation en USD et des minimums de débit provisionné pour les grands modèles ouverts. Ici, vous changez une <code>baseURL</code> et payez un forfait fixe de 14 $ à 49 $ CAD par mois, sur des serveurs dédiés au Québec, exploités par une société canadienne sans société mère américaine.</span></p>
       </li>
     </ol>
 
     <div class="branches reveal">
       <h3 class="path-title"><span data-l="en">Sovereign on all three branches</span><span data-l="fr">Souverain sur les trois volets</span></h3>
-      <p class="lead"><span data-l="en">Ottawa now funds “sovereign AI compute”, and policy experts point out that Canadian hosting alone does not guarantee control over the data. Digital sovereignty has three branches. We are built for all three.</span><span data-l="fr">Ottawa finance désormais le « calcul souverain pour l’IA », et les experts rappellent qu’un hébergement au Canada ne garantit pas à lui seul le contrôle des données. La souveraineté numérique a trois volets. Nous sommes conçus pour les trois.</span></p>
+      <p class="lead"><span data-l="en">Policy experts point out that Canadian hosting alone does not guarantee control over the data. Digital sovereignty has three branches. We are built for all three.</span><span data-l="fr">Les experts rappellent qu’un hébergement au Canada ne garantit pas à lui seul le contrôle des données. La souveraineté numérique a trois volets. Nous sommes conçus pour les trois.</span></p>
       <ul>
         <li><b><span data-l="en">Technological</span><span data-l="fr">Technologique</span></b><p><span data-l="en">Open-weight models on hardware we run. No foreign model vendor’s API in the request path.</span><span data-l="fr">Des modèles à poids ouverts sur du matériel que nous exploitons. Aucune API de fournisseur étranger dans le trajet des requêtes.</span></p></li>
         <li><b><span data-l="en">Operational</span><span data-l="fr">Opérationnelle</span></b><p><span data-l="en">Operated by a Canadian-incorporated company with no US corporate parent, so no foreign entity can switch it off or reach into it.</span><span data-l="fr">Exploité par une société constituée au Canada, sans société mère américaine : aucune entité étrangère ne peut l’interrompre ni y accéder.</span></p></li>
@@ -687,7 +704,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
   <div class="wrap">
     <div class="head reveal" style="margin-bottom:28px">
             <h2><span data-l="en">Predictable flat monthly plans. Zero surprise bills.</span><span data-l="fr">Des forfaits mensuels fixes et prévisibles. Zéro facture surprise.</span></h2>
-      <p class="sub"><span data-l="en">Start at $19 CAD/month. Every plan includes a generous unified token pool covering Embeddings, Fast-24B Chat and FR-70B Reasoning. Hit your limit? Your API pauses cleanly instead of racking up surprise overages, or you can enable optional auto-top-up for uninterrupted production scale.</span><span data-l="fr">À partir de 19 $ CAD par mois. Chaque forfait inclut une généreuse réserve unifiée de jetons pour les plongements, le clavardage Fast-24B et le raisonnement FR-70B. Limite atteinte? Votre API se met proprement en pause au lieu d’accumuler des dépassements surprises, ou activez la recharge automatique facultative pour une production sans interruption.</span></p>
+      <p class="sub"><span data-l="en">Made for indie developers, a sensible choice for small businesses, and room to grow onto dedicated hardware. Start at $14 CAD/month. Every plan includes a generous unified token pool covering Embeddings, Fast-24B Chat and FR-70B Reasoning. Hit your limit? Your API pauses cleanly instead of racking up surprise overages, or you can enable optional auto-top-up for uninterrupted production scale.</span><span data-l="fr">Conçu pour les développeurs indépendants, un choix sensé pour les petites entreprises, et de la place pour grandir vers du matériel dédié. À partir de 14 $ CAD par mois. Chaque forfait inclut une généreuse réserve unifiée de jetons pour les plongements, le clavardage Fast-24B et le raisonnement FR-70B. Limite atteinte? Votre API se met proprement en pause au lieu d’accumuler des dépassements surprises, ou activez la recharge automatique facultative pour une production sans interruption.</span></p>
     </div>
 
     <div class="tiers reveal" role="table" aria-label="Plan comparison">
@@ -711,22 +728,53 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 
       <article class="tier hot" role="rowgroup">
         <h3 class="t-head">Builder</h3>
-        <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b data-t-en="$19" data-t-fr="19 $">$19</b><span class="per" data-t-en="/ mo" data-t-fr="/ mois">/ mo</span></div>
-        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">25M fast-24b tokens</span><span data-l="fr">25 M de jetons fast-24b</span></b><span data-l="en">≈ $9.40 CAD at list rates (3:1 input/output) <em>or</em> ~190M embedding tokens</span><span data-l="fr">≈ 9,40 $ CAD aux tarifs affichés (3:1 entrée/sortie) <em>ou</em> ~190 M de jetons de plongement</span></div>
+        <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b data-t-en="$14" data-t-fr="14 $">$14</b><span class="per" data-t-en="/ mo" data-t-fr="/ mois">/ mo</span></div>
+        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">25M fast-24b tokens</span><span data-l="fr">25 M de jetons fast-24b</span></b><span data-l="en">≈ $4.88 CAD at list rates (3:1 input/output) <em>or</em> ~480M embedding tokens</span><span data-l="fr">≈ 4,88 $ CAD aux tarifs affichés (3:1 entrée/sortie) <em>ou</em> ~480 M de jetons de plongement</span></div>
         <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">1 concurrent stream · 5 req/min · max 16K context/req</span><span data-l="fr">1 flux simultané · 5 req./min · contexte max. 16K par requête</span></div>
-        <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Solo vibe-coders testing &amp; launching their MVP.</span><span data-l="fr">Les vibe-codeurs solo qui testent et lancent leur MVP.</span></div>
-        <div class="t-cta"><a class="btn btn-primary" href="#claim" data-pick="saas_chat"><span data-l="en">Start free, then $19 →</span><span data-l="fr">Commencer gratuitement →</span></a></div>
+        <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Solo builders launching their micro-SaaS.</span><span data-l="fr">Les bâtisseurs solo qui lancent leur micro-SaaS.</span></div>
+        <div class="t-cta"><a class="btn btn-primary" href="#claim" data-pick="saas_chat"><span data-l="en">Start free, then $14 →</span><span data-l="fr">Commencer gratuitement →</span></a></div>
       </article>
 
       <article class="tier" role="rowgroup">
         <h3 class="t-head">Pro App</h3>
         <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b data-t-en="$49" data-t-fr="49 $">$49</b><span class="per" data-t-en="/ mo" data-t-fr="/ mois">/ mo</span></div>
-        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">65M fast-24b + 10M fr-70b tokens</span><span data-l="fr">65 M de jetons fast-24b + 10 M fr-70b</span></b><span data-l="en">≈ $35.60 CAD at list rates (3:1 input/output) · bring your own LoRA</span><span data-l="fr">≈ 35,60 $ CAD aux tarifs affichés (3:1 entrée/sortie) · votre propre LoRA</span></div>
+        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">65M fast-24b + 10M fr-70b tokens</span><span data-l="fr">65 M de jetons fast-24b + 10 M fr-70b</span></b><span data-l="en">≈ $21.98 CAD at list rates (3:1 input/output) · bring your own LoRA</span><span data-l="fr">≈ 21,98 $ CAD aux tarifs affichés (3:1 entrée/sortie) · votre propre LoRA</span></div>
         <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">Up to 2 concurrent streams · 30 req/min · max 32K context/req</span><span data-l="fr">Jusqu’à 2 flux simultanés · 30 req./min · contexte max. 32K par requête</span></div>
-        <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Live micro-SaaS apps in production with daily users.</span><span data-l="fr">Les micro-SaaS en production avec des utilisateurs quotidiens.</span></div>
+        <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Small businesses and apps in production with daily users.</span><span data-l="fr">Les petites entreprises et les applications en production avec des utilisateurs quotidiens.</span></div>
         <div class="t-cta"><a class="btn btn-ghost" href="#claim" data-pick="reasoning_70b"><span data-l="en">Start free, then $49 →</span><span data-l="fr">Commencer gratuitement →</span></a></div>
       </article>
     </div>
+
+    <article class="dedicated" id="dedicated" aria-labelledby="dedicated-title">
+      <div>
+        <span class="d-tag"><span data-l="en">By agreement</span><span data-l="fr">Sur entente</span></span>
+        <h3 id="dedicated-title"><span data-l="en">Dedicated</span><span data-l="fr">Dédié</span></h3>
+        <p class="d-price"><span data-l="en">Custom pricing · annual agreement · SLA written with you</span><span data-l="fr">Prix sur mesure · entente annuelle · SLA rédigé avec vous</span></p>
+        <p><span data-l="en">For health, law, government and other sensitive work that needs substantially more than Pro App: sustained throughput in production, or AI work that goes beyond calling a shared model.</span><span data-l="fr">Pour la santé, le droit, le secteur public et les autres milieux sensibles qui ont besoin de bien plus que Pro App : un débit soutenu en production, ou un travail d’IA qui va au-delà d’un modèle partagé.</span></p>
+        <p><span data-l="en">Start on the shared plans. When your volume or your data outgrow them, move to your own hardware with the same API: no rewrite.</span><span data-l="fr">Commencez avec les forfaits partagés. Quand votre volume ou vos données les dépassent, passez à votre propre matériel avec la même API : rien à réécrire.</span></p>
+      </div>
+      <div>
+        <p style="color:var(--text);font-weight:600"><span data-l="en">What’s possible</span><span data-l="fr">Ce qui est possible</span></p>
+        <ul>
+          <li><span data-l="en">Single-tenant hardware reserved for your project in Québec, sized to your workload: from Apple silicon nodes to specialized NVIDIA data-centre GPUs (H200 or B200 class).</span><span data-l="fr">Du matériel à locataire unique réservé à votre projet au Québec, dimensionné selon votre charge : des nœuds Apple silicon jusqu’aux GPU NVIDIA spécialisés pour centres de données (classe H200 ou B200).</span></li>
+          <li><span data-l="en">Throughput agreed in tokens per second, not requests per minute.</span><span data-l="fr">Un débit convenu en jetons par seconde, pas en requêtes par minute.</span></li>
+          <li><span data-l="en">Fine-tuning and LoRA adapters trained on your data, which stays in Québec.</span><span data-l="fr">Affinage et adaptateurs LoRA entraînés sur vos données, qui restent au Québec.</span></li>
+          <li><span data-l="en">Larger open models and longer contexts than the shared plans.</span><span data-l="fr">Des modèles ouverts plus grands et des contextes plus longs que les forfaits partagés.</span></li>
+          <li><span data-l="en">Research workloads: evaluation, distillation, embeddings at scale.</span><span data-l="fr">Recherche : évaluation, distillation, plongements à grande échelle.</span></li>
+          <li><span data-l="en">An SLA, a named contact, a data processing agreement and help with your Law 25 privacy impact assessment.</span><span data-l="fr">Un SLA, une personne-ressource, une entente de traitement des données et de l’aide pour votre évaluation des facteurs relatifs à la vie privée (Loi 25).</span></li>
+        </ul>
+      </div>
+      <div class="d-cta">
+        <p style="color:var(--text);font-weight:600"><span data-l="en">How it works</span><span data-l="fr">Comment ça fonctionne</span></p>
+        <ol>
+          <li><span data-l="en">Tell us about your workload and data.</span><span data-l="fr">Décrivez-nous votre charge et vos données.</span></li>
+          <li><span data-l="en">We size the hardware and agree on the SLA together.</span><span data-l="fr">Nous dimensionnons le matériel et convenons du SLA ensemble.</span></li>
+          <li><span data-l="en">Your hardware is provisioned after signature: typically within 8 to 12 weeks for NVIDIA GPUs.</span><span data-l="fr">Votre matériel est mis en place après la signature : en général de 8 à 12 semaines pour des GPU NVIDIA.</span></li>
+        </ol>
+        <a class="btn btn-primary" href="#claim" data-pick="dedicated"><span data-l="en">Talk to us →</span><span data-l="fr">Parlons-en →</span></a>
+        <p class="d-note"><span data-l="en">Meanwhile, start on the free trial or Pro App: the API is the same.</span><span data-l="fr">En attendant, commencez avec l’essai gratuit ou Pro App : l’API est la même.</span></p>
+      </div>
+    </article>
 
     <ul class="foot-notes">
       <li><span data-l="en">Billed in CAD</span><span data-l="fr">Facturé en CAD</span><span class="dot">•</span><span data-l="en">No USD FX fees</span><span data-l="fr">Aucuns frais de change USD</span><span class="dot">•</span><span data-l="en">API pauses at your limit, no overages unless you turn on auto-top-up</span><span data-l="fr">L’API se met en pause à la limite, aucun dépassement sans recharge automatique</span><span class="dot">•</span><span data-l="en">Cancel anytime.</span><span data-l="fr">Annulez en tout temps.</span></li>
@@ -747,10 +795,11 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </details>
       <details>
         <summary><span data-l="en">Which models are available?</span><span data-l="fr">Quels modèles sont offerts?</span></summary>
+        <p><span data-l="en">At launch we are targeting <b>Mistral Small 3.2 24B</b> for <code>stlaurent-fast-24b</code>, <b>Hermes 4 70B</b> (a reasoning model built on Llama 3.1 70B) for <code>stlaurent-fr-70b</code>, and <b>BGE-M3</b> for embeddings. This lineup is subject to revision before launch, following an internal review.</span><span data-l="fr">Au lancement, nous visons <b>Mistral Small 3.2 24B</b> pour <code>stlaurent-fast-24b</code>, <b>Hermes 4 70B</b> (un modèle de raisonnement bâti sur Llama 3.1 70B) pour <code>stlaurent-fr-70b</code>, et <b>BGE-M3</b> pour les plongements. Cette sélection peut être révisée avant le lancement, à la suite d’une revue interne.</span></p>
         <div class="mtable">
-          <div><code>stlaurent-embed-m3</code><span>/v1/embeddings</span><p><span data-l="en">Bilingual 8K-context embeddings</span><span data-l="fr">Plongements bilingues, contexte de 8K</span></p><em><span data-l="en">$0.05 CAD / 1M tokens</span><span data-l="fr">0,05 $ CAD / 1 M de jetons</span></em></div>
-          <div><code>stlaurent-fast-24b</code><span>/v1/chat/completions</span><p><span data-l="en">Low-latency chat, tool calling &amp; strict JSON extraction</span><span data-l="fr">Clavardage à faible latence, appels d’outils et extraction JSON stricte</span></p><em><span data-l="en">$0.25 in / $0.75 out CAD per 1M tokens</span><span data-l="fr">0,25 $ entrée / 0,75 $ sortie CAD par 1 M de jetons</span></em></div>
-          <div><code>stlaurent-fr-70b</code><span>/v1/chat/completions</span><p><span data-l="en">Deep French reasoning &amp; clinical/legal synthesis</span><span data-l="fr">Raisonnement approfondi en français et synthèse clinique ou juridique</span></p><em><span data-l="en">$0.75 in / $2.25 out CAD per 1M tokens</span><span data-l="fr">0,75 $ entrée / 2,25 $ sortie CAD par 1 M de jetons</span></em></div>
+          <div><code>stlaurent-embed-m3</code><span>/v1/embeddings</span><p><span data-l="en">Bilingual 8K-context embeddings</span><span data-l="fr">Plongements bilingues, contexte de 8K</span></p><em><span data-l="en">$0.01 CAD / 1M tokens</span><span data-l="fr">0,01 $ CAD / 1 M de jetons</span></em></div>
+          <div><code>stlaurent-fast-24b</code><span>/v1/chat/completions</span><p><span data-l="en">Low-latency chat, tool calling &amp; strict JSON extraction</span><span data-l="fr">Clavardage à faible latence, appels d’outils et extraction JSON stricte</span></p><em><span data-l="en">$0.13 in / $0.39 out CAD per 1M tokens</span><span data-l="fr">0,13 $ entrée / 0,39 $ sortie CAD par 1 M de jetons</span></em></div>
+          <div><code>stlaurent-fr-70b</code><span>/v1/chat/completions</span><p><span data-l="en">Deep French reasoning &amp; clinical/legal synthesis</span><span data-l="fr">Raisonnement approfondi en français et synthèse clinique ou juridique</span></p><em><span data-l="en">$0.93 in / $0.93 out CAD per 1M tokens</span><span data-l="fr">0,93 $ entrée / 0,93 $ sortie CAD par 1 M de jetons</span></em></div>
         </div>
         <p><span data-l="en">These rates are drawn from your plan’s monthly credit pool. You never get a separate per-token bill. On Pro App you can also call your own LoRA adapter as <code>lora/&lt;your-adapter&gt;</code>.</span><span data-l="fr">Ces tarifs sont prélevés sur la réserve de crédits mensuelle de votre forfait. Jamais de facture séparée par jeton. Avec Pro App, vous pouvez aussi appeler votre propre adaptateur LoRA avec <code>lora/&lt;votre-adaptateur&gt;</code>.</span></p>
       </details>
@@ -792,7 +841,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
   <div class="wrap" style="position:relative">
     <figure class="note reveal">
       <p class="kicker"><span data-l="en">A note from the founder</span><span data-l="fr">Un mot du fondateur</span></p>
-      <p class="lead"><span data-l="en">Built by a Montréal software architect for Canadian indie hackers and micro-SaaS founders.</span><span data-l="fr">Conçu par un architecte logiciel de Montréal pour les indie hackers et fondateurs de micro-SaaS canadiens.</span></p>
+      <p class="lead"><span data-l="en">Built by a Montréal innovator for Canadian indie hackers and micro-SaaS founders.</span><span data-l="fr">Conçu par un innovateur montréalais pour les indie hackers et fondateurs de micro-SaaS canadiens.</span></p>
       <p><span data-l="en">Enterprise sovereign clouds charge $30k+ minimums, while US APIs trigger Law 25 headaches and surprise USD bills. We’re starting with bare-metal Québec inference at indie prices, with a long-term roadmap toward commercial Canadian datacenter scale for regulated healthcare and enterprise AI.</span><span data-l="fr">Les clouds souverains d’entreprise exigent des minimums de 30 000 $ et plus, tandis que les API américaines amènent des maux de tête liés à la Loi 25 et des factures surprises en USD. Nous commençons avec de l’inférence sur serveurs dédiés au Québec à prix d’indé, avec une feuille de route vers l’échelle d’un centre de données commercial canadien pour la santé réglementée et l’IA d’entreprise.</span></p>
       <p><span data-l="en">Join the first 30 builders to lock in 6 weeks free.</span><span data-l="fr">Joignez-vous aux 30 premiers bâtisseurs pour obtenir 6 semaines gratuites.</span></p>
       <figcaption class="sig"><span class="av">HR</span><span><b>Heri Rakotomalala <span class="handle">@heri</span></b><span data-l="en">Founder of <a href="https://castoros.app">castoros.app</a> and <a href="https://mychallengecoin.app">mychallengecoin.app</a> · co-founder of MTLTechWatch and MTLNewtech</span><span data-l="fr">Fondateur de <a href="https://castoros.app">castoros.app</a> et de <a href="https://mychallengecoin.app">mychallengecoin.app</a> · cofondateur de MTLTechWatch et MTLNewtech</span><span class="links"><a href="https://studiozenkai.com/">studiozenkai.com</a> · <a href="https://www.linkedin.com/in/herirakotomalala/">LinkedIn</a> · <a href="mailto:heri@studiozenkai.com">heri@studiozenkai.com</a></span></span></figcaption>
