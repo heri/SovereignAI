@@ -111,6 +111,8 @@ h1 .grad{background:linear-gradient(90deg,#fff 0%,var(--ice) 40%,var(--blue-2) 1
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .micro{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--dim);text-align:center}
 .micro b{color:var(--ice);font-weight:600}
+.micro .pilot-note{flex-basis:100%;font-size:12px}
+.micro .pilot-note a{color:var(--muted);text-decoration:underline}
 .err{color:var(--no);font-size:13px;margin-top:10px;display:none}
 .confirm{display:none;text-align:left}
 .confirm .tick{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(65,217,155,.14);color:var(--ok);margin-bottom:14px}
@@ -424,6 +426,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
           <div class="micro">
             <span data-l="en">No credit card. Zero spam. <b>6 weeks free for the first 30 verified builders, then a waiting list.</b></span>
             <span data-l="fr">Aucune carte de crédit. Zéro pourriel. <b>6 semaines gratuites pour les 30 premiers bâtisseurs vérifiés, puis une liste d’attente.</b></span>
+            <span class="pilot-note" data-l="en">During the pilot, this list is stored in Google Sheets (United States). It moves to our Québec servers at launch. <a href="/privacy/" data-keep-lang>Privacy policy</a></span>
+            <span class="pilot-note" data-l="fr">Pendant le pilote, cette liste est conservée dans Google Sheets (États-Unis). Elle sera transférée sur nos serveurs au Québec au lancement. <a href="/privacy/" data-keep-lang>Politique de confidentialité</a></span>
           </div>
         </form>
         <div class="confirm" aria-live="polite" data-v="plain">
@@ -886,7 +890,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 <footer>
   <div class="wrap">
     <span>© 2026 St Laurent AI · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
-    <span><a href="#pricing"><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="#faq">FAQ</a> · <a href="#claim"><span data-l="en">Founding list</span><span data-l="fr">Liste fondatrice</span></a> · <a href="/blog/"><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a></span>
+    <span><a href="#pricing"><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="#faq">FAQ</a> · <a href="#claim"><span data-l="en">Founding list</span><span data-l="fr">Liste fondatrice</span></a> · <a href="/blog/"><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <a href="/privacy/" data-keep-lang><span data-l="en">Privacy</span><span data-l="fr">Confidentialité</span></a></span>
   </div>
 </footer>
 
