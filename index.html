@@ -402,7 +402,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
               <div class="opts">
                 <label class="opt"><input type="radio" name="building" value="saas_chat"><span><b><span data-l="en">SaaS Chat / MVP</span><span data-l="fr">Clavardage SaaS / MVP</span></b><em data-l="en">Builder · $14/mo</em><em data-l="fr">Builder · 14 $/mois</em></span></label>
                 <label class="opt"><input type="radio" name="building" value="reasoning_70b"><span><b><span data-l="en">70B Reasoning</span><span data-l="fr">Raisonnement 70B</span></b><em data-l="en">Pro App · $49/mo</em><em data-l="fr">Pro App · 49 $/mois</em></span></label>
-                <label class="opt"><input type="radio" name="building" value="lora"><span><b><span data-l="en">Custom Fine-Tune / BYO LoRA</span><span data-l="fr">Modèle affiné / votre LoRA</span></b><em data-l="en">from $499/mo · 3-month minimum</em><em data-l="fr">dès 499 $/mois · 3 mois minimum</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="lora"><span><b><span data-l="en">Custom Fine-Tune / BYO LoRA</span><span data-l="fr">Modèle affiné / votre LoRA</span></b><em data-l="en">24B from $499/mo · 70B on request</em><em data-l="fr">24B dès 499 $/mois · 70B sur demande</em></span></label>
                 <label class="opt"><input type="radio" name="building" value="dedicated"><span><b><span data-l="en">Dedicated hardware</span><span data-l="fr">Matériel dédié</span></b><em data-l="en">by agreement</em><em data-l="fr">sur entente</em></span></label>
                 <label class="opt"><input type="radio" name="building" value="exploring"><span><b><span data-l="en">Just exploring</span><span data-l="fr">J’explore</span></b><em data-l="en">free trial</em><em data-l="fr">essai gratuit</em></span></label>
               </div>
@@ -752,15 +752,16 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <div>
         <span class="d-tag"><span data-l="en">Talk to us</span><span data-l="fr">Parlons-en</span></span>
         <h3 id="custom-title"><span data-l="en">Custom models</span><span data-l="fr">Modèles sur mesure</span></h3>
-        <p class="d-price"><span data-l="en">From $499 CAD/mo · 3-month minimum agreement</span><span data-l="fr">Dès 499 $ CAD par mois · entente de 3 mois minimum</span></p>
+        <p class="d-price"><span data-l="en">24B: from $499 CAD/mo · 70B and larger: on request · 3-month minimum agreement</span><span data-l="fr">24B : dès 499 $ CAD par mois · 70B et plus : sur demande · entente de 3 mois minimum</span></p>
         <p><span data-l="en">For teams with their own AI work: an adapter you trained, or a model tuned to your domain, served next to our shared models.</span><span data-l="fr">Pour les équipes qui ont leur propre travail en IA : un adaptateur que vous avez entraîné, ou un modèle ajusté à votre domaine, servi à côté de nos modèles partagés.</span></p>
       </div>
       <div>
         <p style="color:var(--text);font-weight:600"><span data-l="en">What’s included</span><span data-l="fr">Ce qui est inclus</span></p>
         <ul>
-          <li><span data-l="en">Bring your own LoRA, trained on a supported base model, called as <code>lora/&lt;your-adapter&gt;</code> through the same API.</span><span data-l="fr">Votre propre LoRA, entraîné sur un modèle de base pris en charge, appelé avec <code>lora/&lt;votre-adaptateur&gt;</code> par la même API.</span></li>
+          <li><span data-l="en">Dedicated warm adapter slots: your adapters stay loaded, with zero cold starts.</span><span data-l="fr">Des emplacements d’adaptateurs dédiés et toujours chargés : zéro démarrage à froid.</span></li>
+          <li><span data-l="en">Multi-adapter routing on the 24B base weights, or the 70B depending on your agreement, called as <code>lora/&lt;your-adapter&gt;</code> through the same API.</span><span data-l="fr">Routage multi-adaptateurs sur les poids de base du 24B, ou du 70B selon votre entente, appelés avec <code>lora/&lt;votre-adaptateur&gt;</code> par la même API.</span></li>
+          <li><span data-l="en">Full Law 25 / PIPEDA isolation in Montréal.</span><span data-l="fr">Isolation complète selon la Loi 25 et la LPRPDE, à Montréal.</span></li>
           <li><span data-l="en">Fine-tuning on your data, which stays in Québec.</span><span data-l="fr">Affinage sur vos données, qui restent au Québec.</span></li>
-          <li><span data-l="en">GPU capacity reserved for your adapters, sized with you.</span><span data-l="fr">Une capacité GPU réservée à vos adaptateurs, dimensionnée avec vous.</span></li>
           <li><span data-l="en">Everything in Pro App: FR-70B reasoning, Fast-24B chat and embeddings.</span><span data-l="fr">Tout ce que comprend Pro App : raisonnement FR-70B, clavardage Fast-24B et plongements.</span></li>
         </ul>
       </div>
@@ -851,7 +852,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </details>
       <details>
         <summary><span data-l="en">How does a custom fine-tune / bring-your-own LoRA work?</span><span data-l="fr">Comment fonctionne un modèle affiné / votre propre LoRA?</span></summary>
-        <p><span data-l="en">It is a separate agreement, from $499 CAD/month with a 3-month minimum. You send us an adapter trained on a supported base model, or we train one with you on your data, which stays in Québec. We load it on our Québec hardware and give you a model ID to call through the same API.</span><span data-l="fr">C’est une entente distincte, dès 499 $ CAD par mois avec un minimum de 3 mois. Vous nous envoyez un adaptateur entraîné sur un modèle de base pris en charge, ou nous l’entraînons avec vous sur vos données, qui restent au Québec. Nous le chargeons sur notre matériel au Québec et vous donnons un identifiant de modèle à appeler par la même API.</span></p>
+        <p><span data-l="en">It is a separate agreement with a 3-month minimum: from $499 CAD/month on the 24B, on request for the 70B and larger. You send us an adapter trained on a supported base model, or we train one with you on your data, which stays in Québec. We keep it loaded on our Québec hardware and give you a model ID to call through the same API.</span><span data-l="fr">C’est une entente distincte avec un minimum de 3 mois : dès 499 $ CAD par mois sur le 24B, sur demande pour le 70B et plus. Vous nous envoyez un adaptateur entraîné sur un modèle de base pris en charge, ou nous l’entraînons avec vous sur vos données, qui restent au Québec. Nous le gardons chargé sur notre matériel au Québec et vous donnons un identifiant de modèle à appeler par la même API.</span></p>
       </details>
       <details>
         <summary><span data-l="en">Is there an SLA?</span><span data-l="fr">Y a-t-il une entente de niveau de service?</span></summary>
