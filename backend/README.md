@@ -2,7 +2,7 @@
 
 Free and needs no server or domain. Each signup becomes a row in a Google Sheet: name, email, website, choice, project details, language, UTM fields, referrer and landing page.
 
-1. Create a Google Sheet (e.g. "St Laurent AI — founding list").
+1. Create a Google Sheet (e.g. "StLaurentAI — founding list").
 2. **Extensions → Apps Script**, replace the code with `apps-script.gs`, save.
 3. **Deploy → New deployment → Web app**: execute as *Me*, access *Anyone*. Authorize.
 4. Copy the web app URL (`https://script.google.com/macros/s/…/exec`) into `CONFIG.endpoint` in `index.html`.
