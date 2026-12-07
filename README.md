@@ -2,7 +2,7 @@
 
 Live at https://stlaurentai.ca (GitHub Pages from `main`, DNS on Cloudflare: apex A/AAAA to GitHub Pages, `www` CNAME to `heri.github.io`, all DNS-only).
 
-Single static page (`index.html`, no build step) to test demand for OpenAI-compatible inference hosted in Montréal: fast bilingual chat (stlaurent-small), deep reasoning (stlaurent-high), bring-your-own LoRA.
+Single static page (`index.html`, no build step) to test demand for OpenAI-compatible inference hosted in Montréal: fast chat and agents (stlaurent-fast), French-first writing (stlaurent-fr), both with low or high reasoning, bring-your-own LoRA.
 
 Open `index.html` in a browser. FR/EN toggle in the nav (`?lang=fr` / `?lang=en`; defaults to the browser language).
 
@@ -12,5 +12,5 @@ This page is for discussion with the team. Hardware, domain, legal claims (Law 2
 
 Placeholders to replace:
 - `https://mtl.stlaurentai.ca/v1`: API endpoint (domain owned, endpoint not set up yet)
-- `stlaurent-small`, `stlaurent-high`, `stlaurent-embed-m3`, `lora/<your-adapter>`: model IDs
+- `stlaurent-fast`, `stlaurent-fr`, `stlaurent-embed-m3`, `lora/<your-adapter>`: model IDs
 - `CONFIG.endpoint` at the top of the `<script>`: the signup backend URL. Empty = demo mode, nothing is sent. Setup in [backend/README.md](backend/README.md).

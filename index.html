@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StLaurentAI - Sovereign AI for Canadian AI innovation</title>
-<meta name="description" content="Zero data crosses the US border. Drop-in OpenAI-compatible inference for indie SaaS chat, deep bilingual reasoning and custom LoRA hosting on Montréal bare-metal GPUs. Canadian jurisdiction, zero retention, Law 25 ready, flat pricing in CAD.">
+<meta name="description" content="Zero data crosses the US border. Drop-in OpenAI-compatible inference for indie SaaS chat, bilingual reasoning at low or high effort and custom LoRA hosting on dedicated Montréal bare-metal inference hardware. Canadian jurisdiction, zero retention, Law 25 ready, flat pricing in CAD.">
 <meta property="og:title" content="StLaurentAI - Sovereign AI for Canadian AI innovation">
-<meta property="og:description" content="Drop-in OpenAI-compatible inference on Montréal bare-metal GPUs. Fast bilingual chat, deep reasoning, bring your own LoRA. Flat CAD pricing.">
+<meta property="og:description" content="Drop-in OpenAI-compatible inference on dedicated Montréal bare-metal hardware. Fast bilingual chat, low or high reasoning, bring your own LoRA. Flat CAD pricing.">
 <link rel="canonical" href="https://stlaurentai.ca/">
 <meta property="og:url" content="https://stlaurentai.ca/">
 <meta property="og:site_name" content="StLaurentAI">
@@ -380,8 +380,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <span data-l="fr">Le nuage IA conçu pour<br><span class="grad">l’innovation canadienne.</span></span>
       </h1>
       <p class="lede">
-        <span data-l="en"><b>Zero data crosses the US border.</b> Drop-in <b>OpenAI-compatible inference</b> for indie SaaS chat, <b>deep bilingual reasoning</b> and <b>custom LoRA hosting</b>. Canadian jurisdiction, zero data retention, Law&nbsp;25 ready, flat monthly pricing in CAD.</span>
-        <span data-l="fr"><b>Aucune donnée ne traverse la frontière américaine.</b> Inférence <b>compatible OpenAI</b>, prête à brancher, pour le clavardage de votre SaaS, le <b>raisonnement bilingue approfondi</b> et l’<b>hébergement de vos LoRA</b>. Juridiction canadienne, zéro conservation des données, prêt pour la Loi&nbsp;25, forfait mensuel fixe en dollars canadiens.</span>
+        <span data-l="en"><b>Zero data crosses the US border.</b> Drop-in <b>OpenAI-compatible inference</b> for indie SaaS chat, <b>bilingual reasoning at low or high effort</b> and <b>custom LoRA hosting</b>. Canadian jurisdiction, zero data retention, Law&nbsp;25 ready, flat monthly pricing in CAD.</span>
+        <span data-l="fr"><b>Aucune donnée ne traverse la frontière américaine.</b> Inférence <b>compatible OpenAI</b>, prête à brancher, pour le clavardage de votre SaaS, le <b>raisonnement bilingue à effort faible ou élevé</b> et l’<b>hébergement de vos LoRA</b>. Juridiction canadienne, zéro conservation des données, prêt pour la Loi&nbsp;25, forfait mensuel fixe en dollars canadiens.</span>
       </p>
 
       <div class="signup" id="claim">
@@ -403,15 +403,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
               <legend><span data-l="en">What are you building?</span><span data-l="fr">Que construisez-vous?</span> <span class="opt-tag"><span data-l="en">(optional)</span><span data-l="fr">(facultatif)</span></span></legend>
               <div class="opts">
                 <label class="opt"><input type="radio" name="building" value="saas_chat"><span><b><span data-l="en">SaaS Chat / MVP</span><span data-l="fr">Clavardage SaaS / MVP</span></b><em data-l="en">Builder · $14/mo</em><em data-l="fr">Builder · 14 $/mois</em></span></label>
-                <label class="opt"><input type="radio" name="building" value="reasoning_70b"><span><b><span data-l="en">Deep reasoning</span><span data-l="fr">Raisonnement approfondi</span></b><em data-l="en">Pro App · $49/mo</em><em data-l="fr">Pro App · 49 $/mois</em></span></label>
-                <label class="opt"><input type="radio" name="building" value="lora"><span><b><span data-l="en">Custom Fine-Tune / BYO LoRA</span><span data-l="fr">Modèle affiné / votre LoRA</span></b><em data-l="en">small from $499/mo · high on request</em><em data-l="fr">small dès 499 $/mois · high sur demande</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="reasoning_70b"><span><b><span data-l="en">High reasoning + French</span><span data-l="fr">Raisonnement élevé + français</span></b><em data-l="en">Pro App · $49/mo</em><em data-l="fr">Pro App · 49 $/mois</em></span></label>
+                <label class="opt"><input type="radio" name="building" value="lora"><span><b><span data-l="en">Custom Fine-Tune / BYO LoRA</span><span data-l="fr">Modèle affiné / votre LoRA</span></b><em data-l="en">from $499/mo · larger models on request</em><em data-l="fr">à partir de 499 $/mois · modèles plus grands sur demande</em></span></label>
                 <label class="opt"><input type="radio" name="building" value="dedicated"><span><b><span data-l="en">Dedicated hardware</span><span data-l="fr">Matériel dédié</span></b><em data-l="en">by agreement</em><em data-l="fr">sur entente</em></span></label>
                 <label class="opt"><input type="radio" name="building" value="exploring"><span><b><span data-l="en">Just exploring</span><span data-l="fr">J’explore</span></b><em data-l="en">free trial</em><em data-l="fr">essai gratuit</em></span></label>
               </div>
             </fieldset>
             <div class="full">
               <label class="lbl" for="f-details"><span data-l="en">Tell us about your project</span><span data-l="fr">Parlez-nous de votre projet</span> <span class="opt-tag"><span data-l="en">(optional, helps us prioritize)</span><span data-l="fr">(facultatif, nous aide à prioriser)</span></span></label>
-              <textarea id="f-details" name="details" rows="4" maxlength="2000" data-ph-en="What you’re building, expected volume, small vs high, French quality needs, compliance constraints. For a LoRA: base model, rank and expected traffic…" data-ph-fr="Ce que vous construisez, volume prévu, small ou high, qualité du français, contraintes de conformité. Pour un LoRA : modèle de base, rang et trafic prévu…" placeholder="What you’re building, expected volume, small vs high, French quality needs, compliance constraints. For a LoRA: base model, rank and expected traffic…"></textarea>
+              <textarea id="f-details" name="details" rows="4" maxlength="2000" data-ph-en="What you’re building, expected volume, fast vs fr, French quality needs, compliance constraints. For a LoRA: base model, rank and expected traffic…" data-ph-fr="Ce que vous construisez, volume prévu, fast ou fr, qualité du français, contraintes de conformité. Pour un LoRA : modèle de base, rang et trafic prévu…" placeholder="What you’re building, expected volume, fast vs fr, French quality needs, compliance constraints. For a LoRA: base model, rank and expected traffic…"></textarea>
             </div>
           </div>
           <!-- attribution, filled from the landing URL -->
@@ -467,7 +467,8 @@ client = <span class="c-f">OpenAI</span>(
 )
 
 stream = client.chat.completions.<span class="c-f">create</span>(
-    model=<span class="c-s">"stlaurent-small"</span>,
+    model=<span class="c-s">"stlaurent-fast"</span>,
+    reasoning_effort=<span class="c-s">"low"</span>,  <span class="c-c"># or "high"</span>
     messages=[{<span class="c-s">"role"</span>: <span class="c-s">"user"</span>, <span class="c-s">"content"</span>: ticket}],
     stream=<span class="c-n">True</span>,
 )</pre>
@@ -479,18 +480,20 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 });
 
 <span class="c-k">const</span> stream = <span class="c-k">await</span> client.chat.completions.<span class="c-f">create</span>({
-  model: <span class="c-s">"stlaurent-small"</span>,
+  model: <span class="c-s">"stlaurent-fast"</span>,
+  reasoning_effort: <span class="c-s">"low"</span>, <span class="c-c">// or "high"</span>
   messages: [{ role: <span class="c-s">"user"</span>, content: ticket }],
   stream: <span class="c-n">true</span>,
 });</pre>
 <pre class="panel-code" data-panel="sh" hidden>curl https://mtl.stlaurentai.ca/v1/chat/completions \
   -H <span class="c-s">"Authorization: Bearer $STLAURENT_API_KEY"</span> \
   -d <span class="c-s">'{
-    "model": "stlaurent-small",
+    "model": "stlaurent-fast",
+    "reasoning_effort": "low",
     "messages": [{"role": "user", "content": "…"}],
     "stream": true
   }'</span></pre>
-        <div class="stream" aria-live="off"><span class="who">▸ stlaurent-small · Montréal, QC</span><span id="typed"></span><span class="caret"></span></div>
+        <div class="stream" aria-live="off"><span class="who">▸ stlaurent-fast · Montréal, QC</span><span id="typed"></span><span class="caret"></span></div>
       </div>
       <p class="side-note"><span data-l="en"><b>Change one line, keep your stack.</b> Same <code>/v1/chat/completions</code>, request shape and streaming. Works with:</span><span data-l="fr"><b>Changez une ligne, gardez votre code.</b> Même <code>/v1/chat/completions</code>, même format, même diffusion en continu. Fonctionne avec :</span></p>
       <div class="compat"><span>openai-python</span><span>openai-node</span><span>LangChain</span><span>LlamaIndex</span><span>Vercel AI SDK</span><span>LiteLLM</span></div>
@@ -520,7 +523,12 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <li>
           <code>tools + tool_choice</code>
           <b><span data-l="en">Function / tool calling</span><span data-l="fr">Appels de fonctions et d’outils</span></b>
-          <span><span data-l="en"><code>tools</code> and <code>tool_choice</code> work as in the OpenAI API, on stlaurent-small.</span><span data-l="fr"><code>tools</code> et <code>tool_choice</code> fonctionnent comme dans l’API OpenAI, sur stlaurent-small.</span></span>
+          <span><span data-l="en"><code>tools</code> and <code>tool_choice</code> work as in the OpenAI API, on stlaurent-fast.</span><span data-l="fr"><code>tools</code> et <code>tool_choice</code> fonctionnent comme dans l’API OpenAI, sur stlaurent-fast.</span></span>
+        </li>
+        <li>
+          <code>reasoning_effort: "low" | "high"</code>
+          <b><span data-l="en">Reasoning effort: low or high</span><span data-l="fr">Effort de raisonnement : faible ou élevé</span></b>
+          <span><span data-l="en">Set <code>reasoning_effort</code> to <code>low</code> for quick replies or <code>high</code> for multi-step work. Same model, same endpoint. High effort uses more output tokens.</span><span data-l="fr">Réglez <code>reasoning_effort</code> à <code>low</code> pour des réponses rapides ou à <code>high</code> pour le travail en plusieurs étapes. Même modèle, même point de terminaison. L’effort élevé utilise plus de jetons de sortie.</span></span>
         </li>
         <li>
           <code>stream: true</code>
@@ -530,7 +538,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </ul>
 
       <div class="term play reveal" aria-label="Structured output example: lease clauses to JSON">
-        <div class="term-head"><i></i><i></i><i></i><span class="tt"><span data-l="en">Structured output · stlaurent-small</span><span data-l="fr">Sortie structurée · stlaurent-small</span></span></div>
+        <div class="term-head"><i></i><i></i><i></i><span class="tt"><span data-l="en">Structured output · stlaurent-fast</span><span data-l="fr">Sortie structurée · stlaurent-fast</span></span></div>
         <div class="play-in">
           <span class="who"><span data-l="en">input · residential lease (FR)</span><span data-l="fr">entrée · bail résidentiel</span></span>
           <p>« Loyer mensuel de 1 450 $, payable le 1<sup>er</sup> de chaque mois. Bail de 12 mois à compter du 1<sup>er</sup> juillet 2026. Animaux interdits. Sous-location permise avec l’accord écrit du locateur. Chauffage à la charge du locataire. »</p>
@@ -595,7 +603,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 
     <h3 class="path-title reveal"><span data-l="en">The whole request path</span><span data-l="fr">Le trajet complet d’une requête</span></h3>
 
-    <div class="path reveal" role="img" aria-label="Data path: your app, post-quantum encrypted tunnel terminating in Beauharnois QC, inference on Montréal bare-metal GPUs, prompts held only in volatile memory and wiped after the reply. US clouds and model vendors are never in the path.">
+    <div class="path reveal" role="img" aria-label="Data path: your app, post-quantum encrypted tunnel terminating in Beauharnois QC, inference on dedicated Montréal bare-metal hardware, prompts held only in volatile memory and wiped after the reply. US clouds and model vendors are never in the path.">
       <svg viewBox="0 0 1060 300" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="flow" x1="0" x2="1"><stop offset="0" stop-color="#3d7bff"/><stop offset="1" stop-color="#41d99b"/></linearGradient>
@@ -615,8 +623,8 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 
           <rect x="560" y="70" width="230" height="104" rx="14" fill="#13234a" stroke="#3d7bff"/>
           <text data-l="en" x="580" y="104" font-weight="600">Montréal bare metal</text><text data-l="fr" x="580" y="104" font-weight="600">Serveurs physiques, Montréal</text>
-          <text data-l="en" x="580" y="128" fill="#97a6c2" font-size="13">bare-metal GPUs</text><text data-l="fr" x="580" y="128" fill="#97a6c2" font-size="13">GPU sans virtualisation</text>
-          <text x="580" y="150" fill="#7fa8ff" font-size="12" font-family="JetBrains Mono">small · high · embed · LoRA</text>
+          <text data-l="en" x="580" y="128" fill="#97a6c2" font-size="13">inference hardware</text><text data-l="fr" x="580" y="128" fill="#97a6c2" font-size="13">matériel d’inférence</text>
+          <text x="580" y="150" fill="#7fa8ff" font-size="12" font-family="JetBrains Mono">fast · fr · embed · LoRA</text>
 
           <rect x="850" y="80" width="170" height="84" rx="14" fill="#121c33" stroke="rgba(150,175,220,.3)"/>
           <text data-l="en" x="866" y="108" font-weight="600">Volatile memory</text><text data-l="fr" x="866" y="108" font-weight="600">Mémoire volatile</text>
@@ -639,7 +647,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <div class="path-mobile">
         <div class="pm-step"><span class="pm-dot">1</span><div><b><span data-l="en">Your app</span><span data-l="fr">Votre application</span></b><span data-l="en">SaaS · health · legal</span><span data-l="fr">SaaS · santé · juridique</span></div></div>
         <div class="pm-step"><span class="pm-dot">2</span><div><b><span data-l="en">Post-quantum encrypted tunnel</span><span data-l="fr">Tunnel à chiffrement post-quantique</span></b><span data-l="en">terminates in Beauharnois, QC</span><span data-l="fr">aboutit à Beauharnois (QC)</span></div></div>
-        <div class="pm-step"><span class="pm-dot">3</span><div><b><span data-l="en">Montréal bare-metal GPUs</span><span data-l="fr">GPU sans virtualisation à Montréal</span></b><span>small · high · embed · LoRA</span></div></div>
+        <div class="pm-step"><span class="pm-dot">3</span><div><b><span data-l="en">Dedicated Montréal bare-metal inference hardware</span><span data-l="fr">Matériel d’inférence dédié à Montréal, sans virtualisation</span></b><span>fast · fr · embed · LoRA</span></div></div>
         <div class="pm-step"><span class="pm-dot">4</span><div><b><span data-l="en">Volatile memory (RAM/VRAM), wiped after reply</span><span data-l="fr">Mémoire volatile (RAM/VRAM), effacée après la réponse</span></b><span data-l="en">tokens stream back to your users</span><span data-l="fr">les jetons reviennent à vos utilisateurs</span></div></div>
         <div class="pm-blocked"><b>✕ <span data-l="en">Never in the path:</span><span data-l="fr">Jamais sur le trajet :</span></b> AWS US-East · OpenAI · Anthropic · <span data-l="en">US edge proxies</span><span data-l="fr">proxys américains</span></div>
       </div>
@@ -660,7 +668,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <div class="sh-head"><b><span data-l="en">AI sub-processor summary</span><span data-l="fr">Sommaire du sous-traitant IA</span></b><span>v0.1 · POC</span></div>
         <dl>
           <dt><span data-l="en">Processing location</span><span data-l="fr">Lieu du traitement</span></dt><dd>Montréal, QC</dd>
-          <dt><span data-l="en">Hardware</span><span data-l="fr">Matériel</span></dt><dd><span data-l="en">Bare-metal GPUs</span><span data-l="fr">GPU sans virtualisation</span></dd>
+          <dt><span data-l="en">Hardware</span><span data-l="fr">Matériel</span></dt><dd><span data-l="en">Dedicated bare-metal inference hardware</span><span data-l="fr">Matériel d’inférence dédié, sans virtualisation</span></dd>
           <dt><span data-l="en">Network edge</span><span data-l="fr">Point d’entrée réseau</span></dt><dd>Beauharnois, QC</dd>
           <dt><span data-l="en">Encryption in transit</span><span data-l="fr">Chiffrement en transit</span></dt><dd><span class="y"><span data-l="en">TLS 1.3 + ML-KEM (post-quantum)</span><span data-l="fr">TLS 1.3 + ML-KEM (post-quantique)</span></span></dd>
           <dt><span data-l="en">Encryption at rest</span><span data-l="fr">Chiffrement au repos</span></dt><dd>AES-256</dd>
@@ -688,19 +696,19 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <div class="who"><span data-l="en">Indie SaaS</span><span data-l="fr">SaaS indépendant</span></div>
         <h3><span data-l="en">Ship a bilingual chat feature this weekend.</span><span data-l="fr">Lancez un clavardage bilingue cette fin de semaine.</span></h3>
         <p><span data-l="en">Support bots, in-app copilots and onboarding assistants in natural Québec French and English, on a flat bill that doesn’t spike on launch day.</span><span data-l="fr">Agents de soutien, copilotes intégrés et assistants d’accueil, dans un français québécois naturel et en anglais, sur une facture fixe qui ne grimpe pas le jour du lancement.</span></p>
-        <div class="model">→ <span>stlaurent-small</span></div>
+        <div class="model">→ <span>stlaurent-fast</span></div>
       </article>
       <article class="use reveal">
         <div class="who"><span data-l="en">Healthtech · privacy-first AI</span><span data-l="fr">Santé · IA axée sur la vie privée</span></div>
         <h3><span data-l="en">Turn French clinical notes into typed data.</span><span data-l="fr">Transformez des notes cliniques en données typées.</span></h3>
         <p><span data-l="en">Extract medications, dosages and follow-ups into your own JSON schema, and search your documentation in both languages with embeddings.</span><span data-l="fr">Extrayez médicaments, dosages et suivis selon votre propre schéma JSON, et cherchez dans votre documentation en français comme en anglais grâce aux plongements.</span></p>
-        <div class="model">→ <span>stlaurent-small</span> · <span>stlaurent-embed-m3</span></div>
+        <div class="model">→ <span>stlaurent-fast</span> · <span>stlaurent-embed-m3</span></div>
       </article>
       <article class="use reveal">
         <div class="who"><span data-l="en">Lawtech · privacy-first AI</span><span data-l="fr">Droit · IA axée sur la vie privée</span></div>
         <h3><span data-l="en">Read contracts and case files in both languages.</span><span data-l="fr">Lisez contrats et dossiers dans les deux langues.</span></h3>
-        <p><span data-l="en">Search contracts and case files with bilingual embeddings, extract clauses into structured JSON, and run deep French synthesis on stlaurent-high or your own LoRA.</span><span data-l="fr">Fouillez contrats et dossiers avec des plongements bilingues, extrayez les clauses en JSON structuré et confiez la synthèse approfondie en français à stlaurent-high ou à votre propre LoRA.</span></p>
-        <div class="model">→ <span>stlaurent-high</span> · <span>stlaurent-embed-m3</span></div>
+        <p><span data-l="en">Search contracts and case files with bilingual embeddings, extract clauses into structured JSON, and run deep French synthesis on stlaurent-fr at high reasoning, or on your own LoRA.</span><span data-l="fr">Fouillez contrats et dossiers avec des plongements bilingues, extrayez les clauses en JSON structuré et confiez la synthèse approfondie en français à stlaurent-fr en raisonnement élevé, ou à votre propre LoRA.</span></p>
+        <div class="model">→ <span>stlaurent-fr</span> · <span>stlaurent-embed-m3</span></div>
       </article>
     </div>
   </div>
@@ -711,7 +719,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
   <div class="wrap">
     <div class="head reveal" style="margin-bottom:28px">
             <h2><span data-l="en">Predictable flat monthly plans. Zero surprise bills.</span><span data-l="fr">Des forfaits mensuels fixes et prévisibles. Zéro facture surprise.</span></h2>
-      <p class="sub"><span data-l="en">Made for indie developers, a sensible choice for small businesses, and room to grow onto dedicated hardware. Start at $14 CAD/month. Every plan includes a generous monthly token pool: Builder covers Small chat and embeddings, Pro App adds High reasoning. Hit your limit? Your API pauses cleanly instead of racking up surprise overages, or you can enable optional auto-top-up for uninterrupted production scale.</span><span data-l="fr">Conçu pour les développeurs indépendants, un choix sensé pour les petites entreprises, et de la place pour grandir vers du matériel dédié. À partir de 14 $ CAD par mois. Chaque forfait inclut une généreuse réserve mensuelle de jetons : Builder couvre le clavardage Small et les plongements, Pro App ajoute le raisonnement High. Limite atteinte? Votre API se met proprement en pause au lieu d’accumuler des dépassements surprises, ou activez la recharge automatique facultative pour une production sans interruption.</span></p>
+      <p class="sub"><span data-l="en">Made for indie developers, a sensible choice for small businesses, and room to grow onto dedicated hardware. Start at $14 CAD/month. Every plan includes a generous monthly token pool: Builder covers stlaurent-fast and embeddings, Pro App adds stlaurent-fr for French-first quality. Both chat models take low or high reasoning. Hit your limit? Your API pauses cleanly instead of racking up surprise overages, or you can enable optional auto-top-up for uninterrupted production scale.</span><span data-l="fr">Conçu pour les développeurs indépendants, un choix sensé pour les petites entreprises, et de la place pour grandir vers du matériel dédié. À partir de 14 $ CAD par mois. Chaque forfait inclut une généreuse réserve mensuelle de jetons : Builder couvre stlaurent-fast et les plongements, Pro App ajoute stlaurent-fr pour une qualité pensée d’abord pour le français. Les deux modèles de clavardage offrent un raisonnement faible ou élevé. Limite atteinte? Votre API se met proprement en pause au lieu d’accumuler des dépassements surprises, ou activez la recharge automatique facultative pour une production sans interruption.</span></p>
     </div>
 
     <div class="tiers reveal" role="table" aria-label="Plan comparison">
@@ -727,7 +735,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <article class="tier" role="rowgroup">
         <h3 class="t-head"><span data-l="en">Free Trial</span><span data-l="fr">Essai gratuit</span></h3>
         <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b data-t-en="$0" data-t-fr="0 $">$0</b><small><span data-l="en">6 weeks for the first 30 · then a waiting list</span><span data-l="fr">6 semaines pour les 30 premiers · puis liste d’attente</span></small></div>
-        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><span data-l="en">Small chat, High reasoning and embeddings · up to 100 calls/day, 400 calls/week</span><span data-l="fr">Clavardage Small, raisonnement High et plongements · jusqu’à 100 appels par jour, 400 par semaine</span></div>
+        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><span data-l="en">stlaurent-fast or stlaurent-fr, low or high reasoning, plus embeddings · up to 100 calls/day, 400 calls/week</span><span data-l="fr">stlaurent-fast ou stlaurent-fr, raisonnement faible ou élevé, et plongements · jusqu’à 100 appels par jour, 400 par semaine</span></div>
         <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">1 concurrent stream</span><span data-l="fr">1 flux simultané</span></div>
         <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Testing latency, French quality &amp; Law 25 fit.</span><span data-l="fr">Tester la latence, la qualité du français et l’arrimage à la Loi 25.</span></div>
         <div class="t-cta"><a class="btn btn-ghost" href="#claim" data-pick="exploring"><span data-l="en">Claim 6 weeks free</span><span data-l="fr">Réclamer 6 semaines</span></a></div>
@@ -736,7 +744,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <article class="tier hot" role="rowgroup">
         <h3 class="t-head">Builder</h3>
         <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b data-t-en="$14" data-t-fr="14 $">$14</b><span class="per" data-t-en="/ mo" data-t-fr="/ mois">/ mo</span></div>
-        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">25M stlaurent-small tokens</span><span data-l="fr">25 M de jetons stlaurent-small</span></b><span data-l="en"><em>or</em> ~480M embedding tokens</span><span data-l="fr"><em>ou</em> ~480 M de jetons de plongement</span></div>
+        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">25M stlaurent-fast tokens</span><span data-l="fr">25 M de jetons stlaurent-fast</span></b><span data-l="en"><em>or</em> ~480M embedding tokens</span><span data-l="fr"><em>ou</em> ~480 M de jetons de plongement</span><span data-l="en">Low and high reasoning</span><span data-l="fr">Raisonnement faible et élevé</span></div>
         <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">1 concurrent stream · 5 req/min · max 16K context/req</span><span data-l="fr">1 flux simultané · 5 req./min · contexte max. 16K par requête</span></div>
         <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Solo builders launching their micro-SaaS.</span><span data-l="fr">Les bâtisseurs solo qui lancent leur micro-SaaS.</span></div>
         <div class="t-cta"><a class="btn btn-primary" href="#claim" data-pick="saas_chat"><span data-l="en">Start free, then $14 →</span><span data-l="fr">Commencer gratuitement →</span></a></div>
@@ -745,7 +753,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <article class="tier" role="rowgroup">
         <h3 class="t-head">Pro App</h3>
         <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b data-t-en="$49" data-t-fr="49 $">$49</b><span class="per" data-t-en="/ mo" data-t-fr="/ mois">/ mo</span></div>
-        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">65M stlaurent-small + 10M stlaurent-high tokens</span><span data-l="fr">65 M de jetons stlaurent-small + 10 M stlaurent-high</span></b><span data-l="en">High for deep reasoning, Small for everyday chat, plus embeddings</span><span data-l="fr">High pour le raisonnement approfondi, Small pour le clavardage courant, et les plongements</span></div>
+        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">65M stlaurent-fast + 10M stlaurent-fr tokens</span><span data-l="fr">65 M de jetons stlaurent-fast + 10 M stlaurent-fr</span></b><span data-l="en">French-first quality on stlaurent-fr, with stlaurent-fast for everyday chat and agents, plus embeddings</span><span data-l="fr">Qualité pensée d’abord pour le français avec stlaurent-fr, et stlaurent-fast pour le clavardage courant et les agents, plus les plongements</span></div>
         <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">Up to 2 concurrent streams · 30 req/min · max 32K context/req</span><span data-l="fr">Jusqu’à 2 flux simultanés · 30 req./min · contexte max. 32K par requête</span></div>
         <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Small businesses and apps in production with daily users.</span><span data-l="fr">Les petites entreprises et les applications en production avec des utilisateurs quotidiens.</span></div>
         <div class="t-cta"><a class="btn btn-ghost" href="#claim" data-pick="reasoning_70b"><span data-l="en">Start free, then $49 →</span><span data-l="fr">Commencer gratuitement →</span></a></div>
@@ -756,17 +764,17 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <div>
         <span class="d-tag"><span data-l="en">Talk to us</span><span data-l="fr">Parlons-en</span></span>
         <h3 id="custom-title"><span data-l="en">Custom models</span><span data-l="fr">Modèles sur mesure</span></h3>
-        <p class="d-price"><span data-l="en">stlaurent-small: from $499 CAD/mo · stlaurent-high and larger: on request · 3-month minimum agreement</span><span data-l="fr">stlaurent-small : dès 499 $ CAD par mois · stlaurent-high et plus : sur demande · entente de 3 mois minimum</span></p>
+        <p class="d-price"><span data-l="en">On the stlaurent-fr base (Gemma 4 31B): from $499 CAD/mo · Larger base models on request · 3-month minimum agreement</span><span data-l="fr">Sur la base stlaurent-fr (Gemma 4 31B) : dès 499 $ CAD par mois · Modèles de base plus grands sur demande · entente de 3 mois minimum</span></p>
         <p><span data-l="en">For teams with their own AI work: an adapter you trained, or a model tuned to your domain, served next to our shared models.</span><span data-l="fr">Pour les équipes qui ont leur propre travail en IA : un adaptateur que vous avez entraîné, ou un modèle ajusté à votre domaine, servi à côté de nos modèles partagés.</span></p>
       </div>
       <div>
         <p style="color:var(--text);font-weight:600"><span data-l="en">What’s included</span><span data-l="fr">Ce qui est inclus</span></p>
         <ul>
-          <li><span data-l="en">Dedicated warm adapter slots: your adapters stay loaded, with zero cold starts.</span><span data-l="fr">Des emplacements d’adaptateurs dédiés et toujours chargés : zéro démarrage à froid.</span></li>
-          <li><span data-l="en">Multi-adapter routing on the stlaurent-small base weights, or stlaurent-high depending on your agreement, called as <code>lora/&lt;your-adapter&gt;</code> through the same API.</span><span data-l="fr">Routage multi-adaptateurs sur les poids de base de stlaurent-small, ou de stlaurent-high selon votre entente, appelés avec <code>lora/&lt;votre-adaptateur&gt;</code> par la même API.</span></li>
+          <li><span data-l="en">Kept loaded: no cold starts.</span><span data-l="fr">Toujours chargé : aucun démarrage à froid.</span></li>
+          <li><span data-l="en">Your fine-tuned model served under its own model ID (<code>lora/&lt;name&gt;</code>) through the same API.</span><span data-l="fr">Votre modèle affiné servi sous son propre identifiant de modèle (<code>lora/&lt;nom&gt;</code>) par la même API.</span></li>
           <li><span data-l="en">Full Law 25 / PIPEDA isolation in Montréal.</span><span data-l="fr">Isolation complète selon la Loi 25 et la LPRPDE, à Montréal.</span></li>
           <li><span data-l="en">Fine-tuning on your data, which stays in Québec.</span><span data-l="fr">Affinage sur vos données, qui restent au Québec.</span></li>
-          <li><span data-l="en">Everything in Pro App: High reasoning, Small chat and embeddings.</span><span data-l="fr">Tout ce que comprend Pro App : raisonnement High, clavardage Small et plongements.</span></li>
+          <li><span data-l="en">Everything in Pro App: stlaurent-fr, stlaurent-fast and embeddings.</span><span data-l="fr">Tout ce que comprend Pro App : stlaurent-fr, stlaurent-fast et plongements.</span></li>
         </ul>
       </div>
       <div class="d-cta">
@@ -791,7 +799,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <div>
         <p style="color:var(--text);font-weight:600"><span data-l="en">What’s possible</span><span data-l="fr">Ce qui est possible</span></p>
         <ul>
-          <li><span data-l="en">Single-tenant hardware reserved for your project in Québec, sized to your workload: from Apple silicon nodes to specialized NVIDIA data-centre GPUs (H200 or B200 class).</span><span data-l="fr">Du matériel à locataire unique réservé à votre projet au Québec, dimensionné selon votre charge : des nœuds Apple silicon jusqu’aux GPU NVIDIA spécialisés pour centres de données (classe H200 ou B200).</span></li>
+          <li><span data-l="en">Single-tenant hardware reserved for your project in Québec: dedicated nodes or data-centre GPUs sized to your workload.</span><span data-l="fr">Du matériel à locataire unique réservé à votre projet au Québec : des nœuds dédiés ou des GPU de centre de données dimensionnés selon votre charge.</span></li>
           <li><span data-l="en">Throughput agreed in tokens per second, not requests per minute.</span><span data-l="fr">Un débit convenu en jetons par seconde, pas en requêtes par minute.</span></li>
           <li><span data-l="en">Fine-tuning and LoRA adapters trained on your data, which stays in Québec.</span><span data-l="fr">Affinage et adaptateurs LoRA entraînés sur vos données, qui restent au Québec.</span></li>
           <li><span data-l="en">Larger open models and longer contexts than the shared plans.</span><span data-l="fr">Des modèles ouverts plus grands et des contextes plus longs que les forfaits partagés.</span></li>
@@ -804,7 +812,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <ol>
           <li><span data-l="en">Tell us about your workload and data.</span><span data-l="fr">Décrivez-nous votre charge et vos données.</span></li>
           <li><span data-l="en">We size the hardware and agree on the SLA together.</span><span data-l="fr">Nous dimensionnons le matériel et convenons du SLA ensemble.</span></li>
-          <li><span data-l="en">Your hardware is provisioned after signature: typically within 8 to 12 weeks for NVIDIA GPUs.</span><span data-l="fr">Votre matériel est mis en place après la signature : en général de 8 à 12 semaines pour des GPU NVIDIA.</span></li>
+          <li><span data-l="en">Your hardware is provisioned after signature: typically within 8 to 12 weeks for data-centre GPUs.</span><span data-l="fr">Votre matériel est mis en place après la signature : en général de 8 à 12 semaines pour des GPU de centre de données.</span></li>
         </ol>
         <a class="btn btn-primary" href="#claim" data-pick="dedicated"><span data-l="en">Talk to us →</span><span data-l="fr">Parlons-en →</span></a>
         <p class="d-note"><span data-l="en">Meanwhile, start on the free trial or Pro App: the API is the same.</span><span data-l="fr">En attendant, commencez avec l’essai gratuit ou Pro App : l’API est la même.</span></p>
@@ -830,13 +838,18 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </details>
       <details>
         <summary><span data-l="en">Which models are available?</span><span data-l="fr">Quels modèles sont offerts?</span></summary>
-        <p><span data-l="en">Following our December 2026 review of open-weight models, the candidates for <code>stlaurent-small</code> are <b>Gemma 4 26B-A4B</b> or <b>Gemma 4 31B</b>, or <b>Mistral Small 4</b> (119B-A6.5B); for <code>stlaurent-high</code>, <b>Mistral Small 4</b> (119B-A6.5B) or <b>Qwen3-Next-80B-A3B</b>. Embeddings use <b>BGE-M3</b>. We will name the final choice for each before launch.</span><span data-l="fr">À la suite de notre revue des modèles à poids ouverts de décembre 2026, les candidats pour <code>stlaurent-small</code> sont <b>Gemma 4 26B-A4B</b> ou <b>Gemma 4 31B</b>, ou <b>Mistral Small 4</b> (119B-A6.5B); pour <code>stlaurent-high</code>, <b>Mistral Small 4</b> (119B-A6.5B) ou <b>Qwen3-Next-80B-A3B</b>. Les plongements utilisent <b>BGE-M3</b>. Nous annoncerons le choix final de chacun avant le lancement.</span></p>
+        <p><span data-l="en">Three models at launch. <b>stlaurent-fast</b> runs <b>Qwen4-35B-A3B</b>: quick chat, tool calling and agents. <b>stlaurent-fr</b> runs <b>Gemma 4 31B</b>: French and bilingual writing, and the base for custom fine-tunes. Both are open-weight under Apache 2.0 and take <code>reasoning_effort</code> low or high. Embeddings use <b>BGE-M3</b>. We give 30 days’ notice before changing what an alias points to.</span><span data-l="fr">Trois modèles au lancement. <b>stlaurent-fast</b> utilise <b>Qwen4-35B-A3B</b> : clavardage rapide, appels d’outils et agents. <b>stlaurent-fr</b> utilise <b>Gemma 4 31B</b> : rédaction en français et bilingue, et base des modèles affinés sur mesure. Les deux ont des poids ouverts sous licence Apache 2.0 et acceptent <code>reasoning_effort</code> low ou high. Les plongements utilisent <b>BGE-M3</b>. Nous donnons un préavis de 30 jours avant de changer le modèle derrière un alias.</span></p>
         <div class="mtable">
           <div><code>stlaurent-embed-m3</code><span>/v1/embeddings</span><p><span data-l="en">Bilingual 8K-context embeddings</span><span data-l="fr">Plongements bilingues, contexte de 8K</span></p><em><span data-l="en">$0.01 CAD / 1M tokens</span><span data-l="fr">0,01 $ CAD / 1 M de jetons</span></em></div>
-          <div><code>stlaurent-small</code><span>/v1/chat/completions</span><p><span data-l="en">Low-latency chat, tool calling &amp; strict JSON extraction</span><span data-l="fr">Clavardage à faible latence, appels d’outils et extraction JSON stricte</span></p><em><span data-l="en">$0.13 in / $0.39 out CAD per 1M tokens</span><span data-l="fr">0,13 $ entrée / 0,39 $ sortie CAD par 1 M de jetons</span></em></div>
-          <div><code>stlaurent-high</code><span>/v1/chat/completions</span><p><span data-l="en">Deep French reasoning &amp; clinical/legal synthesis</span><span data-l="fr">Raisonnement approfondi en français et synthèse clinique ou juridique</span></p><em><span data-l="en">$0.93 in / $0.93 out CAD per 1M tokens</span><span data-l="fr">0,93 $ entrée / 0,93 $ sortie CAD par 1 M de jetons</span></em></div>
+          <div><code>stlaurent-fast</code><span>/v1/chat/completions</span><p><span data-l="en">Low-latency chat, tool calling, agents &amp; strict JSON extraction</span><span data-l="fr">Clavardage à faible latence, appels d’outils, agents et extraction JSON stricte</span></p><em><span data-l="en">$0.15 in / $0.50 out CAD per 1M tokens</span><span data-l="fr">0,15 $ entrée / 0,50 $ sortie CAD par 1 M de jetons</span></em></div>
+          <div><code>stlaurent-fr</code><span>/v1/chat/completions</span><p><span data-l="en">French &amp; bilingual writing, clinical/legal synthesis, base for fine-tunes</span><span data-l="fr">Rédaction en français et bilingue, synthèse clinique ou juridique, base des modèles affinés</span></p><em><span data-l="en">$0.80 in / $1.00 out CAD per 1M tokens</span><span data-l="fr">0,80 $ entrée / 1,00 $ sortie CAD par 1 M de jetons</span></em></div>
         </div>
+        <p><span data-l="en">Reasoning tokens are billed as output tokens.</span><span data-l="fr">Les jetons de raisonnement sont facturés comme des jetons de sortie.</span></p>
         <p><span data-l="en">These rates are drawn from your plan’s monthly credit pool. You never get a separate per-token bill. With a Custom models agreement you can also call your own LoRA adapter as <code>lora/&lt;your-adapter&gt;</code>.</span><span data-l="fr">Ces tarifs sont prélevés sur la réserve de crédits mensuelle de votre forfait. Jamais de facture séparée par jeton. Avec une entente Modèles sur mesure, vous pouvez aussi appeler votre propre adaptateur LoRA avec <code>lora/&lt;votre-adaptateur&gt;</code>.</span></p>
+      </details>
+      <details>
+        <summary><span data-l="en">What is reasoning effort?</span><span data-l="fr">Qu’est-ce que l’effort de raisonnement?</span></summary>
+        <p><span data-l="en">A per-request setting. <code>low</code> answers quickly with little or no thinking; <code>high</code> lets the model reason step by step before answering, which is slower and uses more output tokens. Both chat models support it on every plan.</span><span data-l="fr">Un réglage par requête. <code>low</code> répond rapidement, avec peu ou pas de réflexion; <code>high</code> laisse le modèle raisonner étape par étape avant de répondre, ce qui est plus lent et utilise plus de jetons de sortie. Les deux modèles de clavardage le prennent en charge sur tous les forfaits.</span></p>
       </details>
       <details>
         <summary><span data-l="en">What is the zero-retention &amp; no-training guarantee?</span><span data-l="fr">En quoi consiste la garantie zéro conservation et zéro entraînement?</span></summary>
@@ -848,15 +861,15 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       </details>
       <details>
         <summary><span data-l="en">How do you handle security?</span><span data-l="fr">Comment gérez-vous la sécurité?</span></summary>
-        <p><span data-l="en">Accounts use multi-factor authentication. You get usage alerts, account data is encrypted at rest with AES-256, every network hop from your app to our GPUs is encrypted with post-quantum key exchange, and you can revoke any API key at any time.</span><span data-l="fr">Les comptes utilisent l’authentification multifacteur. Vous recevez des alertes d’usage, les données de compte sont chiffrées au repos en AES-256, chaque segment réseau entre votre application et nos GPU est chiffré avec un échange de clés post-quantique, et vous pouvez révoquer une clé API en tout temps.</span></p>
+        <p><span data-l="en">Accounts use multi-factor authentication. You get usage alerts, account data is encrypted at rest with AES-256, every network hop from your app to our inference hardware is encrypted with post-quantum key exchange, and you can revoke any API key at any time.</span><span data-l="fr">Les comptes utilisent l’authentification multifacteur. Vous recevez des alertes d’usage, les données de compte sont chiffrées au repos en AES-256, chaque segment réseau entre votre application et notre matériel d’inférence est chiffré avec un échange de clés post-quantique, et vous pouvez révoquer une clé API en tout temps.</span></p>
       </details>
       <details>
         <summary><span data-l="en">Is the connection post-quantum?</span><span data-l="fr">La connexion est-elle post-quantique?</span></summary>
-        <p><span data-l="en">Yes, on every hop. Your app reaches our Beauharnois edge over TLS 1.3 with hybrid <b>X25519MLKEM768</b> key exchange (ML-KEM, NIST FIPS 203, combined with classical X25519). From the edge to our GPUs, traffic runs through WireGuard with a pre-shared key that <b>Rosenpass</b> renews every two minutes using post-quantum key exchange. This protects your prompts against “harvest now, decrypt later” attacks. Recent browsers, OpenSSL 3.5+ and Go 1.24+ use the hybrid exchange automatically, while older TLS libraries fall back to X25519. Every API response includes an <code>x-stlaurent-tls-group</code> header, so you can check which key exchange your connection used.</span><span data-l="fr">Oui, sur chaque segment. Votre application joint notre point d’entrée de Beauharnois en TLS 1.3 avec l’échange de clés hybride <b>X25519MLKEM768</b> (ML-KEM, NIST FIPS 203, combiné au X25519 classique). Entre ce point d’entrée et nos GPU, le trafic passe par WireGuard avec une clé prépartagée que <b>Rosenpass</b> renouvelle toutes les deux minutes par un échange de clés post-quantique. Vos invites sont ainsi protégées contre les attaques « collecter maintenant, déchiffrer plus tard ». Les navigateurs récents, OpenSSL 3.5+ et Go 1.24+ utilisent l’échange hybride automatiquement, tandis que les bibliothèques TLS plus anciennes se rabattent sur X25519. Chaque réponse de l’API comprend un en-tête <code>x-stlaurent-tls-group</code> qui vous permet de vérifier l’échange de clés utilisé par votre connexion.</span></p>
+        <p><span data-l="en">Yes, on every hop. Your app reaches our Beauharnois edge over TLS 1.3 with hybrid <b>X25519MLKEM768</b> key exchange (ML-KEM, NIST FIPS 203, combined with classical X25519). From the edge to our inference hardware, traffic runs through WireGuard with a pre-shared key that <b>Rosenpass</b> renews every two minutes using post-quantum key exchange. This protects your prompts against “harvest now, decrypt later” attacks. Recent browsers, OpenSSL 3.5+ and Go 1.24+ use the hybrid exchange automatically, while older TLS libraries fall back to X25519. Every API response includes an <code>x-stlaurent-tls-group</code> header, so you can check which key exchange your connection used.</span><span data-l="fr">Oui, sur chaque segment. Votre application joint notre point d’entrée de Beauharnois en TLS 1.3 avec l’échange de clés hybride <b>X25519MLKEM768</b> (ML-KEM, NIST FIPS 203, combiné au X25519 classique). Entre ce point d’entrée et notre matériel d’inférence, le trafic passe par WireGuard avec une clé prépartagée que <b>Rosenpass</b> renouvelle toutes les deux minutes par un échange de clés post-quantique. Vos invites sont ainsi protégées contre les attaques « collecter maintenant, déchiffrer plus tard ». Les navigateurs récents, OpenSSL 3.5+ et Go 1.24+ utilisent l’échange hybride automatiquement, tandis que les bibliothèques TLS plus anciennes se rabattent sur X25519. Chaque réponse de l’API comprend un en-tête <code>x-stlaurent-tls-group</code> qui vous permet de vérifier l’échange de clés utilisé par votre connexion.</span></p>
       </details>
       <details>
         <summary><span data-l="en">How does a custom fine-tune / bring-your-own LoRA work?</span><span data-l="fr">Comment fonctionne un modèle affiné / votre propre LoRA?</span></summary>
-        <p><span data-l="en">It is a separate agreement with a 3-month minimum: from $499 CAD/month on stlaurent-small, on request for stlaurent-high and larger. You send us an adapter trained on a supported base model, or we train one with you on your data, which stays in Québec. We keep it loaded on our Québec hardware and give you a model ID to call through the same API.</span><span data-l="fr">C’est une entente distincte avec un minimum de 3 mois : dès 499 $ CAD par mois sur stlaurent-small, sur demande pour stlaurent-high et plus. Vous nous envoyez un adaptateur entraîné sur un modèle de base pris en charge, ou nous l’entraînons avec vous sur vos données, qui restent au Québec. Nous le gardons chargé sur notre matériel au Québec et vous donnons un identifiant de modèle à appeler par la même API.</span></p>
+        <p><span data-l="en">It is a separate agreement with a 3-month minimum: from $499 CAD/month on the stlaurent-fr base (Gemma 4 31B), on request for larger base models. You send us an adapter trained on a supported base model, or we train one with you on your data, which stays in Québec. We keep it loaded on our Québec hardware and give you a model ID to call through the same API.</span><span data-l="fr">C’est une entente distincte avec un minimum de 3 mois : dès 499 $ CAD par mois sur la base stlaurent-fr (Gemma 4 31B), sur demande pour des modèles de base plus grands. Vous nous envoyez un adaptateur entraîné sur un modèle de base pris en charge, ou nous l’entraînons avec vous sur vos données, qui restent au Québec. Nous le gardons chargé sur notre matériel au Québec et vous donnons un identifiant de modèle à appeler par la même API.</span></p>
       </details>
       <details>
         <summary><span data-l="en">Is there an SLA?</span><span data-l="fr">Y a-t-il une entente de niveau de service?</span></summary>
