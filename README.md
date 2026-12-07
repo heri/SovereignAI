@@ -6,6 +6,17 @@ Single static page (`index.html`, no build step) to test demand for OpenAI-compa
 
 Open `index.html` in a browser. FR/EN toggle in the nav (`?lang=fr` / `?lang=en`; defaults to the browser language).
 
+## Pilot
+
+The pilot runs **Gemma 4 26B-A4B** on a **MacBook Pro**. It is a pilot setup, not the launch hardware.
+
+| Stage | Hardware | Chat model |
+| --- | --- | --- |
+| Pilot | MacBook Pro | Gemma 4 26B-A4B |
+| Launch (target) | Not final | `stlaurent-fast` → Qwen4-35B-A3B, `stlaurent-fr` → Gemma 4 31B |
+
+The public page names no chip, vendor or memory size ("inference hardware"), so the pilot machine stays out of the site copy.
+
 ## Draft only
 
 This page is for discussion with the team. Hardware, domain, legal claims (Law 25, PIPEDA, CLOUD Act), competitor comparisons, plan limits and pricing are not validated yet.
