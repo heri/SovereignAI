@@ -535,6 +535,12 @@ stream = client.chat.completions.<span class="c-f">create</span>(
           <b><span data-l="en">Streaming + usage telemetry</span><span data-l="fr">Diffusion en continu + télémétrie d’usage</span></b>
           <span><span data-l="en">Standard SSE chunks, with final usage token counts for your own metering.</span><span data-l="fr">Segments SSE standards, avec le décompte final des jetons pour votre propre mesure.</span></span>
         </li>
+        <li>
+          <code>usage.prompt_tokens_details.cached_tokens</code>
+          <b><span data-l="en">Prompt caching, private to your account</span><span data-l="fr">Mise en cache des requêtes, propre à votre compte</span></b>
+          <span><span data-l="en">Repeated system prompts and documents are served from memory. No code change.</span><span data-l="fr">Les messages système et documents répétés sont servis depuis la mémoire. Aucun changement de code.</span></span>
+          <em><span data-l="en">cached input billed at a lower rate</span><span data-l="fr">entrée en cache facturée à tarif réduit</span></em>
+        </li>
       </ul>
 
       <div class="term play reveal" aria-label="Structured output example: lease clauses to JSON">
@@ -592,7 +598,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <ul>
         <li><b><span data-l="en">Technological</span><span data-l="fr">Technologique</span></b><p><span data-l="en">Open-weight models on hardware we run. No foreign model vendor’s API in the request path.</span><span data-l="fr">Des modèles à poids ouverts sur du matériel que nous exploitons. Aucune API de fournisseur étranger dans le trajet des requêtes.</span></p></li>
         <li><b><span data-l="en">Operational</span><span data-l="fr">Opérationnelle</span></b><p><span data-l="en">Operated by a Canadian-incorporated company with no US corporate parent, so no foreign entity can switch it off or reach into it.</span><span data-l="fr">Exploité par une société constituée au Canada, sans société mère américaine : aucune entité étrangère ne peut l’interrompre ni y accéder.</span></p></li>
-        <li><b><span data-l="en">Data</span><span data-l="fr">Données</span></b><p><span data-l="en">Prompts are processed in Québec, held only in memory and wiped after the reply, under Canadian law alone.</span><span data-l="fr">Les requêtes sont traitées au Québec, gardées en mémoire vive seulement et effacées après la réponse, sous la seule loi canadienne.</span></p></li>
+        <li><b><span data-l="en">Data</span><span data-l="fr">Données</span></b><p><span data-l="en">Prompts are processed in Québec, held only in volatile memory and never written to disk, under Canadian law alone.</span><span data-l="fr">Les requêtes sont traitées au Québec, gardées en mémoire volatile seulement et jamais écrites sur disque, sous la seule loi canadienne.</span></p></li>
       </ul>
       <div class="refs">
         <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy" target="_blank" rel="noopener">Canadian Sovereign AI Compute Strategy<small><span data-l="en">Government of Canada · ISED</span><span data-l="fr">Gouvernement du Canada · ISDE</span></small></a>
@@ -603,7 +609,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
 
     <h3 class="path-title reveal"><span data-l="en">The whole request path</span><span data-l="fr">Le trajet complet d’une requête</span></h3>
 
-    <div class="path reveal" role="img" aria-label="Data path: your app, post-quantum encrypted tunnel terminating in Beauharnois QC, inference on dedicated Montréal bare-metal hardware, prompts held only in volatile memory and wiped after the reply. US clouds and model vendors are never in the path.">
+    <div class="path reveal" role="img" aria-label="Data path: your app, post-quantum encrypted tunnel terminating in Beauharnois QC, inference on dedicated Montréal bare-metal hardware, prompts held only in volatile memory and never written to disk. US clouds and model vendors are never in the path.">
       <svg viewBox="0 0 1060 300" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="flow" x1="0" x2="1"><stop offset="0" stop-color="#3d7bff"/><stop offset="1" stop-color="#41d99b"/></linearGradient>
@@ -629,7 +635,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
           <rect x="850" y="80" width="170" height="84" rx="14" fill="#121c33" stroke="rgba(150,175,220,.3)"/>
           <text data-l="en" x="866" y="108" font-weight="600">Volatile memory</text><text data-l="fr" x="866" y="108" font-weight="600">Mémoire volatile</text>
           <text x="866" y="128" fill="#97a6c2" font-size="12" font-family="JetBrains Mono">RAM / VRAM</text>
-          <text data-l="en" x="866" y="148" fill="#41d99b" font-size="13">wiped after reply</text><text data-l="fr" x="866" y="148" fill="#41d99b" font-size="13">effacée après réponse</text>
+          <text data-l="en" x="866" y="148" fill="#41d99b" font-size="13">never on disk</text><text data-l="fr" x="866" y="148" fill="#41d99b" font-size="13">jamais sur disque</text>
         </g>
         <path d="M210 122H292" stroke="url(#flow)" stroke-width="2.5" marker-end="url(#arr)"/>
         <path d="M500 122H552" stroke="url(#flow)" stroke-width="2.5" marker-end="url(#arr)"/>
@@ -648,7 +654,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <div class="pm-step"><span class="pm-dot">1</span><div><b><span data-l="en">Your app</span><span data-l="fr">Votre application</span></b><span data-l="en">SaaS · health · legal</span><span data-l="fr">SaaS · santé · juridique</span></div></div>
         <div class="pm-step"><span class="pm-dot">2</span><div><b><span data-l="en">Post-quantum encrypted tunnel</span><span data-l="fr">Tunnel à chiffrement post-quantique</span></b><span data-l="en">terminates in Beauharnois, QC</span><span data-l="fr">aboutit à Beauharnois (QC)</span></div></div>
         <div class="pm-step"><span class="pm-dot">3</span><div><b><span data-l="en">Dedicated Montréal bare-metal inference hardware</span><span data-l="fr">Matériel d’inférence dédié à Montréal, sans virtualisation</span></b><span>fast · fr · embed · LoRA</span></div></div>
-        <div class="pm-step"><span class="pm-dot">4</span><div><b><span data-l="en">Volatile memory (RAM/VRAM), wiped after reply</span><span data-l="fr">Mémoire volatile (RAM/VRAM), effacée après la réponse</span></b><span data-l="en">tokens stream back to your users</span><span data-l="fr">les jetons reviennent à vos utilisateurs</span></div></div>
+        <div class="pm-step"><span class="pm-dot">4</span><div><b><span data-l="en">Volatile memory (RAM/VRAM), never written to disk</span><span data-l="fr">Mémoire volatile (RAM/VRAM), jamais écrite sur disque</span></b><span data-l="en">tokens stream back to your users</span><span data-l="fr">les jetons reviennent à vos utilisateurs</span></div></div>
         <div class="pm-blocked"><b>✕ <span data-l="en">Never in the path:</span><span data-l="fr">Jamais sur le trajet :</span></b> AWS US-East · OpenAI · Anthropic · <span data-l="en">US edge proxies</span><span data-l="fr">proxys américains</span></div>
       </div>
       <div class="path-note">
@@ -675,7 +681,8 @@ stream = client.chat.completions.<span class="c-f">create</span>(
           <dt><span data-l="en">Transfer outside Québec</span><span data-l="fr">Transfert hors Québec</span></dt><dd><span class="y"><span data-l="en">None</span><span data-l="fr">Aucun</span></span></dd>
           <dt><span data-l="en">US sub-processors</span><span data-l="fr">Sous-traitants américains</span></dt><dd><span class="y"><span data-l="en">None</span><span data-l="fr">Aucun</span></span></dd>
           <dt><span data-l="en">Prompt / output storage</span><span data-l="fr">Stockage invites / réponses</span></dt><dd><span class="y"><span data-l="en">Volatile memory only (RAM/VRAM)</span><span data-l="fr">Mémoire volatile seulement (RAM/VRAM)</span></span></dd>
-          <dt><span data-l="en">Retention after generation</span><span data-l="fr">Conservation après génération</span></dt><dd><span class="y"><span data-l="en">None, never logged</span><span data-l="fr">Aucune, jamais journalisé</span></span></dd>
+          <dt><span data-l="en">Retention after generation</span><span data-l="fr">Conservation après génération</span></dt><dd><span class="y"><span data-l="en">Nothing on disk, never logged</span><span data-l="fr">Rien sur disque, jamais journalisé</span></span></dd>
+          <dt><span data-l="en">Prompt cache</span><span data-l="fr">Cache des requêtes</span></dt><dd><span class="y"><span data-l="en">Volatile memory, separate per account, off on request</span><span data-l="fr">Mémoire volatile, distinct par compte, désactivable sur demande</span></span></dd>
           <dt><span data-l="en">Used for training</span><span data-l="fr">Utilisé pour l’entraînement</span></dt><dd><span class="y"><span data-l="en">Never</span><span data-l="fr">Jamais</span></span></dd>
           <dt><span data-l="en">Governing law</span><span data-l="fr">Droit applicable</span></dt><dd>Québec · Canada</dd>
         </dl>
@@ -841,8 +848,8 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <p><span data-l="en">Three models at launch. <b>stlaurent-fast</b> runs <b>Qwen4-35B-A3B</b>: quick chat, tool calling and agents. <b>stlaurent-fr</b> runs <b>Gemma 4 31B</b>: French and bilingual writing, and the base for custom fine-tunes. Both are open-weight under Apache 2.0 and take <code>reasoning_effort</code> low or high. Embeddings use <b>BGE-M3</b>. We give 30 days’ notice before changing what an alias points to.</span><span data-l="fr">Trois modèles au lancement. <b>stlaurent-fast</b> utilise <b>Qwen4-35B-A3B</b> : clavardage rapide, appels d’outils et agents. <b>stlaurent-fr</b> utilise <b>Gemma 4 31B</b> : rédaction en français et bilingue, et base des modèles affinés sur mesure. Les deux ont des poids ouverts sous licence Apache 2.0 et acceptent <code>reasoning_effort</code> low ou high. Les plongements utilisent <b>BGE-M3</b>. Nous donnons un préavis de 30 jours avant de changer le modèle derrière un alias.</span></p>
         <div class="mtable">
           <div><code>stlaurent-embed-m3</code><span>/v1/embeddings</span><p><span data-l="en">Bilingual 8K-context embeddings</span><span data-l="fr">Plongements bilingues, contexte de 8K</span></p><em><span data-l="en">$0.01 CAD / 1M tokens</span><span data-l="fr">0,01 $ CAD / 1 M de jetons</span></em></div>
-          <div><code>stlaurent-fast</code><span>/v1/chat/completions</span><p><span data-l="en">Low-latency chat, tool calling, agents &amp; strict JSON extraction</span><span data-l="fr">Clavardage à faible latence, appels d’outils, agents et extraction JSON stricte</span></p><em><span data-l="en">$0.15 in / $0.50 out CAD per 1M tokens</span><span data-l="fr">0,15 $ entrée / 0,50 $ sortie CAD par 1 M de jetons</span></em></div>
-          <div><code>stlaurent-fr</code><span>/v1/chat/completions</span><p><span data-l="en">French &amp; bilingual writing, clinical/legal synthesis, base for fine-tunes</span><span data-l="fr">Rédaction en français et bilingue, synthèse clinique ou juridique, base des modèles affinés</span></p><em><span data-l="en">$0.80 in / $1.00 out CAD per 1M tokens</span><span data-l="fr">0,80 $ entrée / 1,00 $ sortie CAD par 1 M de jetons</span></em></div>
+          <div><code>stlaurent-fast</code><span>/v1/chat/completions</span><p><span data-l="en">Low-latency chat, tool calling, agents &amp; strict JSON extraction</span><span data-l="fr">Clavardage à faible latence, appels d’outils, agents et extraction JSON stricte</span></p><em><span data-l="en">$0.15 in / $0.50 out CAD per 1M tokens · cached input $0.0375</span><span data-l="fr">0,15 $ entrée / 0,50 $ sortie CAD par 1 M de jetons · entrée en cache 0,0375 $</span></em></div>
+          <div><code>stlaurent-fr</code><span>/v1/chat/completions</span><p><span data-l="en">French &amp; bilingual writing, clinical/legal synthesis, base for fine-tunes</span><span data-l="fr">Rédaction en français et bilingue, synthèse clinique ou juridique, base des modèles affinés</span></p><em><span data-l="en">$0.80 in / $1.00 out CAD per 1M tokens · cached input $0.20</span><span data-l="fr">0,80 $ entrée / 1,00 $ sortie CAD par 1 M de jetons · entrée en cache 0,20 $</span></em></div>
         </div>
         <p><span data-l="en">Reasoning tokens are billed as output tokens.</span><span data-l="fr">Les jetons de raisonnement sont facturés comme des jetons de sortie.</span></p>
         <p><span data-l="en">These rates are drawn from your plan’s monthly credit pool. You never get a separate per-token bill. With a Custom models agreement you can also call your own LoRA adapter as <code>lora/&lt;your-adapter&gt;</code>.</span><span data-l="fr">Ces tarifs sont prélevés sur la réserve de crédits mensuelle de votre forfait. Jamais de facture séparée par jeton. Avec une entente Modèles sur mesure, vous pouvez aussi appeler votre propre adaptateur LoRA avec <code>lora/&lt;votre-adaptateur&gt;</code>.</span></p>
@@ -852,8 +859,12 @@ stream = client.chat.completions.<span class="c-f">create</span>(
         <p><span data-l="en">A per-request setting. <code>low</code> answers quickly with little or no thinking; <code>high</code> lets the model reason step by step before answering, which is slower and uses more output tokens. Both chat models support it on every plan.</span><span data-l="fr">Un réglage par requête. <code>low</code> répond rapidement, avec peu ou pas de réflexion; <code>high</code> laisse le modèle raisonner étape par étape avant de répondre, ce qui est plus lent et utilise plus de jetons de sortie. Les deux modèles de clavardage le prennent en charge sur tous les forfaits.</span></p>
       </details>
       <details>
+        <summary><span data-l="en">Do you offer prompt caching?</span><span data-l="fr">Offrez-vous la mise en cache des requêtes?</span></summary>
+        <p><span data-l="en">Yes, automatically. When a request starts like one of your earlier requests (the same system prompt, the same documents), that part is served from memory: faster, and billed at the cached-input rate. Put what doesn’t change first. The cache is yours alone and lives only in volatile memory. We can turn it off for your whole account.</span><span data-l="fr">Oui, automatiquement. Quand une requête commence comme l’une de vos requêtes précédentes (même message système, mêmes documents), cette partie est servie depuis la mémoire : plus vite, et facturée au tarif d’entrée en cache. Placez d’abord ce qui ne change pas. Le cache n’appartient qu’à vous et n’existe qu’en mémoire volatile. Nous pouvons le désactiver pour tout votre compte.</span></p>
+      </details>
+      <details>
         <summary><span data-l="en">What is the zero-retention &amp; no-training guarantee?</span><span data-l="fr">En quoi consiste la garantie zéro conservation et zéro entraînement?</span></summary>
-        <p><span data-l="en">Neither prompts, embeddings, nor completions are logged to disk or used to train models. They exist only in volatile memory (RAM/VRAM) while your request is processed, then they are discarded.</span><span data-l="fr">Ni les invites, ni les plongements, ni les réponses ne sont journalisés sur disque ou utilisés pour entraîner des modèles. Ils n’existent qu’en mémoire volatile (RAM/VRAM) pendant le traitement de votre requête, puis ils sont effacés.</span></p>
+        <p><span data-l="en">Neither prompts, embeddings, nor completions are written to disk, logged or used to train models. They exist only in volatile memory (RAM/VRAM). To answer faster, the model server keeps the computed state of your recent prompts in a memory cache that is separate for each account, never written to disk, and discarded automatically. On request, we turn it off for your whole account: nothing is then kept once the reply ends.</span><span data-l="fr">Ni les invites, ni les plongements, ni les réponses ne sont écrits sur disque, journalisés ou utilisés pour entraîner des modèles. Ils n’existent qu’en mémoire volatile (RAM/VRAM). Pour répondre plus vite, le serveur du modèle garde l’état calculé de vos requêtes récentes dans un cache en mémoire, distinct pour chaque compte, jamais écrit sur disque et supprimé automatiquement. Sur demande, nous le désactivons pour tout votre compte : rien n’est alors gardé une fois la réponse terminée.</span></p>
       </details>
       <details>
         <summary><span data-l="en">Can I create several API keys?</span><span data-l="fr">Puis-je créer plusieurs clés API?</span></summary>
