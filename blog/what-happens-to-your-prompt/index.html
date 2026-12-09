@@ -63,7 +63,7 @@
 <p>From Beauharnois, the request travels to our own machines in Montréal through a WireGuard tunnel. Its key is renewed about every two minutes by Rosenpass, a post-quantum key exchange. Our machines connect out to the gateway, so no port is open to the internet on our side.</p>
 
 <h2>4. The model runs, in memory only</h2>
-<p>The model reads your prompt and writes the answer in memory. The answer streams back to you along the same path as it’s produced. When the reply is done, that memory is released. Nothing is written to disk, and nothing is used to train any model.</p>
+<p>The model reads your prompt and writes the answer in memory. The answer streams back to you along the same path as it’s produced. To answer faster, the model server keeps the computed state of your recent prompts in a memory cache that is separate for each account and discarded automatically. On request, we turn it off for your whole account: nothing is then kept once the reply ends. Nothing is written to disk, and nothing is used to train any model.</p>
 
 <h2>What stays behind</h2>
 <p>For each request we keep: which key made it, which model answered, how many tokens went in and out, how long it took, whether it succeeded, and which key exchange protected it. That’s what billing, limits and your usage dashboard need.</p>
@@ -102,7 +102,7 @@
 <p>De Beauharnois, la requête se rend à nos propres machines à Montréal par un tunnel WireGuard. Sa clé est renouvelée environ toutes les deux minutes par Rosenpass, un échange de clés post-quantique. Ce sont nos machines qui se connectent à la passerelle : aucun port n’est ouvert sur Internet de notre côté.</p>
 
 <h2>4. Le modèle travaille, en mémoire seulement</h2>
-<p>Le modèle lit votre requête et rédige la réponse en mémoire. La réponse vous revient en continu par le même trajet, au fur et à mesure. Une fois la réponse terminée, cette mémoire est libérée. Rien n’est écrit sur disque, et rien ne sert à entraîner un modèle.</p>
+<p>Le modèle lit votre requête et rédige la réponse en mémoire. La réponse vous revient en continu par le même trajet, au fur et à mesure. Pour répondre plus vite, le serveur du modèle garde l’état calculé de vos requêtes récentes dans un cache en mémoire, distinct pour chaque compte et supprimé automatiquement. Sur demande, nous le désactivons pour tout votre compte : rien n’est alors gardé une fois la réponse terminée. Rien n’est écrit sur disque, et rien ne sert à entraîner un modèle.</p>
 
 <h2>Ce qui reste</h2>
 <p>Pour chaque requête, nous gardons : quelle clé l’a faite, quel modèle a répondu, combien de jetons sont entrés et sortis, combien de temps ça a pris, si ça a réussi, et quel échange de clés l’a protégée. C’est ce qu’il faut pour la facturation, les limites et votre tableau de bord d’utilisation.</p>

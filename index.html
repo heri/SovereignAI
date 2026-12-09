@@ -247,7 +247,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
 
 /* pricing */
 .tiers{display:grid;grid-template-columns:200px repeat(3,1fr);gap:0 14px;align-items:stretch}
-.tier-labels,.tier{display:grid;grid-template-rows:64px 104px 120px 84px 96px 80px}
+.tier-labels,.tier{display:grid;grid-template-rows:64px 104px 176px 100px 96px 80px}
 .tier-labels > div{display:flex;flex-direction:column;justify-content:center;font-size:13px;font-weight:600;color:var(--muted);border-top:1px solid var(--line);padding-right:12px}
 .tier-labels > div small{font:500 11.5px var(--mono);color:var(--dim);font-weight:500;margin-top:2px}
 .tier-labels .tl-head,.tier-labels .tl-foot{border-top:0}
@@ -258,6 +258,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
 .t-cell{border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;font-size:14.5px;color:var(--text);padding:10px 0}
 .t-cell em{font-style:normal;color:var(--blue-2);font-weight:600}
 .t-cell .pool{font-weight:700;color:var(--ok);font-size:15px;margin-bottom:2px}
+.t-cell .night{font:500 12px var(--mono);color:var(--ok);margin-top:6px}
 .t-price{justify-content:flex-start;flex-direction:row;flex-wrap:wrap;align-items:baseline;align-content:center;gap:0 6px}
 .t-price b{font-family:var(--display);font-size:42px;letter-spacing:-.03em;line-height:1.05}
 .t-price .per{color:var(--muted);font-size:15px}
@@ -287,7 +288,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,46px);lin
   .tier{grid-template-rows:none;padding:4px 22px 22px}
   .t-head{padding:22px 0 12px}
   .t-cell{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;align-items:baseline}
-  .t-cell::before{font:500 12px var(--mono);color:var(--dim);grid-row:span 3}
+  .t-cell::before{font:500 12px var(--mono);color:var(--dim);grid-row:span 4}
   html[data-lang="en"] .t-cell::before{content:attr(data-k-en)}
   html[data-lang="fr"] .t-cell::before{content:attr(data-k-fr)}
   .t-price{display:flex}
@@ -726,7 +727,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
   <div class="wrap">
     <div class="head reveal" style="margin-bottom:28px">
             <h2><span data-l="en">Predictable flat monthly plans. Zero surprise bills.</span><span data-l="fr">Des forfaits mensuels fixes et prévisibles. Zéro facture surprise.</span></h2>
-      <p class="sub"><span data-l="en">Made for indie developers, a sensible choice for small businesses, and room to grow onto dedicated hardware. Start at $14 CAD/month. Every plan includes a generous monthly token pool: Builder covers stlaurent-fast and embeddings, Pro App adds stlaurent-fr for French-first quality. Both chat models take low or high reasoning. Hit your limit? Your API pauses cleanly instead of racking up surprise overages, or you can enable optional auto-top-up for uninterrupted production scale.</span><span data-l="fr">Conçu pour les développeurs indépendants, un choix sensé pour les petites entreprises, et de la place pour grandir vers du matériel dédié. À partir de 14 $ CAD par mois. Chaque forfait inclut une généreuse réserve mensuelle de jetons : Builder couvre stlaurent-fast et les plongements, Pro App ajoute stlaurent-fr pour une qualité pensée d’abord pour le français. Les deux modèles de clavardage offrent un raisonnement faible ou élevé. Limite atteinte? Votre API se met proprement en pause au lieu d’accumuler des dépassements surprises, ou activez la recharge automatique facultative pour une production sans interruption.</span></p>
+      <p class="sub"><span data-l="en">Made for indie developers, a sensible choice for small businesses, and room to grow onto dedicated hardware. Start at $14 CAD/month. Every plan includes a generous monthly token pool: Builder covers stlaurent-fast and embeddings, Pro App adds stlaurent-fr for French-first quality. Both chat models take low or high reasoning. Hit your limit? Your API pauses cleanly instead of racking up surprise overages, or you can enable optional auto-top-up for uninterrupted production scale. From 10 p.m. to 6 a.m. Montréal time, every token draws 30% less from your pool, and rate limits go up.</span><span data-l="fr">Conçu pour les développeurs indépendants, un choix sensé pour les petites entreprises, et de la place pour grandir vers du matériel dédié. À partir de 14 $ CAD par mois. Chaque forfait inclut une généreuse réserve mensuelle de jetons : Builder couvre stlaurent-fast et les plongements, Pro App ajoute stlaurent-fr pour une qualité pensée d’abord pour le français. Les deux modèles de clavardage offrent un raisonnement faible ou élevé. Limite atteinte? Votre API se met proprement en pause au lieu d’accumuler des dépassements surprises, ou activez la recharge automatique facultative pour une production sans interruption. De 22&nbsp;h à 6&nbsp;h, heure de Montréal, chaque jeton puise 30&nbsp;% de moins dans votre réserve, et les limites de débit augmentent.</span></p>
     </div>
 
     <div class="tiers reveal" role="table" aria-label="Plan comparison">
@@ -751,8 +752,8 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <article class="tier hot" role="rowgroup">
         <h3 class="t-head">Builder</h3>
         <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b data-t-en="$14" data-t-fr="14 $">$14</b><span class="per" data-t-en="/ mo" data-t-fr="/ mois">/ mo</span></div>
-        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">25M stlaurent-fast tokens</span><span data-l="fr">25 M de jetons stlaurent-fast</span></b><span data-l="en"><em>or</em> ~480M embedding tokens</span><span data-l="fr"><em>ou</em> ~480 M de jetons de plongement</span><span data-l="en">Low and high reasoning</span><span data-l="fr">Raisonnement faible et élevé</span></div>
-        <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">1 concurrent stream · 5 req/min · max 16K context/req</span><span data-l="fr">1 flux simultané · 5 req./min · contexte max. 16K par requête</span></div>
+        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">25M stlaurent-fast tokens</span><span data-l="fr">25 M de jetons stlaurent-fast</span></b><span data-l="en"><em>or</em> ~480M embedding tokens</span><span data-l="fr"><em>ou</em> ~480 M de jetons de plongement</span><span data-l="en">Low and high reasoning</span><span data-l="fr">Raisonnement faible et élevé</span><span class="night" data-l="en">Night rate: −30% on every token, 10 p.m.–6 a.m.</span><span class="night" data-l="fr">Tarif de nuit&nbsp;: −30&nbsp;% sur chaque jeton, de 22&nbsp;h à 6&nbsp;h</span></div>
+        <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">1 concurrent stream · 5 req/min, 30 at night · max 16K context/req</span><span data-l="fr">1 flux simultané · 5 req/min, 30 la nuit · contexte max. de 16K/req</span></div>
         <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Solo builders launching their micro-SaaS.</span><span data-l="fr">Les bâtisseurs solo qui lancent leur micro-SaaS.</span></div>
         <div class="t-cta"><a class="btn btn-primary" href="#claim" data-pick="saas_chat"><span data-l="en">Start free, then $14 →</span><span data-l="fr">Commencer gratuitement →</span></a></div>
       </article>
@@ -760,8 +761,8 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <article class="tier" role="rowgroup">
         <h3 class="t-head">Pro App</h3>
         <div class="t-cell t-price" data-k-en="Price" data-k-fr="Prix"><b data-t-en="$49" data-t-fr="49 $">$49</b><span class="per" data-t-en="/ mo" data-t-fr="/ mois">/ mo</span></div>
-        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">65M stlaurent-fast + 10M stlaurent-fr tokens</span><span data-l="fr">65 M de jetons stlaurent-fast + 10 M stlaurent-fr</span></b><span data-l="en">French-first quality on stlaurent-fr, with stlaurent-fast for everyday chat and agents, plus embeddings</span><span data-l="fr">Qualité pensée d’abord pour le français avec stlaurent-fr, et stlaurent-fast pour le clavardage courant et les agents, plus les plongements</span></div>
-        <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">Up to 2 concurrent streams · 30 req/min · max 32K context/req</span><span data-l="fr">Jusqu’à 2 flux simultanés · 30 req./min · contexte max. 32K par requête</span></div>
+        <div class="t-cell" data-k-en="Included" data-k-fr="Inclus"><b class="pool"><span data-l="en">65M stlaurent-fast + 10M stlaurent-fr tokens</span><span data-l="fr">65 M de jetons stlaurent-fast + 10 M stlaurent-fr</span></b><span data-l="en">French-first quality on stlaurent-fr, with stlaurent-fast for everyday chat and agents, plus embeddings</span><span data-l="fr">Qualité pensée d’abord pour le français avec stlaurent-fr, et stlaurent-fast pour le clavardage courant et les agents, plus les plongements</span><span class="night" data-l="en">Night rate: −30% on every token, 10 p.m.–6 a.m.</span><span class="night" data-l="fr">Tarif de nuit&nbsp;: −30&nbsp;% sur chaque jeton, de 22&nbsp;h à 6&nbsp;h</span></div>
+        <div class="t-cell" data-k-en="Rate limit" data-k-fr="Débit"><span data-l="en">Up to 2 concurrent streams · 30 req/min, 60 at night · max 32K context/req</span><span data-l="fr">Jusqu’à 2 flux simultanés · 30 req/min, 60 la nuit · contexte max. de 32K/req</span></div>
         <div class="t-cell t-who" data-k-en="For" data-k-fr="Pour"><span data-l="en">Small businesses and apps in production with daily users.</span><span data-l="fr">Les petites entreprises et les applications en production avec des utilisateurs quotidiens.</span></div>
         <div class="t-cta"><a class="btn btn-ghost" href="#claim" data-pick="reasoning_70b"><span data-l="en">Start free, then $49 →</span><span data-l="fr">Commencer gratuitement →</span></a></div>
       </article>
@@ -827,7 +828,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
     </article>
 
     <ul class="foot-notes">
-      <li><span data-l="en">Billed in CAD</span><span data-l="fr">Facturé en CAD</span><span class="dot">•</span><span data-l="en">No USD FX fees</span><span data-l="fr">Aucuns frais de change USD</span><span class="dot">•</span><span data-l="en">API pauses at your limit, no overages unless you turn on auto-top-up</span><span data-l="fr">L’API se met en pause à la limite, aucun dépassement sans recharge automatique</span><span class="dot">•</span><span data-l="en">Builder and Pro App: cancel anytime.</span><span data-l="fr">Builder et Pro App : annulez en tout temps.</span></li>
+      <li><span data-l="en">Billed in CAD</span><span data-l="fr">Facturé en CAD</span><span class="dot">•</span><span data-l="en">No USD FX fees</span><span data-l="fr">Aucuns frais de change USD</span><span class="dot">•</span><span data-l="en">−30% from 10 p.m. to 6 a.m. Montréal time</span><span data-l="fr">−30&nbsp;% de 22&nbsp;h à 6&nbsp;h, heure de Montréal</span><span class="dot">•</span><span data-l="en">API pauses at your limit, no overages unless you turn on auto-top-up</span><span data-l="fr">L’API se met en pause à la limite, aucun dépassement sans recharge automatique</span><span class="dot">•</span><span data-l="en">Builder and Pro App: cancel anytime.</span><span data-l="fr">Builder et Pro App : annulez en tout temps.</span></li>
     </ul>
   </div>
 </section>
@@ -852,6 +853,7 @@ stream = client.chat.completions.<span class="c-f">create</span>(
           <div><code>stlaurent-fr</code><span>/v1/chat/completions</span><p><span data-l="en">French &amp; bilingual writing, clinical/legal synthesis, base for fine-tunes</span><span data-l="fr">Rédaction en français et bilingue, synthèse clinique ou juridique, base des modèles affinés</span></p><em><span data-l="en">$0.80 in / $1.00 out CAD per 1M tokens · cached input $0.20</span><span data-l="fr">0,80 $ entrée / 1,00 $ sortie CAD par 1 M de jetons · entrée en cache 0,20 $</span></em></div>
         </div>
         <p><span data-l="en">Reasoning tokens are billed as output tokens.</span><span data-l="fr">Les jetons de raisonnement sont facturés comme des jetons de sortie.</span></p>
+        <p><span data-l="en">At night (10 p.m.–6 a.m. Montréal time), all of these rates are 30% lower.</span><span data-l="fr">La nuit (de 22&nbsp;h à 6&nbsp;h, heure de Montréal), tous ces tarifs sont réduits de 30&nbsp;%.</span></p>
         <p><span data-l="en">These rates are drawn from your plan’s monthly credit pool. You never get a separate per-token bill. With a Custom models agreement you can also call your own LoRA adapter as <code>lora/&lt;your-adapter&gt;</code>.</span><span data-l="fr">Ces tarifs sont prélevés sur la réserve de crédits mensuelle de votre forfait. Jamais de facture séparée par jeton. Avec une entente Modèles sur mesure, vous pouvez aussi appeler votre propre adaptateur LoRA avec <code>lora/&lt;votre-adaptateur&gt;</code>.</span></p>
       </details>
       <details>
@@ -861,6 +863,10 @@ stream = client.chat.completions.<span class="c-f">create</span>(
       <details>
         <summary><span data-l="en">Do you offer prompt caching?</span><span data-l="fr">Offrez-vous la mise en cache des requêtes?</span></summary>
         <p><span data-l="en">Yes, automatically. When a request starts like one of your earlier requests (the same system prompt, the same documents), that part is served from memory: faster, and billed at the cached-input rate. Put what doesn’t change first. The cache is yours alone and lives only in volatile memory. We can turn it off for your whole account.</span><span data-l="fr">Oui, automatiquement. Quand une requête commence comme l’une de vos requêtes précédentes (même message système, mêmes documents), cette partie est servie depuis la mémoire : plus vite, et facturée au tarif d’entrée en cache. Placez d’abord ce qui ne change pas. Le cache n’appartient qu’à vous et n’existe qu’en mémoire volatile. Nous pouvons le désactiver pour tout votre compte.</span></p>
+      </details>
+      <details>
+        <summary><span data-l="en">What is the night rate?</span><span data-l="fr">Qu’est-ce que le tarif de nuit?</span></summary>
+        <p><span data-l="en">Requests that arrive between 10 p.m. and 6 a.m. Montréal time draw 30% less from your monthly pool, on input, cached input and output tokens alike. Rate limits go up too: Builder from 5 to 30 requests per minute, Pro App from 30 to 60. It is automatic, with no code change, and a request is counted by the time it arrives. It suits work that can wait: document extraction, embeddings, evaluations, nightly reports. Night capacity is shared and best effort: the limits are higher, response speed is not guaranteed. The free trial is not included.</span><span data-l="fr">Les requêtes reçues entre 22&nbsp;h et 6&nbsp;h, heure de Montréal, puisent 30&nbsp;% de moins dans votre réserve mensuelle, pour les jetons d’entrée, d’entrée en cache et de sortie. Les limites de débit augmentent aussi&nbsp;: Builder passe de 5 à 30 requêtes par minute, Pro App de 30 à 60. C’est automatique, sans changement de code, et c’est l’heure d’arrivée de la requête qui compte. Idéal pour le travail qui peut attendre&nbsp;: extraction de documents, plongements, évaluations, rapports de nuit. La capacité de nuit est partagée et offerte au mieux&nbsp;: les limites sont plus élevées, la vitesse de réponse n’est pas garantie. L’essai gratuit n’est pas inclus.</span></p>
       </details>
       <details>
         <summary><span data-l="en">What is the zero-retention &amp; no-training guarantee?</span><span data-l="fr">En quoi consiste la garantie zéro conservation et zéro entraînement?</span></summary>
