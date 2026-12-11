@@ -11,6 +11,8 @@ Nobody is turned away. The first 30 unique emails get `{ok, spot}` and the statu
 
 The `status` column is added as the sheet's last column; an existing sheet gets the header on the next signup (older rows stay blank there: the first 30 rows are the founding list).
 
+The `interests` column comes after it: `speech_to_text` when someone ticks “Want speech-to-text?” on the form. Someone already on the list who signs up again with the box ticked keeps their spot and gets the interest added to their row.
+
 When you change the script, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
 
 ## UTM links
