@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Whose law does your data obey? · StLaurentAI" data-title-fr="À quelle loi obéissent vos données? · StLaurentAI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose law does your data obey? · StLaurentAI</title>
+<meta name="description" content="Julie gets a letter from a law firm. What follows: the privacy laws spreading around the world, who actually enforces them, why “I didn’t know” doesn’t work, and the foreign law that applies to your data anyway.">
+<link rel="canonical" href="https://stlaurentai.ca/blog/whose-law-does-your-data-obey/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Whose law does your data obey? · StLaurentAI">
+<meta property="og:description" content="Julie gets a letter from a law firm. What follows: the privacy laws spreading around the world, who actually enforces them, why “I didn’t know” doesn’t work, and the foreign law that applies to your data anyway.">
+<meta property="og:url" content="https://stlaurentai.ca/blog/whose-law-does-your-data-obey/">
+<meta property="og:site_name" content="StLaurentAI">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7bff'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="StLaurentAI blog" href="/blog/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Blogue de StLaurentAI" href="/blog/rss-fr.xml">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-keep-lang aria-label="StLaurentAI"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d7bff"/><path d="M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="15" r="2.6" fill="#fff"/></svg> StLaurentAI</a>
+    <div class="navlinks">
+      <a href="/#api" data-keep-lang>API</a>
+      <a href="/#sovereignty" data-keep-lang><span data-l="en">Sovereignty</span><span data-l="fr">Souveraineté</span></a>
+      <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a>
+      <a class="keep" href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set="en" aria-label="English">EN</button>
+      <button type="button" data-set="fr" aria-label="Français">FR</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/#claim" data-keep-lang><span data-l="en">Try it free</span><span data-l="fr">Essai gratuit</span></a>
+  </div>
+</nav>
+<main id="main">
+  <div class="wrap">
+    <article>
+      <p class="kicker"><a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <span data-l="en">Law and jurisdiction</span><span data-l="fr">Droit et juridiction</span></p>
+      <h1 data-l="en">Whose law does your data obey?</h1><h1 data-l="fr">À quelle loi obéissent vos données?</h1>
+      <p class="meta">StLaurentAI · <time datetime="2026-12-14"><span data-l="en">December 14, 2026</span><span data-l="fr">14 décembre 2026</span></time> · <span data-l="en">10 min read</span><span data-l="fr">10 min de lecture</span></p>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="lede">In <a href="/blog/why-sovereign-ai/" data-keep-lang>our last post</a>, Julie, a solo developer in Sherbrooke, lost two of her three clients in one weekend. This is what happened next: a letter from a law firm, and the question it forced her to answer. Not “am I compliant?”, but <strong>whose law does my data obey?</strong> It turns out the answer is more than one.</p>
+
+<h2>The letter</h2>
+<div class="scenario">
+<span class="tag">A fictional developer · every mechanism in it is real</span>
+<p>Six months after that Friday night, Julie has rebuilt. One notary office stayed, two new ones signed, and her micro-SaaS still reads scanned estate files and writes summaries in French. It still calls a US model API. Then, on a Tuesday, a registered letter arrives.</p>
+<ol class="timeline">
+<li class="bad"><span class="when">Tuesday, 10:15 a.m.</span>A law firm writes on behalf of an heir whose family documents went through her app. Three things: a complaint has been filed with Québec’s Commission d’accès à l’information against the notary office <em>and its supplier</em>; every record must be preserved; and the firm intends to ask the Superior Court to authorize a class action for everyone whose documents were processed, including punitive damages under Law 25.</li>
+<li><span class="when">Tuesday, 11 p.m.</span>Julie reads about Law 25 until midnight. She drafts a reply in her head: <em>I didn’t know this applied to a one-person company. I’ll fix everything, starting now.</em></li>
+<li class="bad"><span class="when">Thursday</span>She calls a lawyer she knows from university. The lawyer asks three questions. Who is your company’s privacy officer? (You are, by default.) Where is the privacy impact assessment for sending your clients’ documents outside Québec? (There isn’t one.) And which country’s law is your AI provider subject to?</li>
+</ol>
+</div>
+<p>The rest of this post follows those three questions, in order: the law that applies to Julie, who enforces it and whether “I didn’t know” helps, and then the law nobody in Québec voted for that applies to her data anyway.</p>
+
+<h2>Law 25 isn’t an oddity anymore</h2>
+<p>Julie’s first instinct is that Québec is unusually strict. It is strict, but it isn’t unusual. Privacy law has become the global default, and it keeps spreading.</p>
+</div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="lede">Dans <a href="/blog/why-sovereign-ai/" data-keep-lang>notre dernier billet</a>, Julie, développeuse solo à Sherbrooke, perdait deux de ses trois clients en une fin de semaine. Voici la suite : une lettre d’un cabinet d’avocats, et la question qu’elle l’a forcée à se poser. Pas « suis-je conforme? », mais <strong>à quelle loi obéissent mes données?</strong> La réponse : à plus d’une.</p>
+
+<h2>La lettre</h2>
+<div class="scenario">
+<span class="tag">Une développeuse fictive · chaque mécanisme est réel</span>
+<p>Six mois après ce vendredi soir, Julie a rebâti. Une étude de notaires est restée, deux nouvelles ont signé, et son micro-SaaS lit toujours des dossiers de succession numérisés et en rédige des résumés en français. Il appelle toujours l’API d’un modèle américain. Puis, un mardi, arrive une lettre recommandée.</p>
+<ol class="timeline">
+<li class="bad"><span class="when">Mardi, 10 h 15</span>Un cabinet écrit au nom d’un héritier dont les documents de famille sont passés par son application. Trois choses : une plainte a été déposée à la Commission d’accès à l’information contre l’étude de notaires <em>et son fournisseur</em>; tous les dossiers doivent être conservés; et le cabinet entend demander à la Cour supérieure l’autorisation d’exercer une action collective pour toutes les personnes dont les documents ont été traités, avec dommages-intérêts punitifs en vertu de la Loi 25.</li>
+<li><span class="when">Mardi, 23 h</span>Julie lit sur la Loi 25 jusqu’à minuit. Elle rédige une réponse dans sa tête : <em>je ne savais pas que ça s’appliquait à une entreprise d’une seule personne. Je vais tout corriger, dès maintenant.</em></li>
+<li class="bad"><span class="when">Jeudi</span>Elle appelle une avocate qu’elle connaît de l’université. L’avocate pose trois questions. Qui est la personne responsable de la protection des renseignements personnels de votre entreprise? (Vous, par défaut.) Où est l’évaluation des facteurs relatifs à la vie privée pour l’envoi des documents de vos clients hors Québec? (Il n’y en a pas.) Et à quelle loi votre fournisseur d’IA est-il soumis?</li>
+</ol>
+</div>
+<p>La suite de ce billet suit ces trois questions, dans l’ordre : la loi qui s’applique à Julie, qui la fait respecter et si « je ne savais pas » aide, puis la loi que personne au Québec n’a votée et qui s’applique quand même à ses données.</p>
+
+<h2>La Loi 25 n’est plus une exception</h2>
+<p>Le premier réflexe de Julie : le Québec est particulièrement sévère. Il est sévère, mais il n’est pas seul. Les lois sur la vie privée sont devenues la norme mondiale, et elles continuent de s’étendre.</p>
+</div>
+
+      <div class="stats three">
+        <div><b data-count="71" data-suffix="%">71%</b><span data-l="en">of the world’s countries have a data protection law; 9% more have a draft (UNCTAD)</span><span data-l="fr">des pays du monde ont une loi sur la protection des données; 9 % de plus ont un projet (CNUCED)</span></div>
+        <div><b data-count="49">49</b><span data-l="en">African countries out of 54 have one, up from 24 in 2019</span><span data-l="fr">pays africains sur 54 en ont une, contre 24 en 2019</span></div>
+        <div><b data-count="20">20</b><span data-l="en">US states, roughly, have a comprehensive privacy law in force, with no federal law</span><span data-l="fr">États américains, environ, ont une loi complète sur la vie privée en vigueur, sans loi fédérale</span></div>
+      </div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>The penalties have converged too. Most modern privacy laws set the maximum as a share of worldwide revenue or a fixed amount, whichever is greater. For a large company, the percentage is what hurts. For a company Julie’s size, the fixed amount sets the ceiling, and it’s in the millions.</p>
+</div>
+      <div data-l="fr">
+<p>Les sanctions se ressemblent aussi. La plupart des lois récentes fixent le maximum à un pourcentage du chiffre d’affaires mondial ou à un montant fixe, selon le plus élevé des deux. Pour une grande entreprise, c’est le pourcentage qui fait mal. Pour une entreprise de la taille de celle de Julie, c’est le montant fixe qui sert de plafond, et il se compte en millions.</p>
+</div>
+
+      <figure class="chart" data-chart="d-caps" aria-labelledby="t-caps">
+        <p class="ct" id="t-caps"><span data-l="en">How high the fines can go</span><span data-l="fr">Jusqu’où vont les amendes</span></p>
+        <p class="cs"><span data-l="en">Maximum fine as a share of worldwide annual revenue (or a fixed amount, whichever is greater).</span><span data-l="fr">Amende maximale en pourcentage du chiffre d’affaires mondial annuel (ou un montant fixe, selon le plus élevé).</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Sources: EU AI Act art. 99, China PIPL art. 66, GDPR art. 83, Québec private-sector privacy act (Law 25) ss. 90.12 and 91, Bill C-36 as tabled. Bill C-36 is not law yet.</span><span data-l="fr">Sources : Règlement européen sur l’IA, art. 99; PIPL (Chine), art. 66; RGPD, art. 83; Loi sur la protection des renseignements personnels dans le secteur privé (Loi 25), art. 90.12 et 91; projet de loi C-36 tel que déposé. C-36 n’est pas encore en vigueur.</span></p>
+      </figure>
+<script type="application/json" id="d-caps">
+{"max":8,"unit":"pct","head":{"en":"Law","fr":"Loi"},"whoHead":{"en":"Fixed amount","fr":"Montant fixe"},
+ "series":[{"en":"Maximum fine","fr":"Amende maximale"}],
+ "rows":[
+  {"en":"EU AI Act (banned AI practices)","fr":"Règlement européen sur l’IA (pratiques interdites)","v":[7],"who":{"en":"Or €35 million","fr":"Ou 35 millions d’euros"}},
+  {"en":"China, PIPL","fr":"Chine, PIPL","v":[5],"who":{"en":"Or ¥50 million","fr":"Ou 50 millions de yuans"}},
+  {"en":"EU, GDPR","fr":"UE, RGPD","v":[4],"who":{"en":"Or €20 million","fr":"Ou 20 millions d’euros"}},
+  {"en":"Québec, Law 25 (penal fines)","fr":"Québec, Loi 25 (amendes pénales)","v":[4],"who":{"en":"Or $25 million","fr":"Ou 25 millions de dollars"}},
+  {"en":"Canada, Bill C-36 (proposed)","fr":"Canada, projet de loi C-36 (proposé)","v":[3],"who":{"en":"Or $10 million","fr":"Ou 10 millions de dollars"}},
+  {"en":"Québec, Law 25 (administrative penalties)","fr":"Québec, Loi 25 (sanctions administratives)","v":[2],"who":{"en":"Or $10 million","fr":"Ou 10 millions de dollars"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>And more is already scheduled. These dates are set:</p>
+<ol class="timeline">
+<li><span class="when">January 12, 2027</span>EU Data Act: cloud providers can no longer charge fees to switch away from them. The point of the law is that you should be able to leave.</li>
+<li><span class="when">May 2027</span>India: most duties under its new data protection law apply, including the power to restrict where data goes.</li>
+<li><span class="when">December 2, 2027</span>EU AI Act: obligations for high-risk AI systems, such as hiring, credit and access to services, after a 16-month delay.</li>
+<li><span class="when">2028</span>EU AI Act rules for AI built into regulated products (August), and Vermont’s privacy law (January).</li>
+<li><span class="when">In Parliament</span>Canada: Bill C-36 would replace the federal privacy law and create a commissioner who can actually impose penalties. Today’s federal commissioner can’t.</li>
+</ol>
+
+<h2>Who comes knocking</h2>
+<p>When Julie pictures enforcement, she pictures police. That’s not how it works, almost anywhere. Privacy law is enforced by specialized regulators. In Québec, that’s the Commission d’accès à l’information (CAI). It acts both as a tribunal and as an inspector, and it can impose administrative penalties itself. Penal fines go through the courts. In the EU, it’s one data protection authority per country. In the US, it’s mostly state attorneys general, plus one dedicated agency in California. China is the exception: there, the police are one of four agencies enforcing the law.</p>
+<p>Anyone can file a complaint with these regulators, for free. Most enforcement starts that way: with one person who is unhappy. But a complaint is far from a fine. Here is one year at France’s regulator, one of the most active in Europe:</p>
+</div>
+      <div data-l="fr">
+<p>Et d’autres échéances sont déjà fixées :</p>
+<ol class="timeline">
+<li><span class="when">12 janvier 2027</span>Règlement européen sur les données : les fournisseurs infonuagiques ne peuvent plus facturer de frais pour les quitter. L’idée de la loi : vous devez pouvoir partir.</li>
+<li><span class="when">Mai 2027</span>Inde : la plupart des obligations de sa nouvelle loi sur la protection des données s’appliquent, dont le pouvoir de restreindre où vont les données.</li>
+<li><span class="when">2 décembre 2027</span>Règlement européen sur l’IA : obligations pour les systèmes à haut risque, comme l’embauche, le crédit et l’accès aux services, après un report de 16 mois.</li>
+<li><span class="when">2028</span>Règlement européen sur l’IA pour l’IA intégrée aux produits réglementés (août), et loi sur la vie privée du Vermont (janvier).</li>
+<li><span class="when">Au Parlement</span>Canada : le projet de loi C-36 remplacerait la loi fédérale sur la vie privée et créerait un commissaire qui peut réellement imposer des sanctions. Le commissaire fédéral actuel ne le peut pas.</li>
+</ol>
+
+<h2>Qui vient frapper à la porte</h2>
+<p>Quand Julie imagine l’application de la loi, elle imagine la police. Ce n’est presque nulle part le cas. Les lois sur la vie privée sont appliquées par des organismes spécialisés. Au Québec, c’est la Commission d’accès à l’information (CAI). Elle agit à la fois comme tribunal et comme inspecteur, et elle peut imposer elle-même des sanctions administratives. Les amendes pénales passent par les tribunaux. Dans l’Union européenne, c’est une autorité de protection des données par pays. Aux États-Unis, ce sont surtout les procureurs généraux des États, plus une agence spécialisée en Californie. La Chine fait exception : la police y est l’un des quatre organismes qui appliquent la loi.</p>
+<p>N’importe qui peut porter plainte auprès de ces organismes, gratuitement. La plupart des dossiers commencent ainsi : avec une personne mécontente. Mais une plainte est loin d’une amende. Voici une année à l’autorité française, l’une des plus actives d’Europe :</p>
+</div>
+
+      <figure class="chart" data-chart="d-cnil" aria-labelledby="t-cnil">
+        <p class="ct" id="t-cnil"><span data-l="en">From complaint to fine: one year at France’s regulator</span><span data-l="fr">De la plainte à l’amende : une année à l’autorité française</span></p>
+        <p class="cs"><span data-l="en">CNIL, 2025. The bars are to scale.</span><span data-l="fr">CNIL, 2025. Les barres sont à l’échelle.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: CNIL 2025 annual report and 2025 sanctions review. The 83 sanctions totalled about €487 million, most of it from two cases.</span><span data-l="fr">Source : rapport annuel 2025 et bilan des sanctions 2025 de la CNIL. Les 83 sanctions totalisent environ 487 millions d’euros, surtout en raison de deux dossiers.</span></p>
+      </figure>
+<script type="application/json" id="d-cnil">
+{"max":20150,"unit":"count","head":{"en":"Step","fr":"Étape"},
+ "series":[{"en":"CNIL, 2025","fr":"CNIL, 2025"}],
+ "rows":[
+  {"en":"Complaints received","fr":"Plaintes reçues","v":[20150]},
+  {"en":"Investigations","fr":"Contrôles","v":[323]},
+  {"en":"Sanctions","fr":"Sanctions","v":[83]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>The pattern holds elsewhere. The UK regulator received 42,315 complaints in 2024–25 and issued 9 fines. An analysis of EU regulators’ own statistics by the privacy group noyb found that about 1.3% of cases end in a fine. And in Québec, the CAI had confirmed no administrative penalty under Law 25 as of January 2026, even as breach reports to it rose 559% in a year, to 514.</p>
+<p>So Julie can relax? Not quite, for two reasons.</p>
+<ul>
+<li><strong>Regulators are starting to look on their own.</strong> California’s privacy agency opened an audits division in 2026 that doesn’t wait for complaints. Connecticut sweeps privacy policies in batches and sends warning notices. China reviewed more than 20,000 apps in its 2026 campaign and penalized or pulled more than 400. The CNIL plans to spend half of its 2026 inspections on data security.</li>
+<li><strong>Julie’s letter didn’t come from a regulator.</strong> It came from a lawyer. Québec is the easiest place in Canada to bring a class action, and Law 25 added something no other Québec law has: a <strong>minimum of $1,000 in punitive damages</strong> when a violation is intentional or results from gross fault (s. 93.1). Multiply that by every client of every notary office that used her app. In 2026, a Québec court let a class action over a loyalty program’s data go ahead, including a punitive-damages claim under that section.</li>
+</ul>
+
+<h2>“I didn’t know” isn’t a defence</h2>
+<p>Back to Julie’s draft reply. The honest version of it is the one most small founders would write: I didn’t know, and I’ll do my best from now on. Legally, the first half doesn’t help.</p>
+<ul>
+<li><strong>Ignorance of the law is no excuse.</strong> For regulatory offences like Law 25’s, the Supreme Court of Canada has said it twice. In <em>Lévis v. Tétreault</em> (2006), it held that passive ignorance is not a defence: being diligent includes a duty to find out what your obligations are. In <em>La Souveraine v. AMF</em> (2013), it held that a pure mistake about the law doesn’t support a due-diligence defence.</li>
+<li><strong>The founder is the privacy officer.</strong> Under Law 25, the person with the highest authority in a company is responsible for protecting personal information unless the role is delegated in writing. In a one-person company, that’s Julie, and the officers and directors who authorize or tolerate a violation can be personally liable.</li>
+</ul>
+<p>The second half, doing her best from now on, does count. It just counts as <em>mitigation</em>, not as a defence. When the CAI decides whether to impose a penalty and how much, its published framework looks at how serious the breach was, how sensitive the information is, whether the company acted intentionally or negligently, and <strong>what it did to fix things</strong>. Its 2026 report to the National Assembly recommends keeping administrative penalties for clear, objective violations. Europe works the same way: under the regulators’ 2026 fining guidelines, a small business that misses one request, apologizes and fixes it immediately gets a reprimand. The same mistake repeated gets a fine.</p>
+<p>In court, the picture is similar. Ordinary damages don’t depend on what Julie knew. The punitive minimum requires intent or gross fault, and “I didn’t know” may help argue there was no intent. Whether a court would see ignoring the basic duties of a business that handles other people’s documents as gross fault is exactly the kind of question Julie doesn’t want to pay to find out.</p>
+<p class="note">This is a summary for founders, not legal advice. If you receive a letter like Julie’s, call a lawyer before you reply.</p>
+
+<h2>And then there’s the other law</h2>
+<p>Say Julie does everything right from here. She names herself privacy officer in writing, publishes a privacy policy, keeps a register of incidents, and sits down to write the privacy impact assessment for sending documents outside Québec. Section 17 of Law 25 tells her what it must cover, including <strong>the legal framework of the place the information is going</strong>.</p>
+<p>That’s the lawyer’s third question, and it’s the one she can’t fix with paperwork. Her AI provider is an American company. That means her clients’ documents obey Law 25 <em>and</em> US law at the same time, and only one of those was written with them in mind.</p>
+<ul>
+<li><strong>The US CLOUD Act (18 U.S.C. § 2713)</strong> requires a US company to hand over data in its “possession, custody or control” when served with a valid order, <strong>wherever the data is stored</strong>. A Canadian region doesn’t change that. The law follows the company, not the server.</li>
+<li><strong>Under oath, the answer is no.</strong> In June 2025, Microsoft France’s director of public and legal affairs was asked before the French Senate whether he could guarantee that French customers’ data would never be passed to US authorities without French approval. His answer: “No, I cannot guarantee that.”</li>
+<li><strong>Canada’s own government agrees.</strong> Ottawa’s 2025 digital sovereignty framework says the government can’t keep full control of its data if its supplier is subject to another country’s laws.</li>
+</ul>
+<p>How often does it actually happen? Microsoft publishes the numbers.</p>
+</div>
+      <div data-l="fr">
+<p>Le portrait est le même ailleurs. L’autorité britannique a reçu 42 315 plaintes en 2024-2025 et imposé 9 amendes. Une analyse des statistiques des autorités européennes par le groupe noyb conclut qu’environ 1,3 % des dossiers se terminent par une amende. Et au Québec, la CAI n’avait confirmé aucune sanction administrative en vertu de la Loi 25 en janvier 2026, alors que les déclarations d’incidents qu’elle reçoit ont bondi de 559 % en un an, à 514.</p>
+<p>Julie peut donc respirer? Pas vraiment, pour deux raisons.</p>
+<ul>
+<li><strong>Les organismes commencent à chercher d’eux-mêmes.</strong> L’agence californienne de la vie privée a ouvert en 2026 une division de vérification qui n’attend pas les plaintes. Le Connecticut passe en revue des politiques de confidentialité par lots et envoie des avis. La Chine a examiné plus de 20 000 applications lors de sa campagne de 2026 et en a sanctionné ou retiré plus de 400. La CNIL prévoit de consacrer la moitié de ses contrôles de 2026 à la sécurité des données.</li>
+<li><strong>La lettre de Julie ne vient pas d’un organisme.</strong> Elle vient d’un avocat. Le Québec est l’endroit au Canada où il est le plus facile d’intenter une action collective, et la Loi 25 a ajouté ce qu’aucune autre loi québécoise ne prévoit : un <strong>minimum de 1 000 $ en dommages-intérêts punitifs</strong> lorsqu’une atteinte est intentionnelle ou résulte d’une faute lourde (art. 93.1). Multipliez par chaque client de chaque étude de notaires qui a utilisé son application. En 2026, un tribunal québécois a autorisé une action collective sur les données d’un programme de fidélité, y compris une demande de dommages punitifs fondée sur cet article.</li>
+</ul>
+
+<h2>« Je ne savais pas » n’est pas une défense</h2>
+<p>Retour à la réponse de Julie. Sa version honnête est celle qu’écriraient la plupart des petites fondatrices et des petits fondateurs : je ne savais pas, et je vais faire de mon mieux à partir de maintenant. En droit, la première moitié n’aide pas.</p>
+<ul>
+<li><strong>Nul n’est censé ignorer la loi.</strong> Pour les infractions réglementaires comme celles de la Loi 25, la Cour suprême du Canada l’a dit deux fois. Dans <em>Lévis c. Tétreault</em> (2006), elle a jugé que l’ignorance passive n’est pas une défense : la diligence comprend le devoir de s’informer de ses obligations. Dans <em>La Souveraine c. AMF</em> (2013), elle a jugé qu’une pure erreur de droit ne fonde pas une défense de diligence raisonnable.</li>
+<li><strong>La fondatrice est la responsable.</strong> En vertu de la Loi 25, la personne ayant la plus haute autorité dans l’entreprise est responsable de la protection des renseignements personnels, sauf délégation par écrit. Dans une entreprise d’une seule personne, c’est Julie, et les administrateurs et dirigeants qui autorisent ou tolèrent une infraction peuvent en répondre personnellement.</li>
+</ul>
+<p>La deuxième moitié, faire de son mieux à partir de maintenant, compte. Mais elle compte comme une <em>circonstance atténuante</em>, pas comme une défense. Quand la CAI décide d’imposer une sanction et de son montant, son cadre publié tient compte de la gravité du manquement, de la sensibilité des renseignements, du caractère intentionnel ou négligent du geste, et <strong>de ce que l’entreprise a fait pour corriger la situation</strong>. Son rapport de 2026 à l’Assemblée nationale recommande de réserver les sanctions administratives aux manquements clairs et objectifs. L’Europe fonctionne de la même façon : selon les lignes directrices de 2026 des autorités sur le calcul des amendes, une petite entreprise qui rate une demande, s’excuse et corrige aussitôt reçoit une réprimande. La même erreur répétée mène à une amende.</p>
+<p>Devant les tribunaux, c’est semblable. Les dommages ordinaires ne dépendent pas de ce que Julie savait. Le minimum punitif exige une intention ou une faute lourde, et « je ne savais pas » peut aider à plaider l’absence d’intention. Savoir si un tribunal verrait une faute lourde dans le fait d’ignorer les obligations de base d’une entreprise qui traite les documents d’autrui, c’est précisément le genre de question que Julie ne veut pas payer pour trancher.</p>
+<p class="note">Ceci est un résumé pour les fondatrices et fondateurs, pas un avis juridique. Si vous recevez une lettre comme celle de Julie, appelez une avocate ou un avocat avant de répondre.</p>
+
+<h2>Et puis, il y a l’autre loi</h2>
+<p>Disons que Julie fait tout correctement à partir d’ici. Elle se désigne responsable par écrit, publie une politique de confidentialité, tient un registre des incidents, et s’assoit pour rédiger l’évaluation des facteurs relatifs à la vie privée pour l’envoi des documents hors Québec. L’article 17 de la Loi 25 lui dit ce qu’elle doit couvrir, notamment <strong>le cadre juridique de l’endroit où vont les renseignements</strong>.</p>
+<p>C’est la troisième question de l’avocate, et c’est celle qu’on ne règle pas avec de la paperasse. Son fournisseur d’IA est une entreprise américaine. Les documents de ses clients obéissent donc à la Loi 25 <em>et</em> au droit américain en même temps, et un seul des deux a été écrit en pensant à eux.</p>
+<ul>
+<li><strong>Le CLOUD Act américain (18 U.S.C. § 2713)</strong> oblige une entreprise américaine à remettre les données en sa « possession, garde ou contrôle » sur ordonnance valide, <strong>peu importe où elles sont stockées</strong>. Une région canadienne n’y change rien. La loi suit l’entreprise, pas le serveur.</li>
+<li><strong>Sous serment, la réponse est non.</strong> En juin 2025, le directeur des affaires publiques et juridiques de Microsoft France s’est fait demander, devant le Sénat français, s’il pouvait garantir que les données de clients français ne seraient jamais transmises aux autorités américaines sans l’accord de la France. Sa réponse : « Non, je ne peux pas le garantir. »</li>
+<li><strong>Le gouvernement du Canada est du même avis.</strong> Le cadre de souveraineté numérique d’Ottawa (2025) indique que le gouvernement ne peut pas garder le plein contrôle de ses données si son fournisseur est soumis aux lois d’un autre pays.</li>
+</ul>
+<p>À quelle fréquence est-ce que ça arrive? Microsoft publie les chiffres.</p>
+</div>
+
+      <figure class="chart" data-chart="d-msft" aria-labelledby="t-msft">
+        <p class="ct" id="t-msft"><span data-l="en">Rare, but not zero, and you wouldn’t be told</span><span data-l="fr">Rare, mais pas nul, et vous ne seriez pas avisé</span></p>
+        <p class="cs"><span data-l="en">Microsoft: law-enforcement demands for enterprise customers’ data, and non-US customers whose content, stored outside the US, was handed to US authorities.</span><span data-l="fr">Microsoft : demandes des forces de l’ordre visant les données de clients entreprises, et clients non américains dont le contenu, stocké hors des États-Unis, a été remis aux autorités américaines.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Microsoft enterprise law-enforcement request reports, H1 and H2 2025. Over H1 2024 to H2 2025, 14 such non-US customers in total.</span><span data-l="fr">Source : rapports de Microsoft sur les demandes des forces de l’ordre visant les entreprises, premier et second semestres 2025. De début 2024 à fin 2025, 14 clients non américains au total.</span></p>
+      </figure>
+<script type="application/json" id="d-msft">
+{"max":200,"unit":"count","head":{"en":"Period","fr":"Période"},
+ "series":[{"en":"Demands for enterprise data","fr":"Demandes visant des données d’entreprises"},{"en":"Non-US customers’ content handed over","fr":"Contenu de clients non américains remis"}],
+ "rows":[
+  {"en":"First half of 2025","fr":"Premier semestre 2025","v":[168,5]},
+  {"en":"Second half of 2025","fr":"Second semestre 2025","v":[190,3]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Three customers in six months sounds small, until you remember that these orders usually come with a gag. The customer isn’t told. And a direct order is only one way a foreign law reaches your data:</p>
+<ul>
+<li><strong>A foreign court can make deleted data permanent.</strong> In 2025, a US judge in <em>New York Times v. OpenAI</em> ordered OpenAI to preserve ChatGPT conversations, including ones users had deleted. Later, a sample of 20 million logs was ordered handed over to the plaintiffs, and the order was upheld in January 2026. None of those users were party to the case.</li>
+<li><strong>The legal basis can change overnight.</strong> The EU–US data transfer framework rests on a US executive order that any president can revoke. The US board meant to oversee it lost its quorum when three members were fired in January 2025, and a challenge is on appeal at the EU’s top court.</li>
+<li><strong>Surveillance law runs on its own clock.</strong> The US law authorizing intelligence collection on foreigners, Section 702, lapsed in June 2026. Collection continues anyway, under certifications valid until March 2027, while Congress debates.</li>
+<li><strong>Access can be switched off.</strong> After US sanctions in 2025, the International Criminal Court’s chief prosecutor reportedly lost access to his Microsoft email. Microsoft disputes that it cut the service. The episode is still the one every European procurement team mentions.</li>
+</ul>
+<p>To be fair to the other side: if Canada signs its own CLOUD Act agreement with the US, which Bill C-22 prepares the ground for, US orders could reach Canadian providers too, within that agreement’s limits. Sovereignty isn’t a magic word. That’s why the question to ask a provider isn’t only “which law?” but also “what do you keep?” A provider that stores nothing after the answer is sent has nothing to hand over, to anyone.</p>
+
+<h2>Everyone is choosing a jurisdiction</h2>
+<p>Julie isn’t the only one doing this math. Governments and companies are moving data to providers whose home law matches theirs. That’s what “sovereign cloud” means once you remove the marketing.</p>
+</div>
+      <div data-l="fr">
+<p>Trois clients en six mois, ça semble peu, jusqu’à ce qu’on se rappelle que ces ordonnances viennent souvent avec une interdiction d’en parler. Le client n’est pas avisé. Et une ordonnance directe n’est qu’une des façons dont une loi étrangère atteint vos données :</p>
+<ul>
+<li><strong>Un tribunal étranger peut rendre permanentes des données effacées.</strong> En 2025, dans <em>New York Times c. OpenAI</em>, une juge américaine a ordonné à OpenAI de conserver les conversations ChatGPT, y compris celles que les utilisateurs avaient effacées. Plus tard, la remise d’un échantillon de 20 millions de journaux aux demandeurs a été ordonnée, puis confirmée en janvier 2026. Aucun de ces utilisateurs n’était partie au procès.</li>
+<li><strong>La base juridique peut changer du jour au lendemain.</strong> Le cadre de transfert de données entre l’UE et les États-Unis repose sur un décret présidentiel américain que n’importe quel président peut révoquer. L’organisme américain censé le surveiller a perdu son quorum quand trois membres ont été congédiés en janvier 2025, et une contestation est en appel devant la plus haute cour de l’UE.</li>
+<li><strong>La loi sur la surveillance suit son propre calendrier.</strong> La loi américaine qui autorise la collecte de renseignements sur les étrangers, l’article 702, est échue depuis juin 2026. La collecte se poursuit quand même, en vertu de certifications valides jusqu’en mars 2027, pendant que le Congrès débat.</li>
+<li><strong>L’accès peut être coupé.</strong> Après des sanctions américaines en 2025, le procureur en chef de la Cour pénale internationale aurait perdu l’accès à son courriel Microsoft. Microsoft conteste avoir coupé le service. L’épisode reste celui que toutes les équipes d’approvisionnement européennes citent.</li>
+</ul>
+<p>Pour être juste envers l’autre camp : si le Canada signe son propre accord CLOUD Act avec les États-Unis, ce que prépare le projet de loi C-22, des ordonnances américaines pourraient aussi viser des fournisseurs canadiens, dans les limites de cet accord. La souveraineté n’est pas un mot magique. C’est pourquoi la question à poser à un fournisseur n’est pas seulement « quelle loi? », mais aussi « que conservez-vous? » Un fournisseur qui ne conserve rien une fois la réponse envoyée n’a rien à remettre, à qui que ce soit.</p>
+
+<h2>Tout le monde choisit sa juridiction</h2>
+<p>Julie n’est pas la seule à faire ce calcul. Gouvernements et entreprises déplacent leurs données vers des fournisseurs dont la loi d’attache correspond à la leur. C’est ce que veut dire « nuage souverain », une fois le marketing enlevé.</p>
+</div>
+
+      <figure class="chart" data-chart="d-gartner" aria-labelledby="t-gartner">
+        <p class="ct" id="t-gartner"><span data-l="en">Worldwide spending on sovereign cloud infrastructure</span><span data-l="fr">Dépenses mondiales en infrastructure infonuagique souveraine</span></p>
+        <p class="cs"><span data-l="en">Billions of US dollars. 2026 and 2027 are forecasts.</span><span data-l="fr">En milliards de dollars américains. 2026 et 2027 sont des prévisions.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Gartner, sovereign cloud IaaS forecast, 2026.</span><span data-l="fr">Source : Gartner, prévisions sur l’IaaS infonuagique souveraine, 2026.</span></p>
+      </figure>
+<script type="application/json" id="d-gartner">
+{"max":120,"unit":"count","head":{"en":"Year","fr":"Année"},
+ "prefix":{"en":"$","fr":""},"suffix":{"en":"B","fr":" G$ US"},
+ "series":[{"en":"Spending","fr":"Dépenses"}],
+ "rows":[
+  {"en":"2025","fr":"2025","v":[59.3]},
+  {"en":"2026","fr":"2026","v":[80]},
+  {"en":"2027","fr":"2027","v":[110.6]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Europe is moving fastest: Gartner expects its sovereign cloud spending to grow 83% in 2026, and to pass North America’s in 2027. US providers hold about 70% of Europe’s cloud market, which is exactly why. The German state of Schleswig-Holstein moved more than 40,000 email accounts off Microsoft Exchange in 2025. In Canada, Shared Services Canada is shopping for a sovereign cloud that is Canadian-owned, with data processed only in Canada.</p>
+
+<h2>What Julie controls</h2>
+<p>Julie can’t control who files a complaint. She can’t control how hard the CAI enforces, or what a US court orders next year. What she controls is shorter, and it’s all doable before launch:</p>
+<ol>
+<li><strong>Name the privacy officer in writing</strong>, even if it’s you, and publish how to reach them.</li>
+<li><strong>Publish a plain privacy policy</strong> that says what you collect, why, and who processes it.</li>
+<li><strong>Keep an incident register</strong>, and know that serious incidents must be reported to the CAI and to the people affected.</li>
+<li><strong>Do the privacy impact assessment before data leaves Québec.</strong> Or don’t send it out, and the hardest part of the assessment goes away.</li>
+<li><strong>Choose your provider’s jurisdiction and retention on purpose.</strong> Ask four questions: who owns it, which law applies, what is kept, and who can reach it.</li>
+</ol>
+<p>The first three take an afternoon. The last two are about architecture, and they’re where we come in.</p>
+
+<h2>Where StLaurentAI fits</h2>
+<p>StLaurentAI is a Québec company running on hardware in Québec, with no US company in the request path. Nothing is stored once the answer is sent, and nothing is used for training. So when Julie writes her assessment, the answer to “which legal framework applies where the data goes” is the one she already lives under. The API follows the OpenAI format, so switching is a <code>baseURL</code> change, not a rewrite.</p>
+<ul>
+<li><strong>Trying it: the free trial.</strong> Six weeks for the first 30 sign-ups, no credit card. Run your own documents through <code>stlaurent-fast</code> and <code>stlaurent-fr</code> before you commit.</li>
+<li><strong>Julie’s plan: Pro App, $49 CAD a month.</strong> French-first writing with <code>stlaurent-fr</code>, and scanned documents and photos read by OCR (in pilot) with the same zero retention as text. The notaries’ scans never leave Québec.</li>
+<li><strong>Smaller to start: Builder, $14 CAD a month.</strong> Your API pauses at your limit instead of sending a surprise bill.</li>
+<li><strong>A firm with a compliance team: Dedicated.</strong> Hardware reserved in Québec, an SLA, a data processing agreement, and help with your Law 25 privacy impact assessment.</li>
+</ul>
+<p>Every model we serve has open weights. If you leave, your fine-tunes go with you. Your data obeys one law, and you know which one.</p>
+</div>
+      <div data-l="fr">
+<p>L’Europe bouge le plus vite : Gartner prévoit que ses dépenses en nuage souverain bondiront de 83 % en 2026 et dépasseront celles de l’Amérique du Nord en 2027. Les fournisseurs américains détiennent environ 70 % du marché infonuagique européen; c’est justement la raison. Le Land allemand du Schleswig-Holstein a sorti plus de 40 000 comptes de courriel de Microsoft Exchange en 2025. Au Canada, Services partagés Canada cherche un nuage souverain détenu par des intérêts canadiens, avec des données traitées uniquement au Canada.</p>
+
+<h2>Ce que Julie contrôle</h2>
+<p>Julie ne contrôle pas qui porte plainte. Elle ne contrôle ni la sévérité de la CAI, ni ce qu’un tribunal américain ordonnera l’an prochain. Ce qu’elle contrôle tient en peu de lignes, et tout se fait avant le lancement :</p>
+<ol>
+<li><strong>Désigner par écrit la personne responsable</strong>, même si c’est vous, et publier comment la joindre.</li>
+<li><strong>Publier une politique de confidentialité claire</strong> : ce que vous recueillez, pourquoi, et qui le traite.</li>
+<li><strong>Tenir un registre des incidents</strong>, en sachant que les incidents graves doivent être déclarés à la CAI et aux personnes concernées.</li>
+<li><strong>Faire l’évaluation des facteurs relatifs à la vie privée avant que les données quittent le Québec.</strong> Ou ne pas les envoyer ailleurs : la partie la plus difficile de l’évaluation disparaît.</li>
+<li><strong>Choisir délibérément la juridiction et la conservation de votre fournisseur.</strong> Posez quatre questions : à qui appartient-il, quelle loi s’applique, qu’est-ce qui est conservé, et qui peut y accéder.</li>
+</ol>
+<p>Les trois premières prennent un après-midi. Les deux dernières relèvent de l’architecture, et c’est là que nous entrons en jeu.</p>
+
+<h2>La place de StLaurentAI</h2>
+<p>StLaurentAI est une entreprise québécoise, sur du matériel au Québec, sans aucune entreprise américaine dans le trajet des requêtes. Rien n’est conservé une fois la réponse envoyée, et rien ne sert à l’entraînement. Quand Julie rédige son évaluation, la réponse à « quel cadre juridique s’applique là où vont les données » est celui sous lequel elle vit déjà. L’API suit le format d’OpenAI : changer de fournisseur, c’est changer une <code>baseURL</code>, pas tout réécrire.</p>
+<ul>
+<li><strong>Pour essayer : l’essai gratuit.</strong> Six semaines pour les 30 premières inscriptions, sans carte de crédit. Passez vos propres documents dans <code>stlaurent-fast</code> et <code>stlaurent-fr</code> avant de vous engager.</li>
+<li><strong>Le forfait de Julie : Pro App, 49 $ CAD par mois.</strong> Une rédaction pensée d’abord pour le français avec <code>stlaurent-fr</code>, et la lecture par OCR (en pilote) des documents numérisés et des photos, avec la même garantie zéro conservation que le texte. Les documents numérisés des notaires ne quittent jamais le Québec.</li>
+<li><strong>Pour commencer plus petit : Builder, 14 $ CAD par mois.</strong> Votre API se met en pause à votre limite au lieu d’envoyer une facture surprise.</li>
+<li><strong>Un cabinet avec une équipe de conformité : Dédié.</strong> Du matériel réservé au Québec, un SLA, une entente de traitement des données, et de l’aide pour votre évaluation des facteurs relatifs à la vie privée selon la Loi 25.</li>
+</ul>
+<p>Chaque modèle que nous servons a des poids ouverts. Si vous partez, vos modèles affinés partent avec vous. Vos données obéissent à une seule loi, et vous savez laquelle.</p>
+</div>
+
+      <aside class="cta">
+        <p><b><span data-l="en">One law, and you know which one</span><span data-l="fr">Une seule loi, et vous savez laquelle</span></b><span data-l="en">Québec company, Québec hardware, nothing kept. Free trial, no credit card, OpenAI-compatible.</span><span data-l="fr">Entreprise québécoise, matériel au Québec, rien de conservé. Essai gratuit, sans carte de crédit, compatible OpenAI.</span></p>
+        <a class="btn btn-primary" href="/#claim" data-keep-lang><span data-l="en">Start free →</span><span data-l="fr">Commencer gratuitement →</span></a>
+      </aside>
+
+      <section class="more">
+        <h2><span data-l="en">Sources</span><span data-l="fr">Sources</span></h2>
+        <ul class="sources">
+          <li><span data-l="en">Laws around the world:</span><span data-l="fr">Les lois dans le monde :</span>
+            <a href="https://privacyterms.io/how-many-countries-have-data-protection-laws">UNCTAD tracker (via privacyterms)</a>,
+            <a href="https://www.lexology.com/library/detail.aspx?g=4cb6ccbe-d11f-43e5-a705-47888e5b8995">Africa (Lexology)</a>,
+            <a href="https://cipit.strathmore.edu/ai_dashboard/data-governance-across-africa-mapping-of-data-protection-laws/">Africa (CIPIT)</a>,
+            <a href="https://privacyterms.io/us-state-privacy-laws-2026">US state laws</a>,
+            <a href="https://cdp.cooley.com/digital-ai-omnibus-delays-key-deadlines-introduces-new-rules/">AI Act delays (Cooley)</a>,
+            <a href="https://cloudfleet.ai/learning/data-sovereignty/eu-data-act-cloud-switching/">EU Data Act switching</a>,
+            <a href="https://amlegalsdpdpa.com/apac-guide">India DPDP</a>,
+            <a href="https://www.dlapiper.com/en-us/insights/publications/2026/06/canada-tables-bill-c36-the-protecting-privacy-and-consumer-data-act">Bill C-36 (DLA Piper)</a>,
+            <a href="https://www.osler.com/en/insights/reports/the-protecting-privacy-and-consumer-data-act-bill-c-36-key-obligations-and-enforcement-overview/regulatory-model-and-enforcement/">Bill C-36 enforcement (Osler)</a>.</li>
+          <li><span data-l="en">Enforcement:</span><span data-l="fr">Application :</span>
+            <a href="https://cnil.fr/en/annual-report-2025">CNIL 2025 annual report</a>,
+            <a href="https://www.cnil.fr/en/sanctions-and-corrective-measures-cnils-actions-2025">CNIL 2025 sanctions</a>,
+            <a href="https://www.scl.org/ico-annual-report-2024-25/">UK ICO 2024–25</a>,
+            <a href="https://noyb.eu/node/1520">noyb, 1.3% of cases</a>,
+            <a href="https://itcares.ca/en/blog/law25-fines-real-cases-amounts.html">Law 25 penalties to date</a>,
+            <a href="https://www.osler.com/en/insights/updates/10-privacy-trends-of-2025/?pdf=1">CAI breach reports (Osler)</a>,
+            <a href="https://gowlingwlg.com/en/insights-resources/articles/2026/cai-2026-quinquennial-report-and-its-implications-for-quebec-private-sector">CAI 2026 report (Gowling)</a>,
+            <a href="https://www.cai.gouv.qc.ca/uploads/Actualit%C3%A9s/2023-05-23_DOC-1.pdf">CAI penalty framework</a>,
+            <a href="https://cppa.ca.gov/meetings/materials/20260501_item4_annual_enforcement_update.pdf">California CPPA</a>,
+            <a href="https://natlawreview.com/article/no-more-warnings-gloves-are-under-connecticuts-privacy-law">Connecticut</a>,
+            <a href="https://www.chinadailyhk.com/article/638197">China app campaign</a>,
+            <a href="https://www.osler.com/en/insights/reports/osler-privacy-jurisprudence-review-fifth-edition-spring-2026/privacy-class-action-data-breaches/">Québec class actions (Osler)</a>,
+            <a href="https://www.fasken.com/en/knowledge/loi-25/3-terreau-fertile-pour-les-recours-civils-et-actions-collectives">Punitive damages (Fasken)</a>,
+            <a href="https://www.reedsmith.com/our-insights/blogs/viewpoints/102o5ff/to-fine-or-not-to-fine-what-the-edpbs-new-guidelines-on-imposing-fines-mean-for/">EDPB fining guidelines (Reed Smith)</a>.</li>
+          <li><span data-l="en">Ignorance of the law:</span><span data-l="fr">Ignorance de la loi :</span>
+            <a href="https://ca.vlex.com/vid/levis-v-tetreault-680752481"><em>Lévis v. Tétreault</em></a>,
+            <a href="https://ca.vlex.com/vid/sovereign-ins-v-autorite-681144885"><em>La Souveraine v. AMF</em></a>,
+            <a href="https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1">Québec private-sector privacy act (Law 25)</a>.</li>
+          <li><span data-l="en">Foreign law:</span><span data-l="fr">Loi étrangère :</span>
+            <a href="https://www.law.cornell.edu/uscode/text/18/2713">18 U.S.C. § 2713 (CLOUD Act)</a>,
+            <a href="https://theregister.com/2025/07/25/microsoft_admits_it_cannot_guarantee">Microsoft France at the Senate (The Register)</a>,
+            <a href="https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/cloud-services/digital-sovereignty/digital-sovereignty-framework-improve-digital-readiness.html">Canada’s digital sovereignty framework</a>,
+            <a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/MSFT-GRR-Enterprise-One-Pager-H1-2025.pdf">Microsoft H1 2025</a>,
+            <a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Microsoft-Enterprise-Demands-H2-2025.pdf">Microsoft H2 2025</a>,
+            <a href="https://itdaily.com/news/cloud/microsoft-handed-over-eu-data-to-the-u-dot-s/">14 customers (ITdaily)</a>,
+            <a href="https://news.bloomberglaw.com/legal-ops-and-tech/openai-must-turn-over-20-million-chatgpt-logs-judge-affirms">NYT v. OpenAI logs (Bloomberg Law)</a>,
+            <a href="https://captaincompliance.com/education/eu-us-data-privacy-framework-litigation-status-2026/">EU–US framework litigation</a>,
+            <a href="https://www.congress.gov/crs-product/R48592">Section 702 (CRS)</a>,
+            <a href="https://www.theregister.com/2026/02/18/microsoft_asks_uk_parliament_to_correct_record/">ICC email (The Register)</a>,
+            <a href="https://policyoptions.irpp.org/2026/06/bill-c22-us-access-canadian-data/">Bill C-22 (IRPP)</a>.</li>
+          <li><span data-l="en">Market:</span><span data-l="fr">Marché :</span>
+            <a href="https://www.hpcwire.com/off-the-wire/gartner-says-worldwide-sovereign-cloud-iaas-spending-will-total-80b-in-2026/">Gartner sovereign cloud forecast</a>,
+            <a href="https://www.technology.org/2026/11/24/europe-cloud-sovereignty-contracts-us-hyperscalers-70-percent/">US share of Europe’s cloud</a>,
+            <a href="https://www.theregister.com/2025/10/15/schleswig_holstein_open_source/">Schleswig-Holstein</a>,
+            <a href="https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-416-17296820">Shared Services Canada sovereign cloud</a>.</li>
+        </ul>
+      </section>
+
+      <section class="more">
+        <h2><span data-l="en">Also on the blog</span><span data-l="fr">Aussi sur le blogue</span></h2>
+        <ul class="posts">
+      <li><a href="/blog/why-sovereign-ai/" data-keep-lang>
+        <h3><span data-l="en">Why sovereign AI: two worst cases, and what 24 providers and 13 governments say</span><span data-l="fr">Pourquoi l’IA souveraine : deux pires scénarios, et ce qu’en disent 24 fournisseurs et 13 gouvernements</span></h3>
+        <p><span data-l="en">A clinic and a solo developer, and the day their AI provider became their problem. Then the reasons for sovereign AI, counted.</span><span data-l="fr">Une clinique et une développeuse solo, et le jour où leur fournisseur d’IA est devenu leur problème. Ensuite, les raisons de l’IA souveraine, comptées.</span></p>
+        <p class="meta"><span data-l="en">Why sovereign AI</span><span data-l="fr">Pourquoi l’IA souveraine</span> · <time datetime="2026-12-13"><span data-l="en">December 13, 2026</span><span data-l="fr">13 décembre 2026</span></time> · <span data-l="en">9 min read</span><span data-l="fr">9 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/what-happens-to-your-prompt/" data-keep-lang>
+        <h3><span data-l="en">What happens to your prompt: every hop, from your app to our hardware and back</span><span data-l="fr">Ce qui arrive à votre requête : chaque étape, de votre application à notre matériel, aller-retour</span></h3>
+        <p><span data-l="en">The whole path a request takes, what protects it at each step, and what is left behind when the answer is sent.</span><span data-l="fr">Le trajet complet d’une requête, ce qui la protège à chaque étape, et ce qui reste une fois la réponse envoyée.</span></p>
+        <p class="meta"><span data-l="en">Security</span><span data-l="fr">Sécurité</span> · <time datetime="2026-12-04"><span data-l="en">December 4, 2026</span><span data-l="fr">4 décembre 2026</span></time> · <span data-l="en">6 min read</span><span data-l="fr">6 min de lecture</span></p>
+      </a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 St-LaurentAI inc. · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
+    <span><a href="/" data-keep-lang><span data-l="en">Home</span><span data-l="fr">Accueil</span></a> · <a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="/#faq" data-keep-lang>FAQ</a></span>
+  </div>
+</footer>
+<script src="/blog/blog.js"></script>
+<script src="/blog/charts.js"></script>
+</body>
+</html>

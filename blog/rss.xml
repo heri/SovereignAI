@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>StLaurentAI blog</title>
+  <link>https://stlaurentai.ca/blog/</link>
+  <atom:link href="https://stlaurentai.ca/blog/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>How we think about AI in Canada: how we handle your data, why we build in Québec, and who the service is for.</description>
+  <language>en-ca</language>
+  <lastBuildDate>Mon, 14 Dec 2026 12:00:00 -0500</lastBuildDate>
+  <item>
+    <title>Whose law does your data obey?</title>
+    <link>https://stlaurentai.ca/blog/whose-law-does-your-data-obey/</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/whose-law-does-your-data-obey/</guid>
+    <pubDate>Mon, 14 Dec 2026 12:00:00 -0500</pubDate>
+    <category>Law and jurisdiction</category>
+    <description>Julie gets a letter from a law firm. Privacy laws around the world, who enforces them, why “I didn’t know” doesn’t work, and the foreign law that applies to your data anyway.</description>
+  </item>
+  <item>
+    <title>Why sovereign AI: two worst cases, and what 24 providers and 13 governments say</title>
+    <link>https://stlaurentai.ca/blog/why-sovereign-ai/</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/why-sovereign-ai/</guid>
+    <pubDate>Sun, 13 Dec 2026 11:00:00 -0500</pubDate>
+    <category>Why sovereign AI</category>
+    <description>A clinic and a solo developer, and the day their AI provider became their problem. Then the reasons for sovereign AI, counted.</description>
+  </item>
+  <item>
+    <title>What happens to your prompt: every hop, from your app to our hardware and back</title>
+    <link>https://stlaurentai.ca/blog/what-happens-to-your-prompt/</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/what-happens-to-your-prompt/</guid>
+    <pubDate>Fri, 04 Dec 2026 10:00:00 -0500</pubDate>
+    <category>Security</category>
+    <description>The whole path a request takes, what protects it at each step, and what is left behind when the answer is sent.</description>
+  </item>
+  <item>
+    <title>Why we build in Québec, in French first</title>
+    <link>https://stlaurentai.ca/blog/why-quebec-french-first/</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/why-quebec-french-first/</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 -0500</pubDate>
+    <category>Why Québec</category>
+    <description>Canada’s strictest privacy law, French as a first language, clean energy, and hardware we own.</description>
+  </item>
+  <item>
+    <title>Who StLaurentAI is for, and who it isn’t</title>
+    <link>https://stlaurentai.ca/blog/who-its-for/</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/who-its-for/</guid>
+    <pubDate>Fri, 04 Dec 2026 08:00:00 -0500</pubDate>
+    <category>How we think</category>
+    <description>Indie builders, small businesses with sensitive data, teams that outgrow shared plans, and the cases where you should look elsewhere.</description>
+  </item>
+</channel>
+</rss>
