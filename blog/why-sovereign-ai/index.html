@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Why sovereign AI: two worst cases, and what 24 providers and 13 governments say · StLaurentAI" data-title-fr="Pourquoi l’IA souveraine : deux pires scénarios, et ce qu’en disent 24 fournisseurs et 13 gouvernements · StLaurentAI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why sovereign AI: two worst cases, and what 24 providers and 13 governments say · StLaurentAI</title>
+<meta name="description" content="A clinic and a solo developer, and the day their AI provider became their problem. Then the reasons 24 AI cloud providers and 13 governments give for sovereign AI, counted.">
+<link rel="canonical" href="https://stlaurentai.ca/blog/why-sovereign-ai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why sovereign AI: two worst cases, and what 24 providers and 13 governments say · StLaurentAI">
+<meta property="og:description" content="A clinic and a solo developer, and the day their AI provider became their problem. Then the reasons 24 AI cloud providers and 13 governments give for sovereign AI, counted.">
+<meta property="og:url" content="https://stlaurentai.ca/blog/why-sovereign-ai/">
+<meta property="og:site_name" content="StLaurentAI">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7bff'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-keep-lang aria-label="StLaurentAI"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d7bff"/><path d="M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="15" r="2.6" fill="#fff"/></svg> StLaurentAI</a>
+    <div class="navlinks">
+      <a href="/#api" data-keep-lang>API</a>
+      <a href="/#sovereignty" data-keep-lang><span data-l="en">Sovereignty</span><span data-l="fr">Souveraineté</span></a>
+      <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a>
+      <a class="keep" href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set="en" aria-label="English">EN</button>
+      <button type="button" data-set="fr" aria-label="Français">FR</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/#claim" data-keep-lang><span data-l="en">Try it free</span><span data-l="fr">Essai gratuit</span></a>
+  </div>
+</nav>
+<main id="main">
+  <div class="wrap">
+    <article>
+      <p class="kicker"><a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <span data-l="en">Why sovereign AI</span><span data-l="fr">Pourquoi l’IA souveraine</span></p>
+      <h1 data-l="en">Why sovereign AI: two worst cases, and what 24 providers and 13 governments say</h1><h1 data-l="fr">Pourquoi l’IA souveraine : deux pires scénarios, et ce qu’en disent 24 fournisseurs et 13 gouvernements</h1>
+      <p class="meta">StLaurentAI · <time datetime="2026-12-13"><span data-l="en">December 13, 2026</span><span data-l="fr">13 décembre 2026</span></time> · <span data-l="en">9 min read</span><span data-l="fr">9 min de lecture</span></p>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="lede">“Sovereign AI” can sound like a slogan for governments and telecom companies. So let’s start with what happens when you don’t have it. Two stories, one about a clinic and one about a developer working alone. Then the reasons the industry gives for sovereign AI, counted.</p>
+
+<h2>Worst case #1: the clinic</h2>
+<div class="scenario">
+<span class="tag">A fictional clinic · every mechanism in it is real</span>
+<p>A group of physiotherapy and mental-health clinics in Laval: 40 staff, about 9,000 patients. To cut the time spent on notes, they adopt a note-taking assistant. It records the session, transcribes it and writes a summary for the file. It works very well. Behind it, every recording and every transcript goes to a US AI provider’s API.</p>
+<ol class="timeline">
+<li><span class="when">Month 1</span>Nobody asks where the data goes. The vendor’s page says “encrypted” and “HIPAA-ready”. Nobody runs the privacy impact assessment that Québec’s Law 25 requires before personal information leaves the province.</li>
+<li><span class="when">Month 9</span>The AI provider is sued in the US. The court orders it to keep conversation logs it had promised to delete, as evidence. <em>This has happened:</em> in 2025, a US court ordered a major AI provider to preserve user conversations for a copyright lawsuit, including ones users had deleted. The clinic’s transcripts are now held indefinitely, in a US data centre, under a US court’s control.</li>
+<li class="bad"><span class="when">Month 14</span>A subcontractor of the note-taking vendor is breached. Session summaries leak, including mental-health notes.</li>
+<li class="bad"><span class="when">Month 14, day 3</span>Law 25 requires the clinic to report a confidentiality incident to the Commission d’accès à l’information and to notify every person at risk. The Commission asks for the privacy impact assessment for the transfer outside Québec. There isn’t one.</li>
+<li class="bad"><span class="when">Month 15 and after</span>Letters go to thousands of patients. The insurer asks questions. Penal fines under Law 25 go up to $25 million or 4% of worldwide turnover. The cost that lasts longest isn’t the fine, though: patients who told a therapist things they had never said aloud learn those words were in a US subcontractor’s database.</li>
+</ol>
+</div>
+<p>None of these steps needs bad intent. The clinic picked a good product. What it never chose was <strong>where</strong> its patients’ words went, <strong>whose law</strong> applied to them, and <strong>who</strong> could decide to keep them.</p>
+
+<h2>Think this only happens to Fortune 500 companies? Think again</h2>
+<div class="scenario">
+<span class="tag">A fictional developer · every mechanism in it is real</span>
+<p>Julie is a developer in Sherbrooke. In the evenings and on weekends she builds a micro-SaaS for notaries: they upload scanned documents, and the app extracts the key clauses and writes a summary in French. After 18 months she has three paying notary offices, about $900 a month in revenue, and a plan to quit her job next year. She calls a US model API with the default settings.</p>
+<ol class="timeline">
+<li class="bad"><span class="when">Friday, 11:40 p.m.</span>A scanned file contains a criminal record and a description of violence: an ordinary estate file. The provider’s automated abuse filter flags the account. API key suspended. The email says to appeal through a form.</li>
+<li class="bad"><span class="when">Saturday to Tuesday</span>No one to call. No account manager at her size. The app returns errors to every user. Julie spends the weekend rewriting her code for another provider, with prompts tuned for a model she can no longer use.</li>
+<li class="bad"><span class="when">Wednesday</span>The largest of the three offices asks what happened. Their compliance person asks the question nobody had asked: <em>where did our clients’ documents go?</em> To the US, kept for up to 30 days for abuse monitoring, a common default. That’s outside Québec, and there’s no privacy impact assessment.</li>
+<li class="bad"><span class="when">Two weeks later</span>Law 25 applies to the notaries no matter how small their supplier is. They have to assess the incident themselves. Two offices out of three cancel. The plan to quit her job is cancelled too.</li>
+</ol>
+</div>
+<p>Big companies have lawyers, account managers and a second provider on standby. A solo developer has none of those. <strong>The smaller you are, the less of this you can absorb</strong>, and Law 25 doesn’t scale down for you or for your customers.</p>
+<p class="note">Both stories are fiction. The mechanisms aren’t: the US CLOUD Act (18 U.S.C. § 2713), court-ordered log preservation, automated account suspensions, abuse-monitoring retention, and Law 25’s rules on transfers outside Québec and on reporting incidents. In 2025, the chief prosecutor of the International Criminal Court reportedly lost access to his email after US sanctions: the most extreme version of “someone else holds the switch”.</p>
+
+<h2>What the industry says: 24 providers, counted</h2>
+<p>We looked at how AI cloud providers around the world advertise “sovereign AI”, and counted the reasons each one gives. That’s 24 providers on five continents: Canadian (Bell, Telus, ThinkOn, Cohere), European (Mistral, Scaleway, OVHcloud, Deutsche Telekom, Nebius, Swisscom…), Asian and Middle Eastern (Singtel, Yotta, SoftBank, Sakura Internet, G42, HUMAIN), and the US clouds’ own sovereign offerings. Each provider counts once per reason it gives.</p>
+</div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="lede">« IA souveraine », ça peut sonner comme un slogan de gouvernements et de grandes entreprises de télécommunications. Alors commençons par ce qui arrive quand on n’en a pas. Deux histoires : une clinique et une développeuse qui travaille seule. Ensuite, les raisons que l’industrie donne pour l’IA souveraine, comptées.</p>
+
+<h2>Pire scénario no 1 : la clinique</h2>
+<div class="scenario">
+<span class="tag">Une clinique fictive · chaque mécanisme est réel</span>
+<p>Un groupe de cliniques de physiothérapie et de santé mentale à Laval : 40 employés, environ 9 000 patients. Pour réduire le temps passé sur les notes, elles adoptent un assistant de prise de notes. Il enregistre la séance, la transcrit et rédige un résumé pour le dossier. Ça marche très bien. En coulisse, chaque enregistrement et chaque transcription part vers l’API d’un fournisseur d’IA américain.</p>
+<ol class="timeline">
+<li><span class="when">Mois 1</span>Personne ne demande où vont les données. La page du fournisseur dit « chiffré » et « conforme HIPAA ». Personne ne fait l’évaluation des facteurs relatifs à la vie privée qu’exige la Loi 25 avant que des renseignements personnels quittent le Québec.</li>
+<li><span class="when">Mois 9</span>Le fournisseur d’IA est poursuivi aux États-Unis. Le tribunal lui ordonne de conserver, comme preuve, des journaux de conversations qu’il avait promis d’effacer. <em>C’est déjà arrivé :</em> en 2025, un tribunal américain a ordonné à un grand fournisseur d’IA de conserver les conversations de ses utilisateurs pour une poursuite en droit d’auteur, y compris celles qu’ils avaient effacées. Les transcriptions de la clinique sont désormais conservées sans échéance, dans un centre de données américain, sous le contrôle d’un tribunal américain.</li>
+<li class="bad"><span class="when">Mois 14</span>Un sous-traitant du fournisseur de prise de notes subit une intrusion. Des résumés de séances fuient, dont des notes de santé mentale.</li>
+<li class="bad"><span class="when">Mois 14, jour 3</span>La Loi 25 oblige la clinique à déclarer l’incident de confidentialité à la Commission d’accès à l’information et à aviser chaque personne à risque. La Commission demande l’évaluation des facteurs relatifs à la vie privée pour le transfert hors Québec. Il n’y en a pas.</li>
+<li class="bad"><span class="when">Mois 15 et après</span>Des lettres partent vers des milliers de patients. L’assureur pose des questions. Les amendes pénales prévues par la Loi 25 vont jusqu’à 25 millions de dollars ou 4 % du chiffre d’affaires mondial. Mais ce qui coûte le plus longtemps, ce n’est pas l’amende : des patients qui avaient confié à une thérapeute des choses jamais dites à voix haute apprennent que ces mots étaient dans la base de données d’un sous-traitant américain.</li>
+</ol>
+</div>
+<p>Aucune de ces étapes ne demande de mauvaise intention. La clinique a choisi un bon produit. Ce qu’elle n’a jamais choisi, c’est <strong>où</strong> allaient les mots de ses patients, <strong>quelle loi</strong> s’y appliquait, et <strong>qui</strong> pouvait décider de les conserver.</p>
+
+<h2>Vous croyez que ça n’arrive qu’aux grandes entreprises du Fortune 500? Détrompez-vous</h2>
+<div class="scenario">
+<span class="tag">Une développeuse fictive · chaque mécanisme est réel</span>
+<p>Julie est développeuse à Sherbrooke. Le soir et la fin de semaine, elle bâtit un micro-SaaS pour les notaires : ils téléversent des documents numérisés, et l’application en extrait les clauses clés et rédige un résumé en français. Après 18 mois, elle a trois études de notaires qui paient, environ 900 $ de revenus par mois, et le projet de quitter son emploi l’an prochain. Elle appelle l’API d’un modèle américain avec les réglages par défaut.</p>
+<ol class="timeline">
+<li class="bad"><span class="when">Vendredi, 23 h 40</span>Un document numérisé contient un casier judiciaire et la description d’actes de violence : un dossier de succession ordinaire. Le filtre anti-abus automatisé du fournisseur signale le compte. Clé d’API suspendue. Le courriel l’invite à faire appel par un formulaire.</li>
+<li class="bad"><span class="when">Samedi à mardi</span>Personne à appeler. Pas de gestionnaire de compte à sa taille. L’application renvoie des erreurs à tous ses utilisateurs. Julie passe la fin de semaine à réécrire son code pour un autre fournisseur, avec des requêtes ajustées pour un modèle qu’elle ne peut plus utiliser.</li>
+<li class="bad"><span class="when">Mercredi</span>La plus grosse des trois études demande ce qui s’est passé. Sa responsable de la conformité pose la question que personne n’avait posée : <em>où sont allés les documents de nos clients?</em> Aux États-Unis, conservés jusqu’à 30 jours pour la surveillance des abus, un réglage par défaut courant. C’est hors Québec, et sans évaluation des facteurs relatifs à la vie privée.</li>
+<li class="bad"><span class="when">Deux semaines plus tard</span>La Loi 25 s’applique aux notaires, peu importe la taille de leur fournisseur. Ils doivent eux-mêmes évaluer l’incident. Deux études sur trois annulent. Le projet de quitter son emploi est annulé lui aussi.</li>
+</ol>
+</div>
+<p>Les grandes entreprises ont des avocats, des gestionnaires de compte et un deuxième fournisseur en réserve. Une développeuse seule n’a rien de tout ça. <strong>Plus vous êtes petit, moins vous pouvez absorber</strong>, et la Loi 25 ne s’allège ni pour vous, ni pour vos clients.</p>
+<p class="note">Les deux histoires sont fictives. Les mécanismes, non : le CLOUD Act américain (18 U.S.C. § 2713), la conservation de journaux ordonnée par un tribunal, les suspensions de compte automatisées, la conservation pour la surveillance des abus, et les règles de la Loi 25 sur les transferts hors Québec et la déclaration des incidents. En 2025, le procureur en chef de la Cour pénale internationale aurait perdu l’accès à son courriel après des sanctions américaines : la version la plus extrême de « quelqu’un d’autre tient l’interrupteur ».</p>
+
+<h2>Ce que dit l’industrie : 24 fournisseurs, comptés</h2>
+<p>Nous avons regardé comment des fournisseurs infonuagiques d’IA du monde entier annoncent l’« IA souveraine », et compté les raisons que chacun donne. Ça fait 24 fournisseurs sur cinq continents : canadiens (Bell, TELUS, ThinkOn, Cohere), européens (Mistral, Scaleway, OVHcloud, Deutsche Telekom, Nebius, Swisscom…), asiatiques et moyen-orientaux (Singtel, Yotta, SoftBank, Sakura Internet, G42, HUMAIN), et les offres souveraines des nuages américains eux-mêmes. Chaque fournisseur compte une fois par raison donnée.</p>
+</div>
+
+      <div class="stats">
+        <div><b data-count="24">24</b><span data-l="en">AI cloud providers, 5 continents</span><span data-l="fr">fournisseurs infonuagiques d’IA, 5 continents</span></div>
+        <div><b data-count="13">13</b><span data-l="en">governments and blocs</span><span data-l="fr">gouvernements et blocs</span></div>
+        <div><b data-count="10">10</b><span data-l="en">distinct reasons given by providers</span><span data-l="fr">raisons distinctes données par les fournisseurs</span></div>
+        <div><b data-count="13">13</b><span data-l="en">of 24 lead with “your data stays in the country”</span><span data-l="fr">sur 24 mettent de l’avant « vos données restent au pays »</span></div>
+      </div>
+
+      <figure class="chart" data-chart="d-providers" aria-labelledby="t-providers">
+        <p class="ct" id="t-providers"><span data-l="en">Why sovereign AI, according to the providers who sell it</span><span data-l="fr">Pourquoi l’IA souveraine, selon les fournisseurs qui la vendent</span></p>
+        <p class="cs"><span data-l="en">Number of providers, out of 24, that give each reason. Hover or tab to a bar to see who says it.</span><span data-l="fr">Nombre de fournisseurs, sur 24, qui donnent chaque raison. Survolez une barre ou naviguez-y au clavier pour voir qui le dit.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: StLaurentAI review of 24 providers’ public sovereign-AI pages and announcements, December 2026. See sources below.</span><span data-l="fr">Source : analyse par StLaurentAI des pages et annonces publiques de 24 fournisseurs sur l’IA souveraine, décembre 2026. Voir les sources plus bas.</span></p>
+      </figure>
+<script type="application/json" id="d-providers">
+{"max":24,"unit":"count","of":{"en":"of 24","fr":"sur 24"},
+ "series":[{"en":"Providers","fr":"Fournisseurs"}],
+ "rows":[
+  {"en":"Your data stays in the country","fr":"Vos données restent au pays","v":[13],"who":{"en":"Telus, Bell, ThinkOn, Cohere, Yotta, SoftBank, Deutsche Telekom, Scaleway, OVHcloud, Google, Vultr, UpCloud, AWS/Microsoft/Oracle","fr":"TELUS, Bell, ThinkOn, Cohere, Yotta, SoftBank, Deutsche Telekom, Scaleway, OVHcloud, Google, Vultr, UpCloud, AWS/Microsoft/Oracle"}},
+  {"en":"Compliance you can prove (privacy laws, GDPR, health-data rules)","fr":"Une conformité démontrable (lois sur la vie privée, RGPD, données de santé)","v":[10],"who":{"en":"Google, Vultr, Atos, ThinkOn, Cohere, Deutsche Telekom, OVHcloud, Singtel, Telus, AWS/Microsoft/Oracle","fr":"Google, Vultr, Atos, ThinkOn, Cohere, Deutsche Telekom, OVHcloud, Singtel, TELUS, AWS/Microsoft/Oracle"}},
+  {"en":"Control over your data, models and stack","fr":"Le contrôle de vos données, de vos modèles et de votre pile","v":[9],"who":{"en":"Google, Atos, Cohere, Mistral, Nebius, Aleph Alpha, Telus, HUMAIN, NVIDIA","fr":"Google, Atos, Cohere, Mistral, Nebius, Aleph Alpha, TELUS, HUMAIN, NVIDIA"}},
+  {"en":"Sensitive work: health, law, finance, government","fr":"Le travail sensible : santé, droit, finance, secteur public","v":[8],"who":{"en":"Singtel, Bell, ThinkOn, Telus, Cohere, Atos, Google, Deutsche Telekom","fr":"Singtel, Bell, ThinkOn, TELUS, Cohere, Atos, Google, Deutsche Telekom"}},
+  {"en":"Out of reach of foreign law (US CLOUD Act, FISA)","fr":"Hors de portée des lois étrangères (CLOUD Act, FISA)","v":[7],"who":{"en":"OVHcloud, Scaleway, Cohere, Telus, Yotta, SoftBank, AWS/Microsoft/Oracle (as a buyer concern)","fr":"OVHcloud, Scaleway, Cohere, TELUS, Yotta, SoftBank, AWS/Microsoft/Oracle (comme préoccupation des clients)"}},
+  {"en":"Less dependence on foreign tech giants","fr":"Moins de dépendance aux géants technologiques étrangers","v":[7],"who":{"en":"Vultr, Mistral, Sakura Internet, SoftBank, G42, Scaleway, AWS/Microsoft/Oracle","fr":"Vultr, Mistral, Sakura Internet, SoftBank, G42, Scaleway, AWS/Microsoft/Oracle"}},
+  {"en":"Locally owned: value and know-how stay home","fr":"Propriété locale : la valeur et le savoir-faire restent ici","v":[6],"who":{"en":"Telus, Bell, Mistral, Deutsche Telekom, Yotta, Sakura Internet","fr":"TELUS, Bell, Mistral, Deutsche Telekom, Yotta, Sakura Internet"}},
+  {"en":"Your language and culture","fr":"Votre langue et votre culture","v":[3],"who":{"en":"Yotta, SoftBank, NVIDIA","fr":"Yotta, SoftBank, NVIDIA"}},
+  {"en":"No lock-in: open models, easy to leave","fr":"Aucun verrouillage : modèles ouverts, facile de partir","v":[3],"who":{"en":"Scaleway, Infomaniak, Mistral","fr":"Scaleway, Infomaniak, Mistral"}},
+  {"en":"Compute available close to home","fr":"De la puissance de calcul près de chez soi","v":[3],"who":{"en":"Yotta, Mistral, Deutsche Telekom","fr":"Yotta, Mistral, Deutsche Telekom"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Read it from the top. The providers who sell sovereign AI for a living aren’t leading with flags or national pride. They lead with the questions the clinic and Julie never asked:</p>
+<ul>
+<li><strong>Where is my data processed? (13 of 24)</strong> More than half put this first. It’s the clinic’s month 1.</li>
+<li><strong>Can I prove I comply? (10 of 24)</strong> Not “we take privacy seriously”, but a document you can show a regulator, a client or an insurer.</li>
+<li><strong>Who controls the switch? (9 of 24)</strong> Who can read the prompts, keep the logs, suspend the account or retire the model. That’s Julie’s Friday night.</li>
+<li><strong>Is this built for sensitive work? (8 of 24)</strong> Health, law, finance and government come up again and again as the first customers.</li>
+<li><strong>Whose law applies? (7 of 24)</strong> This is the point that separates <em>residency</em> from <em>sovereignty</em>. A US company’s Canadian region keeps your bytes in Canada, but the company is still subject to US law. The CLOUD Act follows the company, not the server.</li>
+</ul>
+
+<h2>Where providers and governments agree</h2>
+<p>We did the same count for 13 governments and blocs: Canada, the UK, France, Germany, the EU, India, Japan, Singapore, Switzerland, Denmark, the Netherlands, Saudi Arabia and the UAE, and Australia. Governments frame it differently. They talk about growth, dependence and capacity, where providers talk about risk and control. But the two lists meet in several places.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Lisez-le du haut vers le bas. Les fournisseurs dont le métier est de vendre l’IA souveraine ne mettent pas de l’avant des drapeaux ou la fierté nationale. Ils commencent par les questions que la clinique et Julie ne se sont jamais posées :</p>
+<ul>
+<li><strong>Où mes données sont-elles traitées? (13 sur 24)</strong> Plus de la moitié le placent en premier. C’est le mois 1 de la clinique.</li>
+<li><strong>Puis-je prouver ma conformité? (10 sur 24)</strong> Pas « nous prenons votre vie privée au sérieux », mais un document à montrer à un régulateur, à un client ou à un assureur.</li>
+<li><strong>Qui tient l’interrupteur? (9 sur 24)</strong> Qui peut lire les requêtes, garder les journaux, suspendre le compte ou retirer le modèle. C’est le vendredi soir de Julie.</li>
+<li><strong>Est-ce conçu pour le travail sensible? (8 sur 24)</strong> La santé, le droit, la finance et le secteur public reviennent sans cesse comme premiers clients.</li>
+<li><strong>Quelle loi s’applique? (7 sur 24)</strong> C’est ce qui distingue la <em>résidence</em> de la <em>souveraineté</em>. La région canadienne d’une entreprise américaine garde vos octets au Canada, mais l’entreprise reste soumise au droit américain. Le CLOUD Act suit l’entreprise, pas le serveur.</li>
+</ul>
+
+<h2>Là où fournisseurs et gouvernements s’entendent</h2>
+<p>Nous avons fait le même décompte pour 13 gouvernements et blocs : le Canada, le Royaume-Uni, la France, l’Allemagne, l’Union européenne, l’Inde, le Japon, Singapour, la Suisse, le Danemark, les Pays-Bas, l’Arabie saoudite et les Émirats arabes unis, et l’Australie. Les gouvernements le présentent autrement. Ils parlent de croissance, de dépendance et de capacité, là où les fournisseurs parlent de risque et de contrôle. Mais les deux listes se rejoignent à plusieurs endroits.</p>
+</div>
+
+      <figure class="chart" data-chart="d-overlap" aria-labelledby="t-overlap">
+        <p class="ct" id="t-overlap"><span data-l="en">The reasons both sides give</span><span data-l="fr">Les raisons que les deux camps donnent</span></p>
+        <p class="cs"><span data-l="en">Share of providers (out of 24) and of governments (out of 13) that give each reason.</span><span data-l="fr">Part des fournisseurs (sur 24) et des gouvernements (sur 13) qui donnent chaque raison.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: StLaurentAI review of public pages from 24 providers and 13 governments and blocs, December 2026. Percentages rounded.</span><span data-l="fr">Source : analyse par StLaurentAI de pages publiques de 24 fournisseurs et de 13 gouvernements et blocs, décembre 2026. Pourcentages arrondis.</span></p>
+      </figure>
+<script type="application/json" id="d-overlap">
+{"max":100,"unit":"pct",
+ "series":[{"en":"Providers (24)","fr":"Fournisseurs (24)"},{"en":"Governments (13)","fr":"Gouvernements (13)"}],
+ "rows":[
+  {"en":"Protect data and keep it at home","fr":"Protéger les données et les garder ici","v":[54,38]},
+  {"en":"Security and sensitive work","fr":"Sécurité et travail sensible","v":[33,31]},
+  {"en":"Less dependence on foreign tech","fr":"Moins de dépendance aux technologies étrangères","v":[29,54]},
+  {"en":"Local economy, know-how and talent","fr":"Économie locale, savoir-faire et talents","v":[25,62]},
+  {"en":"Compute available close to home","fr":"De la puissance de calcul près de chez soi","v":[13,38]},
+  {"en":"Language and culture","fr":"Langue et culture","v":[13,31]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Three things stand out.</p>
+<ul>
+<li><strong>Protecting data is the common ground.</strong> Canada’s compute strategy aims to “safeguard Canadian data and intellectual property”. France’s 2026 sovereignty plan is meant to “protect sensitive data”. India moved its national language platform onto Indian infrastructure so that “citizen interactions remain within India’s jurisdiction”. Providers say the same thing in commercial terms.</li>
+<li><strong>Governments worry about dependence more than providers do.</strong> More than half the governments name it. Germany’s digital minister calls sovereignty “a question of democracy”, about the capacity to act, not isolation. Canada and Germany launched a Sovereign Technology Alliance in 2026 to “reduce strategic technology dependencies”.</li>
+<li><strong>Governments are late to the party.</strong> Canada’s national AI strategy launched in June 2026, and applications for its sovereign supercomputer opened that April. Telus’s first sovereign AI factory, opened in Rimouski in September 2025, sold out within months. Companies didn’t wait for a strategy. Their customers asked first.</li>
+</ul>
+<p>Canada’s own definition also settles the residency question. To qualify for the federal “sovereign compute” rate, a provider has to be incorporated in Canada, Canadian-owned and operated, with governance and decision-making in the country. A Canadian region of a foreign company doesn’t qualify.</p>
+
+<h2>What sovereign AI doesn’t solve</h2>
+<p>To be fair about it:</p>
+<ul>
+<li><strong>The chips are still American.</strong> Nearly every sovereign AI cloud, ours included, runs on hardware designed in the US. Sovereignty is about who operates the hardware, under which law and who can access your data. It isn’t about where the silicon was designed.</li>
+<li><strong>“Sovereign” has no standard definition.</strong> An IDC survey commissioned by Cohere found no established industry standard, and critics call some offers “sovereignty washing”. Ask the concrete questions: who owns the company, which law applies, what is kept, and who can reach it?</li>
+<li><strong>It doesn’t replace good security.</strong> A sovereign provider can still be badly secured. Sovereignty settles which law applies and who holds the switch. Security still has to be done properly.</li>
+</ul>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Trois choses ressortent.</p>
+<ul>
+<li><strong>La protection des données est le terrain commun.</strong> La stratégie canadienne de calcul vise à « protéger les données et la propriété intellectuelle canadiennes ». Le plan français de souveraineté de 2026 vise à « protéger les données sensibles ». L’Inde a déplacé sa plateforme linguistique nationale sur une infrastructure indienne pour que « les interactions des citoyens restent sous la juridiction de l’Inde ». Les fournisseurs disent la même chose en termes commerciaux.</li>
+<li><strong>Les gouvernements s’inquiètent davantage de la dépendance que les fournisseurs.</strong> Plus de la moitié des gouvernements la nomment. Le ministre allemand du Numérique qualifie la souveraineté de « question de démocratie » : il s’agit de la capacité d’agir, pas de l’isolement. Le Canada et l’Allemagne ont lancé en 2026 une Alliance pour la souveraineté technologique afin de « réduire les dépendances technologiques stratégiques ».</li>
+<li><strong>Les gouvernements arrivent en retard.</strong> La stratégie nationale canadienne en IA a été lancée en juin 2026, et l’appel de candidatures pour son supercalculateur souverain a ouvert en avril. La première usine d’IA souveraine de TELUS, ouverte à Rimouski en septembre 2025, affichait complet en quelques mois. Les entreprises n’ont pas attendu de stratégie. Leurs clients l’ont demandé avant.</li>
+</ul>
+<p>La définition du Canada règle aussi la question de la résidence. Pour avoir droit au tarif fédéral de « calcul souverain », un fournisseur doit être constitué au Canada, appartenir à des intérêts canadiens et y être exploité, avec sa gouvernance et ses décisions au pays. La région canadienne d’une entreprise étrangère ne se qualifie pas.</p>
+
+<h2>Ce que l’IA souveraine ne règle pas</h2>
+<p>Pour être juste :</p>
+<ul>
+<li><strong>Les puces sont encore américaines.</strong> Presque tous les nuages d’IA souveraine, le nôtre compris, tournent sur du matériel conçu aux États-Unis. La souveraineté porte sur qui exploite le matériel, sous quelle loi et qui peut accéder à vos données. Elle ne porte pas sur l’endroit où le silicium a été conçu.</li>
+<li><strong>« Souverain » n’a pas de définition standard.</strong> Un sondage d’IDC commandé par Cohere n’a trouvé aucune norme établie dans l’industrie, et des critiques parlent de « souveraineté de façade » pour certaines offres. Posez les questions concrètes : à qui appartient l’entreprise, quelle loi s’applique, qu’est-ce qui est conservé, et qui peut y accéder?</li>
+<li><strong>Ça ne remplace pas une bonne sécurité.</strong> Un fournisseur souverain peut quand même être mal sécurisé. La souveraineté règle quelle loi s’applique et qui tient l’interrupteur. La sécurité, elle, doit quand même être bien faite.</li>
+</ul>
+</div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<h2>Where StLaurentAI fits</h2>
+<p>We built StLaurentAI around the questions at the top of that first chart. A Québec company, on hardware in Québec, with no US company in the request path. Nothing stored once the answer is sent, and no training on your data. The API follows the OpenAI format, so moving is a <code>baseURL</code> change, not a rewrite. Here is where the two people in our stories would start:</p>
+<ul>
+<li><strong>Julie, or anyone testing an idea: the free trial.</strong> Six weeks for the first 30 sign-ups, no credit card. Try <code>stlaurent-fast</code> and <code>stlaurent-fr</code> on your own data, and check the French and the latency before you commit.</li>
+<li><strong>Julie, launching: Builder, $14 CAD a month.</strong> Made for a solo developer’s micro-SaaS. Your API pauses at your limit instead of sending a surprise bill, and each key has its own limit, so a test key can’t take production down.</li>
+<li><strong>Julie, in production with notaries: Pro App, $49 CAD a month.</strong> Adds <code>stlaurent-fr</code> for French-first writing, and reads scanned documents and photos (OCR, in pilot) with the same zero retention as text. Those notarial scans never leave Québec.</li>
+<li><strong>A team with its own fine-tune: Custom models, from $499 CAD a month.</strong> Your adapter, served under its own model ID through the same API, with full Law 25 isolation in Montréal.</li>
+<li><strong>The clinic: Dedicated.</strong> Hardware reserved for you in Québec, an SLA written with you, a data processing agreement, and help with your Law 25 privacy impact assessment: the document the clinic didn’t have.</li>
+</ul>
+<p>Every model we serve has open weights. If you ever leave, your fine-tunes and adapters go with you. Nobody else holds the switch, and that includes us.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<h2>La place de StLaurentAI</h2>
+<p>Nous avons bâti StLaurentAI autour des questions en tête de ce premier graphique. Une entreprise québécoise, sur du matériel au Québec, sans aucune entreprise américaine dans le trajet des requêtes. Rien de conservé une fois la réponse envoyée, et aucun entraînement sur vos données. L’API suit le format d’OpenAI : changer de fournisseur, c’est changer une <code>baseURL</code>, pas tout réécrire. Voici par où commenceraient les deux personnes de nos histoires :</p>
+<ul>
+<li><strong>Julie, ou quiconque teste une idée : l’essai gratuit.</strong> Six semaines pour les 30 premières inscriptions, sans carte de crédit. Essayez <code>stlaurent-fast</code> et <code>stlaurent-fr</code> sur vos propres données, et vérifiez le français et la latence avant de vous engager.</li>
+<li><strong>Julie, au lancement : Builder, 14 $ CAD par mois.</strong> Conçu pour le micro-SaaS d’une développeuse ou d’un développeur solo. Votre API se met en pause à votre limite au lieu d’envoyer une facture surprise, et chaque clé a sa propre limite : une clé de test ne peut pas faire tomber la production.</li>
+<li><strong>Julie, en production avec des notaires : Pro App, 49 $ CAD par mois.</strong> Ajoute <code>stlaurent-fr</code> pour une rédaction pensée d’abord pour le français, et lit les documents numérisés et les photos (OCR, en pilote) avec la même garantie zéro conservation que le texte. Ces actes notariés numérisés ne quittent jamais le Québec.</li>
+<li><strong>Une équipe avec son propre modèle affiné : Modèles sur mesure, dès 499 $ CAD par mois.</strong> Votre adaptateur, servi sous son propre identifiant de modèle par la même API, avec une isolation complète selon la Loi 25, à Montréal.</li>
+<li><strong>La clinique : Dédié.</strong> Du matériel réservé pour vous au Québec, un SLA rédigé avec vous, une entente de traitement des données, et de l’aide pour votre évaluation des facteurs relatifs à la vie privée selon la Loi 25 : le document qui manquait à la clinique.</li>
+</ul>
+<p>Chaque modèle que nous servons a des poids ouverts. Si vous partez un jour, vos modèles affinés et vos adaptateurs partent avec vous. Personne d’autre ne tient l’interrupteur, nous compris.</p>
+</div>
+
+      <aside class="cta">
+        <p><b><span data-l="en">Ask the four questions, then try it</span><span data-l="fr">Posez les quatre questions, puis essayez</span></b><span data-l="en">Who owns it, which law applies, what is kept, who can reach it. Free trial, no credit card, OpenAI-compatible.</span><span data-l="fr">À qui appartient-il, quelle loi s’applique, qu’est-ce qui est conservé, qui peut y accéder. Essai gratuit, sans carte de crédit, compatible OpenAI.</span></p>
+        <a class="btn btn-primary" href="/#claim" data-keep-lang><span data-l="en">Start free →</span><span data-l="fr">Commencer gratuitement →</span></a>
+      </aside>
+
+      <section class="more">
+        <h2><span data-l="en">Sources</span><span data-l="fr">Sources</span></h2>
+        <ul class="sources">
+          <li><span data-l="en">Providers:</span><span data-l="fr">Fournisseurs :</span>
+            <a href="https://www.telus.com/en/about/news-and-events/media-releases/telus-opens-canadas-first-fully-sovereign-ai-factory">TELUS</a>,
+            <a href="https://businessmarkets.bell.ca/sovereign-AI">Bell</a>,
+            <a href="https://cohere.com/private-deployments">Cohere</a>,
+            <a href="https://cohere.com/blog/state-of-sovereign-ai-adoption-2026">Cohere/IDC</a>,
+            <a href="https://thelogic.co/news/bell-sovereign-ai-alliance-cohere-compute/">ThinkOn (The Logic)</a>,
+            <a href="https://mistral.ai/news/mistral-compute/">Mistral</a>,
+            <a href="https://www.scaleway.com/en/blog/the-scaleway-manifesto-for-data-and-ai-sovereignty-in-europe/">Scaleway</a>,
+            <a href="https://www.ovhcloud.com/en/about-us/data-sovereignty/">OVHcloud</a>,
+            <a href="https://www.telekom.com/en/newsroom/latest-updates/media-information/2025/11/ai-sovereignty-for-germany-and-europe">Deutsche Telekom</a>,
+            <a href="https://upcloud.com/global/blog/upcloud-siili-solutions-confidentialmind-partner-deliver-sovereign-ai-europe/">UpCloud</a>,
+            <a href="https://atos.net/en/services/cloud-and-modern-infrastructure/sovereign-cloud">Atos</a>,
+            <a href="https://www.verdict.co.uk/palantir-nebius-sovereign-ai-infrastructue/">Nebius</a>,
+            <a href="https://cybernews.com/tech/infomaniak-marc-oehler/">Infomaniak</a>,
+            <a href="https://www.datacenterdynamics.com/en/news/singtels-reai-teams-up-with-mistral-ai-on-sovereign-offering-in-singapore/">Singtel</a>,
+            <a href="https://www.digitalindia.gov.in/press_release/yotta-and-bhashini-collaborate-to-enable-sovereign-ai-cloud-showcasing-indias-readiness-for-population-scale-ai/">Yotta</a>,
+            <a href="https://www.softbank.jp/en/sbnews/entry/20250806_01">SoftBank</a>,
+            <a href="https://futurumgroup.com/insights/mhi-and-sakura-internet-target-japans-sovereign-ai-gap/">Sakura Internet</a>,
+            <a href="https://computerweekly.com/news/366638956/G42-expands-global-AI-ambitions-with-sovereign-cloud-partnership-in-Vietnam">G42</a>,
+            <a href="https://cloud.google.com/sovereign-cloud">Google</a>,
+            <a href="https://datacenterdynamics.com/en/news/vultr-launches-sovereign-and-private-cloud-offering">Vultr</a>,
+            <a href="https://www.fierce-network.com/cloud/cloud-providers-clash-sovereign-throne">AWS/Microsoft/Oracle</a>,
+            <a href="https://blogs.nvidia.com/blog/2024/02/28/what-is-sovereign-ai/">NVIDIA</a>.</li>
+          <li><span data-l="en">Governments:</span><span data-l="fr">Gouvernements :</span>
+            <a href="https://ised-isde.canada.ca/site/ised/en/node/271">Canada, Sovereign AI Compute Strategy</a>,
+            <a href="https://search.open.canada.ca/qpnotes/record/ic%2CAIDI-2026-QP-00003">Canada, Question Period note</a>,
+            <a href="https://www.pm.gc.ca/en/news/news-releases/2026/06/04/prime-minister-carney-launches-ai-all-canadas-new-national-artificial">Canada, AI for All</a>,
+            <a href="https://www.canada.ca/en/innovation-science-economic-development/news/2026/02/canada-and-germany-sign-ai-joint-declaration-and-launch-sovereign-technology-alliance.html">Canada–Germany</a>,
+            <a href="https://thelogic.co/briefing/feds-want-a-sovereign-canadian-computing-cloud-but-are-working-on-defining-it-evan-solomon/">Canada, sovereign compute definition (The Logic)</a>,
+            <a href="https://www.gov.uk/government/publications/ai-opportunities-action-plan/ai-opportunities-action-plan">UK</a>,
+            <a href="https://www.info.gouv.fr/public/index.php/actualite/vivatech-2026-l-innovation-francaise-au-service-de-la-souverainete-numerique">France</a>,
+            <a href="https://www.bundesregierung.de/breg-de/suche/bmds-republica-2433270">Germany</a>,
+            <a href="https://digital-strategy.ec.europa.eu/en/factpages/ai-continent-action-plan">EU</a>,
+            <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2209737">India</a>,
+            <a href="https://fulcrum.sg/article/commentaries/advancing-southeast-asias-ai-future-through-sovereign-ai-models/">Singapore</a>,
+            <a href="https://asiatimes.com/2025/09/inside-japans-struggle-to-build-sovereign-ai/">Japan</a>,
+            <a href="https://euronews.com/next/2025/12/01/which-european-countries-are-building-their-own-sovereign-ai-to-compete-in-the-tech-race">Switzerland, Denmark, Netherlands</a>,
+            <a href="https://arxiv.org/html/2503.04745v1">Gulf states</a>,
+            <a href="https://www.techrepublic.com/article/csiro-apac-ai-foundation-models/">Australia</a>.</li>
+          <li><span data-l="en">Law and context:</span><span data-l="fr">Droit et contexte :</span>
+            <a href="https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1">Québec private-sector privacy act (Law 25)</a>,
+            <a href="https://www.law.cornell.edu/uscode/text/18/2713">18 U.S.C. § 2713 (CLOUD Act)</a>,
+            <a href="https://thenextweb.com/news/gpuaas-is-reinforcing-the-illusion-of-european-ai-sovereignty">“The illusion of European AI sovereignty” (TNW)</a>.</li>
+        </ul>
+      </section>
+
+      <section class="more">
+        <h2><span data-l="en">Also on the blog</span><span data-l="fr">Aussi sur le blogue</span></h2>
+        <ul class="posts">
+      <li><a href="/blog/what-happens-to-your-prompt/" data-keep-lang>
+        <h3><span data-l="en">What happens to your prompt: every hop, from your app to our hardware and back</span><span data-l="fr">Ce qui arrive à votre requête : chaque étape, de votre application à notre matériel, aller-retour</span></h3>
+        <p><span data-l="en">The whole path a request takes, what protects it at each step, and what is left behind when the answer is sent.</span><span data-l="fr">Le trajet complet d’une requête, ce qui la protège à chaque étape, et ce qui reste une fois la réponse envoyée.</span></p>
+        <p class="meta"><span data-l="en">Security</span><span data-l="fr">Sécurité</span> · <time datetime="2026-12-04"><span data-l="en">December 4, 2026</span><span data-l="fr">4 décembre 2026</span></time> · <span data-l="en">6 min read</span><span data-l="fr">6 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/who-its-for/" data-keep-lang>
+        <h3><span data-l="en">Who StLaurentAI is for, and who it isn’t</span><span data-l="fr">À qui s’adresse StLaurentAI, et à qui il ne s’adresse pas</span></h3>
+        <p><span data-l="en">Indie builders, small businesses with sensitive data, teams that outgrow shared plans, and the cases where you should look elsewhere.</span><span data-l="fr">Les bâtisseurs indépendants, les petites entreprises aux données sensibles, les équipes qui dépassent les forfaits partagés, et les cas où il vaut mieux regarder ailleurs.</span></p>
+        <p class="meta"><span data-l="en">How we think</span><span data-l="fr">Notre approche</span> · <time datetime="2026-12-04"><span data-l="en">December 4, 2026</span><span data-l="fr">4 décembre 2026</span></time> · <span data-l="en">4 min read</span><span data-l="fr">4 min de lecture</span></p>
+      </a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 St-LaurentAI inc. · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
+    <span><a href="/" data-keep-lang><span data-l="en">Home</span><span data-l="fr">Accueil</span></a> · <a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="/#faq" data-keep-lang>FAQ</a></span>
+  </div>
+</footer>
+<script src="/blog/blog.js"></script>
+<script src="/blog/charts.js"></script>
+</body>
+</html>
