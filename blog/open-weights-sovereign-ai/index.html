@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="A model with a foreign passport: open weights and sovereign AI · StLaurentAI" data-title-fr="Un modèle au passeport étranger : poids ouverts et IA souveraine · StLaurentAI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A model with a foreign passport: open weights and sovereign AI · StLaurentAI</title>
+<meta name="description" content="Most open-weight models come from China, the United States or France. What open weights are, what their licences allow, whether a foreign model can serve a sovereign Canada, and how engineers make its answers trustworthy.">
+<meta name="author" content="Heri Rakotomalala">
+<link rel="canonical" href="https://stlaurentai.ca/blog/open-weights-sovereign-ai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A model with a foreign passport: open weights and sovereign AI · StLaurentAI">
+<meta property="og:description" content="Most open-weight models come from China, the United States or France. What open weights are, what their licences allow, whether a foreign model can serve a sovereign Canada, and how engineers make its answers trustworthy.">
+<meta property="og:url" content="https://stlaurentai.ca/blog/open-weights-sovereign-ai/">
+<meta property="og:site_name" content="StLaurentAI">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7bff'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="StLaurentAI blog" href="/blog/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Blogue de StLaurentAI" href="/blog/rss-fr.xml">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-keep-lang aria-label="StLaurentAI"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d7bff"/><path d="M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="15" r="2.6" fill="#fff"/></svg> StLaurentAI</a>
+    <div class="navlinks">
+      <a href="/#api" data-keep-lang>API</a>
+      <a href="/#sovereignty" data-keep-lang><span data-l="en">Sovereignty</span><span data-l="fr">Souveraineté</span></a>
+      <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a>
+      <a class="keep" href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set="en" aria-label="English">EN</button>
+      <button type="button" data-set="fr" aria-label="Français">FR</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/#claim" data-keep-lang><span data-l="en">Try it free</span><span data-l="fr">Essai gratuit</span></a>
+  </div>
+</nav>
+<main id="main">
+  <div class="wrap">
+    <article>
+      <p class="kicker"><a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <span data-l="en">Models and sovereignty</span><span data-l="fr">Modèles et souveraineté</span></p>
+      <h1 data-l="en">A model with a foreign passport: open weights and sovereign AI</h1><h1 data-l="fr">Un modèle au passeport étranger : poids ouverts et IA souveraine</h1>
+      <p class="meta byline"><a class="author" href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="" width="24" height="24">Heri</a> · <time datetime="2026-12-17"><span data-l="en">December 17, 2026</span><span data-l="fr">17 décembre 2026</span></time> · <span data-l="en">15 min read</span><span data-l="fr">15 min de lecture</span></p>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="lede">Most open-weight models come from China, the United States or France. Can a Canadian service built on them still call itself sovereign? This post covers what open weights are, where they came from and what their licences allow. Then it takes on the hardest objection, and ends with the checklist an engineer uses so that a model trained abroad gives answers Canadians can trust.</p>
+
+<h2>The question at the notary’s office</h2>
+<div class="scenario">
+<span class="tag">A fictional developer · every mechanism in it is real</span>
+<p>Julie has moved her micro-SaaS to models hosted in Québec. Her app calls <code>stlaurent-fast</code> to pull dates and names out of scanned estate files, and <code>stlaurent-fr</code> to write the summaries. The files no longer leave the province, and the lawyer’s third question from <a href="/blog/whose-law-does-your-data-obey/" data-keep-lang>our last post</a> finally has a clean answer.</p>
+<ol class="timeline">
+<li class="bad"><span class="when">Monday, 9 a.m.</span>A notary reads the model page. “<code>stlaurent-fast</code> runs Qwen. Isn’t that Alibaba? And Gemma is Google’s. So my clients’ wills are read by a Chinese model and summarized by an American one?”</li>
+</ol>
+</div>
+<p>It’s a fair question, and it isn’t about where the data goes. It’s about where the <em>thinking</em> comes from. This post answers it in three parts: what an open-weight model is, whether using one from abroad is compatible with sovereignty, and what an engineer does so its answers can be trusted anyway.</p>
+
+<p class="part">Part 1</p>
+<h2>What an open-weight model is</h2>
+<h3>Weights are the model</h3>
+<p>A language model is a very large file of numbers called weights, or parameters. Training is the expensive step that sets those numbers: months on thousands of GPUs, over trillions of words. Running the model, called inference, is the cheap step: load the file, feed it text, get text back.</p>
+<p>“Open weights” means the publisher lets you download that file. You can run it on your own hardware without asking anyone, and without sending a single prompt back to the company that made it. You can also change it: fine-tune it on your own data, or attach a small adapter (a LoRA) that specializes it.</p>
+<p>A closed model works the other way. The weights stay on the vendor’s servers, and you can only rent answers through its API.</p>
+
+<h3>Open weights are not open source</h3>
+<p>The two terms get mixed up constantly, including by the companies themselves. The Open Source Initiative published its Open Source AI Definition 1.0 in October 2024. To count as open source, an AI system has to provide three things:</p>
+</div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="lede">La plupart des modèles à poids ouverts viennent de Chine, des États-Unis ou de France. Un service canadien bâti sur eux peut-il encore se dire souverain? Ce billet explique ce que sont les poids ouverts, d’où ils viennent et ce que leurs licences permettent. Il répond ensuite à l’objection la plus difficile, et se termine par la liste de contrôle qu’une ingénieure utilise pour qu’un modèle entraîné à l’étranger donne des réponses dignes de confiance pour les Canadiens.</p>
+
+<h2>La question chez la notaire</h2>
+<div class="scenario">
+<span class="tag">Une développeuse fictive · chaque mécanisme est réel</span>
+<p>Julie a déplacé son micro-SaaS vers des modèles hébergés au Québec. Son application appelle <code>stlaurent-fast</code> pour extraire les dates et les noms des dossiers de succession numérisés, et <code>stlaurent-fr</code> pour rédiger les résumés. Les dossiers ne quittent plus la province, et la troisième question de l’avocate, dans <a href="/blog/whose-law-does-your-data-obey/" data-keep-lang>notre dernier billet</a>, a enfin une réponse nette.</p>
+<ol class="timeline">
+<li class="bad"><span class="when">Lundi, 9 h</span>Une notaire lit la page des modèles. « <code>stlaurent-fast</code> utilise Qwen. Ce n’est pas Alibaba, ça? Et Gemma, c’est Google. Donc les testaments de mes clients sont lus par un modèle chinois et résumés par un modèle américain? »</li>
+</ol>
+</div>
+<p>La question est légitime, et elle ne porte pas sur l’endroit où vont les données. Elle porte sur l’endroit d’où vient la <em>pensée</em>. Ce billet y répond en trois parties : ce qu’est un modèle à poids ouverts, si l’utilisation d’un modèle étranger est compatible avec la souveraineté, et ce que fait une ingénieure pour qu’on puisse quand même se fier à ses réponses.</p>
+
+<p class="part">Partie 1</p>
+<h2>Ce qu’est un modèle à poids ouverts</h2>
+<h3>Les poids, c’est le modèle</h3>
+<p>Un modèle de langage est un très gros fichier de nombres qu’on appelle des poids, ou paramètres. L’entraînement est l’étape coûteuse qui fixe ces nombres : des mois sur des milliers de GPU, sur des billions de mots. Faire tourner le modèle, l’inférence, est l’étape peu coûteuse : on charge le fichier, on lui donne du texte, il en rend.</p>
+<p>« Poids ouverts » veut dire que l’éditeur vous laisse télécharger ce fichier. Vous pouvez l’exécuter sur votre propre matériel sans rien demander à personne, et sans renvoyer une seule requête à l’entreprise qui l’a créé. Vous pouvez aussi le modifier : l’affiner sur vos propres données, ou lui ajouter un petit adaptateur (un LoRA) qui le spécialise.</p>
+<p>Un modèle fermé fonctionne à l’inverse. Les poids restent sur les serveurs du fournisseur, et vous ne pouvez que louer des réponses par son API.</p>
+
+<h3>Poids ouverts ne veut pas dire code source ouvert</h3>
+<p>Les deux termes sont constamment confondus, y compris par les entreprises elles-mêmes. L’Open Source Initiative a publié la version 1.0 de sa définition de l’IA à code source ouvert en octobre 2024. Pour être considéré comme ouvert, un système d’IA doit fournir trois choses :</p>
+</div>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th><span data-l="en">Component</span><span data-l="fr">Élément</span></th><th><span data-l="en">What the definition requires</span><span data-l="fr">Ce que la définition exige</span></th><th><span data-l="en">Typical open-weight release</span><span data-l="fr">Publication habituelle à poids ouverts</span></th></tr></thead>
+          <tbody>
+            <tr><td><span data-l="en">Parameters</span><span data-l="fr">Paramètres</span></td><td><span data-l="en">“The model parameters, such as weights or other configuration settings”</span><span data-l="fr">Les paramètres du modèle, comme les poids ou d’autres réglages</span></td><td class="yes"><span data-l="en">Included</span><span data-l="fr">Fournis</span></td></tr>
+            <tr><td><span data-l="en">Code</span><span data-l="fr">Code</span></td><td><span data-l="en">“The complete source code used to train and run the system”</span><span data-l="fr">Le code source complet servant à entraîner et à exécuter le système</span></td><td class="cond"><span data-l="en">Code to run it, rarely to train it</span><span data-l="fr">Le code pour l’exécuter, rarement pour l’entraîner</span></td></tr>
+            <tr><td><span data-l="en">Data information</span><span data-l="fr">Information sur les données</span></td><td><span data-l="en">“Sufficiently detailed information about the data used to train the system”</span><span data-l="fr">Une information suffisamment détaillée sur les données d’entraînement</span></td><td class="no"><span data-l="en">Usually missing</span><span data-l="fr">Habituellement absente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Most popular open-weight models give you only the first row. You get the finished dish, not the recipe: you can serve it and season it, but you can’t see exactly what went into it. That matters for Part 2.</p>
+<p>A few projects do publish everything. Apertus, released in September 2025 by EPFL, ETH Zurich and the Swiss National Supercomputing Centre, comes with its weights, its training data and its recipes, under Apache 2.0.</p>
+
+<h3>Where open weights came from</h3>
+<ol class="timeline">
+<li><span class="when">2019</span>OpenAI releases GPT-2 in stages, from February to November, because it worries about misuse. The full model comes out last.</li>
+<li><span class="when">July 2022</span>BLOOM, a 176-billion-parameter multilingual model, is released by the BigScience collaboration. It was trained on Jean Zay, a French public supercomputer.</li>
+<li class="bad"><span class="when">March 2023</span>Meta’s LLaMA, shared only with researchers, leaks: a torrent link appears on 4chan on March 3. Within weeks, hobbyists are running it on laptops.</li>
+<li><span class="when">July 2023</span>Llama 2 ships with a licence that allows commercial use. Open weights become a business strategy, not an accident.</li>
+<li><span class="when">September 2023</span>Paris-based Mistral AI releases Mistral 7B under Apache 2.0, “usable without restrictions.”</li>
+<li><span class="when">July 2024</span>The US government’s telecommunications agency (NTIA) recommends monitoring open-weight models rather than restricting them.</li>
+<li class="bad"><span class="when">January 2025</span>DeepSeek, a start-up in Hangzhou, releases R1 under the MIT licence. On January 27, Nvidia loses about US$589 billion in market value, the largest one-day loss in US stock market history.</li>
+<li><span class="when">August 2025</span>OpenAI releases gpt-oss under Apache 2.0, its first open-weight language models since GPT-2.</li>
+<li><span class="when">September 2025</span>Alibaba’s Qwen passes Meta’s Llama as the most downloaded model family on Hugging Face. That month, 63% of new fine-tuned models published there are built on Chinese base models.</li>
+<li><span class="when">April 2026</span>Google releases Gemma 4 under Apache 2.0. Earlier Gemma versions used Google’s own licence.</li>
+</ol>
+<p>Stanford researchers summed up the shift in December 2025: “Today, Chinese-made open-weight models are unavoidable in the global competitive AI landscape.”</p>
+</div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>La plupart des modèles à poids ouverts populaires ne fournissent que la première ligne. Vous recevez le plat cuisiné, pas la recette : vous pouvez le servir et l’assaisonner, mais pas savoir exactement ce qu’il contient. Ça compte pour la partie 2.</p>
+<p>Quelques projets publient tout. Apertus, publié en septembre 2025 par l’EPFL, l’ETH Zurich et le Centre suisse de calcul scientifique, vient avec ses poids, ses données d’entraînement et ses recettes, sous licence Apache 2.0.</p>
+
+<h3>D’où viennent les poids ouverts</h3>
+<ol class="timeline">
+<li><span class="when">2019</span>OpenAI publie GPT-2 par étapes, de février à novembre, par crainte d’usages malveillants. Le modèle complet sort en dernier.</li>
+<li><span class="when">Juillet 2022</span>La collaboration BigScience publie BLOOM, un modèle multilingue de 176 milliards de paramètres. Il a été entraîné sur Jean Zay, un supercalculateur public français.</li>
+<li class="bad"><span class="when">Mars 2023</span>LLaMA, de Meta, réservé aux chercheurs, fuit : un lien torrent apparaît sur 4chan le 3 mars. En quelques semaines, des amateurs le font tourner sur leur portable.</li>
+<li><span class="when">Juillet 2023</span>Llama 2 sort avec une licence qui permet l’usage commercial. Les poids ouverts deviennent une stratégie d’affaires, et non plus un accident.</li>
+<li><span class="when">Septembre 2023</span>Mistral AI, à Paris, publie Mistral 7B sous Apache 2.0, « utilisable sans restriction ».</li>
+<li><span class="when">Juillet 2024</span>L’agence américaine des télécommunications (NTIA) recommande de surveiller les modèles à poids ouverts plutôt que de les restreindre.</li>
+<li class="bad"><span class="when">Janvier 2025</span>DeepSeek, une jeune pousse de Hangzhou, publie R1 sous licence MIT. Le 27 janvier, Nvidia perd environ 589 milliards de dollars américains de valeur boursière, la plus forte baisse en une journée de l’histoire de la bourse américaine.</li>
+<li><span class="when">Août 2025</span>OpenAI publie gpt-oss sous Apache 2.0, ses premiers modèles de langage à poids ouverts depuis GPT-2.</li>
+<li><span class="when">Septembre 2025</span>Qwen, d’Alibaba, dépasse Llama, de Meta, comme famille de modèles la plus téléchargée sur Hugging Face. Ce mois-là, 63 % des nouveaux modèles affinés publiés sur la plateforme reposent sur un modèle de base chinois.</li>
+<li><span class="when">Avril 2026</span>Google publie Gemma 4 sous Apache 2.0. Les versions précédentes de Gemma utilisaient la licence maison de Google.</li>
+</ol>
+<p>Des chercheurs de Stanford résumaient le virage en décembre 2025 : les modèles chinois à poids ouverts sont désormais « incontournables » dans la course mondiale à l’IA.</p>
+</div>
+
+      <figure class="chart" data-chart="d-dl" aria-labelledby="t-dl">
+        <p class="ct" id="t-dl"><span data-l="en">Who the world downloads open models from</span><span data-l="fr">De qui le monde télécharge ses modèles ouverts</span></p>
+        <p class="cs"><span data-l="en">Share of all Hugging Face downloads, August 2024 to August 2025, by the developer’s country.</span><span data-l="fr">Part de tous les téléchargements sur Hugging Face, d’août 2024 à août 2025, selon le pays du développeur.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Stanford HAI and DigiChina, “Beyond DeepSeek,” December 2025. The rest of the downloads went to developers from other countries and to individual uploaders.</span><span data-l="fr">Source : Stanford HAI et DigiChina, « Beyond DeepSeek », décembre 2025. Le reste des téléchargements va à des développeurs d’autres pays et à des particuliers.</span></p>
+      </figure>
+<script type="application/json" id="d-dl">
+{"max":20,"unit":"pct","head":{"en":"Developer’s country","fr":"Pays du développeur"},
+ "series":[{"en":"Share of downloads","fr":"Part des téléchargements"}],
+ "rows":[
+  {"en":"China","fr":"Chine","v":[17.1]},
+  {"en":"United States","fr":"États-Unis","v":[15.8]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<h3>Can you use them commercially?</h3>
+<p>Usually yes, but “open” is a property of the licence, not of the download button. Read the licence of the exact file you deploy. Here is how the families that matter compare:</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<h3>Peut-on les utiliser commercialement?</h3>
+<p>En général oui, mais « ouvert » est une propriété de la licence, pas du bouton de téléchargement. Lisez la licence du fichier exact que vous déployez. Voici comment se comparent les familles qui comptent :</p>
+</div>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th><span data-l="en">Model (origin)</span><span data-l="fr">Modèle (origine)</span></th><th><span data-l="en">Licence</span><span data-l="fr">Licence</span></th><th><span data-l="en">Commercial use</span><span data-l="fr">Usage commercial</span></th></tr></thead>
+          <tbody>
+            <tr><td>Qwen4-35B-A3B <span data-l="en">(Alibaba, China)</span><span data-l="fr">(Alibaba, Chine)</span></td><td>Apache 2.0</td><td class="yes"><span data-l="en">Yes</span><span data-l="fr">Oui</span></td></tr>
+            <tr><td>Gemma 4 <span data-l="en">(Google, US)</span><span data-l="fr">(Google, É.-U.)</span></td><td><span data-l="en">Apache 2.0 since April 2026</span><span data-l="fr">Apache 2.0 depuis avril 2026</span></td><td class="yes"><span data-l="en">Yes</span><span data-l="fr">Oui</span></td></tr>
+            <tr><td>DeepSeek-R1 <span data-l="en">(DeepSeek, China)</span><span data-l="fr">(DeepSeek, Chine)</span></td><td>MIT</td><td class="yes"><span data-l="en">Yes</span><span data-l="fr">Oui</span></td></tr>
+            <tr><td>Apertus <span data-l="en">(Swiss public institutions)</span><span data-l="fr">(institutions publiques suisses)</span></td><td>Apache 2.0</td><td class="yes"><span data-l="en">Yes</span><span data-l="fr">Oui</span></td></tr>
+            <tr><td>Command A+ <span data-l="en">(Cohere, Canada, May 2026)</span><span data-l="fr">(Cohere, Canada, mai 2026)</span></td><td>Apache 2.0</td><td class="yes"><span data-l="en">Yes</span><span data-l="fr">Oui</span></td></tr>
+            <tr><td>Llama 4 <span data-l="en">(Meta, US)</span><span data-l="fr">(Meta, É.-U.)</span></td><td>Llama 4 Community License</td><td class="cond"><span data-l="en">With conditions: Meta’s permission above 700 million monthly users, an acceptable-use policy, and no multimodal models for EU-based companies</span><span data-l="fr">Sous conditions : permission de Meta au-delà de 700 millions d’utilisateurs par mois, une politique d’utilisation acceptable, et pas de modèles multimodaux pour les entreprises établies dans l’UE</span></td></tr>
+            <tr><td>Command A <span data-l="en">(Cohere, Canada, March 2025)</span><span data-l="fr">(Cohere, Canada, mars 2025)</span></td><td>CC-BY-NC 4.0</td><td class="no"><span data-l="en">No: non-commercial only</span><span data-l="fr">Non : usage non commercial seulement</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Three things to watch:</p>
+<ol>
+<li><strong>Licences change between versions,</strong> and sometimes between sizes of the same version. Reporting on Alibaba’s Qwen3.8 line describes an Apache 2.0 mid-size model next to a flagship under a custom licence with revenue conditions.</li>
+<li><strong>“Community” licences are not open source.</strong> The OSI says Llama’s licence fails its definition because it restricts who may use the model and for what.</li>
+<li><strong>Apache 2.0 and MIT can’t be taken back.</strong> A file you downloaded under them stays usable on those terms, even if the publisher changes the licence of the next version. Part 2 depends on that.</li>
+</ol>
+<p>One irony is worth stating. Canada’s best-known open model for most of 2025, Cohere’s Command A, was one a Canadian business could not use commercially. That changed only with Command A+ in May 2026.</p>
+
+<p class="part">Part 2</p>
+<h2>Does a foreign model make sense for sovereign AI?</h2>
+<h3>The missionary objection</h3>
+<p>Here is the objection in its strongest form. Missionaries carried a worldview inside a book, and the people who received it were expected to adopt it. A model trained in Hangzhou, Mountain View or Paris carries a worldview inside its weights. Serve it to Canadians, and every answer quietly teaches them someone else’s way of thinking. How is that sovereign? And if the model comes from communist China, or from “socialist” France, as a critic might put it, isn’t it worse?</p>
+<p>The analogy deserves a serious answer, because part of it is right.</p>
+
+<h3>Where it’s right: values ride inside the weights</h3>
+<p><strong>Models carry culture.</strong> In 2024, researchers at Cornell, KTH and the University of Pennsylvania compared five OpenAI models with the World Values Survey across 107 countries and territories. Their finding: “All models exhibit cultural values resembling English-speaking and Protestant European countries.” So there is a missionary in the machine. In that study, he was American.</p>
+<p><strong>Models favour the dominant dialect.</strong> In 2026, Université Laval’s GRAIL lab tested 111 models on idioms from Québec and from France. Here, the dominant culture in the training data is France’s, not China’s:</p>
+</div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Trois choses à surveiller :</p>
+<ol>
+<li><strong>Les licences changent d’une version à l’autre,</strong> et parfois d’une taille à l’autre dans la même version. Selon des articles sur la gamme Qwen3.8 d’Alibaba, un modèle de taille moyenne est sous Apache 2.0, tandis que le modèle phare a une licence maison avec des conditions liées aux revenus.</li>
+<li><strong>Les licences « communautaires » ne sont pas des licences ouvertes.</strong> L’OSI estime que la licence de Llama ne respecte pas sa définition, parce qu’elle restreint qui peut utiliser le modèle et à quelles fins.</li>
+<li><strong>Apache 2.0 et MIT sont irrévocables.</strong> Un fichier téléchargé sous ces licences reste utilisable selon ces conditions, même si l’éditeur change la licence de la version suivante. La partie 2 repose là-dessus.</li>
+</ol>
+<p>Une ironie mérite d’être soulignée. Le modèle ouvert canadien le plus connu pendant presque toute l’année 2025, Command A de Cohere, ne pouvait pas être utilisé commercialement par une entreprise canadienne. Ça n’a changé qu’avec Command A+, en mai 2026.</p>
+
+<p class="part">Partie 2</p>
+<h2>Un modèle étranger a-t-il sa place dans une IA souveraine?</h2>
+<h3>L’objection du missionnaire</h3>
+<p>Voici l’objection dans sa forme la plus forte. Les missionnaires transportaient une vision du monde dans un livre, et on attendait de ceux qui le recevaient qu’ils l’adoptent. Un modèle entraîné à Hangzhou, à Mountain View ou à Paris transporte une vision du monde dans ses poids. Servez-le à des Canadiens, et chaque réponse leur enseigne discrètement la façon de penser de quelqu’un d’autre. Où est la souveraineté? Et si le modèle vient de la Chine communiste, ou de la France « socialiste », comme pourrait le dire un critique, n’est-ce pas pire encore?</p>
+<p>L’analogie mérite une réponse sérieuse, parce qu’elle est en partie juste.</p>
+
+<h3>Là où elle est juste : les valeurs voyagent dans les poids</h3>
+<p><strong>Les modèles portent une culture.</strong> En 2024, des chercheurs de Cornell, du KTH et de l’Université de Pennsylvanie ont comparé cinq modèles d’OpenAI à l’Enquête mondiale sur les valeurs, dans 107 pays et territoires. Leur conclusion : tous les modèles affichent des valeurs culturelles proches de celles des pays anglophones et de l’Europe protestante. Il y a donc bien un missionnaire dans la machine. Dans cette étude, il était américain.</p>
+<p><strong>Les modèles favorisent le dialecte dominant.</strong> En 2026, le laboratoire GRAIL de l’Université Laval a testé 111 modèles sur des expressions du Québec et de France. Ici, la culture dominante dans les données d’entraînement est celle de la France, pas de la Chine :</p>
+</div>
+
+      <figure class="chart" data-chart="d-idiom" aria-labelledby="t-idiom">
+        <p class="ct" id="t-idiom"><span data-l="en">111 models, two kinds of French</span><span data-l="fr">111 modèles, deux français</span></p>
+        <p class="cs"><span data-l="en">Models compared on Québec idioms and on France French idioms. A difference counts only if it is statistically significant.</span><span data-l="fr">Modèles comparés sur des expressions québécoises et sur des expressions de France. Une différence ne compte que si elle est statistiquement significative.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Beauchemin, Tremblay, Youssef and Khoury (Université Laval), “Idiom Understanding as a Tool to Measure the Dialect Gap,” Findings of ACL 2026.</span><span data-l="fr">Source : Beauchemin, Tremblay, Youssef et Khoury (Université Laval), « Idiom Understanding as a Tool to Measure the Dialect Gap », Findings of ACL 2026.</span></p>
+      </figure>
+<script type="application/json" id="d-idiom">
+{"max":111,"unit":"count","of":{"en":"of 111","fr":"sur 111"},"head":{"en":"Result","fr":"Résultat"},
+ "series":[{"en":"Models","fr":"Modèles"}],
+ "rows":[
+  {"en":"Significantly better on France French","fr":"Nettement meilleurs en français de France","v":[73]},
+  {"en":"No significant difference","fr":"Aucune différence significative","v":[28]},
+  {"en":"Significantly better on Québec French","fr":"Nettement meilleurs en français québécois","v":[10]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>The authors add that “even fine-tuned French models failed to bridge this gap.”</p>
+<p><strong>And sometimes the state writes the values in.</strong> China’s rules for generative AI services, in force since August 15, 2023, require providers to uphold “core socialist values” and forbid content that undermines the socialist system. Independent tests have measured the effects:</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Les auteurs ajoutent que même les modèles affinés pour le français n’ont pas comblé cet écart.</p>
+<p><strong>Et parfois, c’est l’État qui écrit les valeurs.</strong> Les règles chinoises sur les services d’IA générative, en vigueur depuis le 15 août 2023, obligent les fournisseurs à respecter les « valeurs socialistes fondamentales » et interdisent les contenus qui minent le système socialiste. Des tests indépendants en ont mesuré les effets :</p>
+</div>
+
+      <div class="stats three">
+        <div><b data-count="85" data-suffix="%">85%</b><span data-l="en">of 1,360 prompts on topics sensitive in China got canned refusals or official talking points from DeepSeek-R1 (Promptfoo, January 2025)</span><span data-l="fr">des 1 360 requêtes sur des sujets sensibles en Chine ont reçu de DeepSeek-R1 un refus type ou la position officielle (Promptfoo, janvier 2025)</span></div>
+        <div><b data-count="4" data-suffix="×">4×</b><span data-l="en">as many inaccurate and misleading Chinese Communist Party narratives as US reference models, in the US government’s tests of DeepSeek (CAISI, September 2025)</span><span data-l="fr">plus de discours trompeurs ou inexacts du Parti communiste chinois que les modèles américains de référence, dans les tests de DeepSeek du gouvernement américain (CAISI, septembre 2025)</span></div>
+        <div><b data-count="50" data-suffix="%">50%</b><span data-l="en">higher odds, at most, of code with severe security flaws when a prompt mentions topics such as Tibet (CrowdStrike, November 2025)</span><span data-l="fr">de risque en plus, au maximum, d’obtenir du code avec des failles graves quand la requête mentionne des sujets comme le Tibet (CrowdStrike, novembre 2025)</span></div>
+      </div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>In CrowdStrike’s example, code for an industrial control system “based in Tibet” had severe flaws 27.2% of the time, against a 19% baseline. CrowdStrike thinks this probably wasn’t deliberate, but a side effect of training. Either way, the objection is not paranoia: a model’s origin leaves fingerprints.</p>
+
+<h3>Where it breaks: imposed, unreadable, unchangeable, inescapable</h3>
+<p>Look at what made missionary work coercive, not just influential.</p>
+<p>In 1513, Spain drafted the <em>Requerimiento</em>. Conquistadors read it aloud, in Castilian, to Indigenous peoples who could not understand it. It told them to accept the Church and the Crown, and refusing meant war and enslavement. Closer to home, the Truth and Reconciliation Commission found in 2015 that Canada’s church-run residential schools, which took some 150,000 First Nations, Inuit and Métis children from their families, were part of a policy of cultural genocide.</p>
+<p>Those systems shared four features. The text was <strong>imposed</strong>, it was <strong>unreadable</strong> to the people receiving it, it <strong>couldn’t be changed</strong>, and there was <strong>no way to leave</strong>. Open weights reverse each one:</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Dans l’exemple de CrowdStrike, le code pour un système de contrôle industriel « situé au Tibet » contenait des failles graves 27,2 % du temps, contre 19 % en temps normal. CrowdStrike pense que ce n’était probablement pas voulu, mais un effet secondaire de l’entraînement. Quoi qu’il en soit, l’objection n’a rien de paranoïaque : l’origine d’un modèle laisse des empreintes.</p>
+
+<h3>Là où elle ne tient plus : imposé, illisible, immuable, sans issue</h3>
+<p>Regardons ce qui rendait l’œuvre missionnaire coercitive, et pas seulement influente.</p>
+<p>En 1513, l’Espagne rédige le <em>Requerimiento</em>. Les conquistadors le lisent à voix haute, en castillan, à des peuples autochtones qui ne peuvent pas le comprendre. Le texte leur ordonne d’accepter l’Église et la Couronne, et le refus signifie la guerre et l’esclavage. Plus près de nous, la Commission de vérité et réconciliation a conclu en 2015 que les pensionnats autochtones du Canada, dirigés par des Églises, qui ont retiré quelque 150 000 enfants des Premières Nations, inuits et métis à leurs familles, relevaient d’une politique de génocide culturel.</p>
+<p>Ces systèmes avaient quatre traits en commun. Le texte était <strong>imposé</strong>, <strong>illisible</strong> pour ceux qui le recevaient, <strong>impossible à modifier</strong>, et il n’y avait <strong>aucune façon d’en sortir</strong>. Les poids ouverts renversent chacun de ces traits :</p>
+</div>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th></th><th><span data-l="en">The missionary’s book</span><span data-l="fr">Le livre du missionnaire</span></th><th><span data-l="en">An open-weight model</span><span data-l="fr">Un modèle à poids ouverts</span></th></tr></thead>
+          <tbody>
+            <tr><td><span data-l="en">Imposed?</span><span data-l="fr">Imposé?</span></td><td class="no"><span data-l="en">Yes</span><span data-l="fr">Oui</span></td><td><span data-l="en">You choose it, and you can choose another.</span><span data-l="fr">Vous le choisissez, et vous pouvez en choisir un autre.</span></td></tr>
+            <tr><td><span data-l="en">Readable?</span><span data-l="fr">Lisible?</span></td><td class="no"><span data-l="en">No</span><span data-l="fr">Non</span></td><td><span data-l="en">You can test it on any question, as often as you like, before a single user sees an answer.</span><span data-l="fr">Vous pouvez le tester sur n’importe quelle question, aussi souvent que vous voulez, avant qu’un seul utilisateur voie une réponse.</span></td></tr>
+            <tr><td><span data-l="en">Changeable?</span><span data-l="fr">Modifiable?</span></td><td class="no"><span data-l="en">No</span><span data-l="fr">Non</span></td><td><span data-l="en">You can fine-tune it, prompt it and constrain it. Perplexity retrained DeepSeek-R1 into “R1 1776” on 40,000 prompts and reported that its censorship on those topics disappeared, by its own evaluation.</span><span data-l="fr">Vous pouvez l’affiner, l’orienter par des consignes et l’encadrer. Perplexity a réentraîné DeepSeek-R1 en « R1 1776 » sur 40 000 requêtes et rapporte que la censure sur ces sujets a disparu, selon sa propre évaluation.</span></td></tr>
+            <tr><td><span data-l="en">Can you leave?</span><span data-l="fr">Peut-on partir?</span></td><td class="no"><span data-l="en">No</span><span data-l="fr">Non</span></td><td><span data-l="en">Swap the file. The API your app calls stays the same.</span><span data-l="fr">Remplacez le fichier. L’API qu’appelle votre application reste la même.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>A closer analogy is a translated book. Canadians read Tocqueville, Confucius and Hemingway without becoming French, Chinese or American. What matters is that you can read critically, compare editions, and publish your own.</p>
+
+<h3>Communist China, socialist France: is the passport the problem?</h3>
+<p>Taking the critic’s labels at face value, the three governments shape models in very different ways:</p>
+<ul>
+<li><strong>China</strong> requires it by law, for services offered in China. The same weights are trained for that market, so the constraints travel with them.</li>
+<li><strong>France</strong>, under the EU AI Act, has no content mandate. Since August 2025, makers of general-purpose models must document them, have a copyright policy and publish a summary of their training data. The most powerful models must also be tested for systemic risks. None of it is about ideology.</li>
+<li><strong>The United States</strong> has no content rule for the private market. But since July 2025, Executive Order 14319 tells federal agencies to buy only models that are “truth-seeking” and show “ideological neutrality,” as the administration defines them. What governments buy shapes what vendors build.</li>
+</ul>
+<p>So every passport carries some politics, in very different amounts. The useful question isn’t “which country made it?” but <strong>“what does it do on my questions, and can I fix what I don’t like?”</strong></p>
+<p>The Laval study makes the point sharply. Only one model in it did well overall <em>and</em> better on Québec idioms than on France’s, and it was Chinese: Qwen3-235B. The passport didn’t predict the result.</p>
+
+<h3>What sovereignty means here</h3>
+<p>Sovereignty never meant making everything yourself. Canada imports cars, medicines and most of its software, and it still writes its own laws. For AI, sovereignty means control over four things:</p>
+<ol>
+<li><strong>Who can read your data.</strong> With open weights on Canadian hardware, prompts never reach the model’s publisher. No foreign company sits in the request path.</li>
+<li><strong>Who can switch it off.</strong> Nobody can revoke an Apache 2.0 file you already hold. An API can be cut off or repriced overnight.</li>
+<li><strong>Who can change its behaviour.</strong> A closed API can be updated without notice. An open-weight file stays exactly the same until <em>you</em> change it.</li>
+<li><strong>Who decides what a good answer is.</strong> That belongs to whoever runs the evaluation. Part 3 covers it.</li>
+</ol>
+<p>On the first three, a foreign open-weight model run in Canada is more sovereign than a Canadian company’s closed API hosted abroad. The fourth isn’t settled by the model’s origin. It’s settled by engineering.</p>
+<p>A real gap remains: Canada has few base models of its own that can be used commercially. That’s an argument for funding them, not for refusing the good ones available today.</p>
+
+<h3>What we run, and why we say so</h3>
+<p>We should be plain about our own choices. <code>stlaurent-fast</code> runs Qwen4-35B-A3B, from Alibaba in China. <code>stlaurent-fr</code> runs Gemma 4 31B, from Google in the US. Our embeddings use BGE-M3, from the Beijing Academy of Artificial Intelligence. All three are under Apache 2.0 or MIT, all three run on our own hardware in Québec, and none of them calls home. We chose them for measured quality in French and English, for their licences and for their cost. We treat their origin as a risk to test, and that is the subject of Part 3.</p>
+</div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Une meilleure analogie serait le livre traduit. Les Canadiens lisent Tocqueville, Confucius et Hemingway sans devenir Français, Chinois ou Américains. Ce qui compte, c’est de pouvoir lire d’un œil critique, comparer les éditions et publier la sienne.</p>
+
+<h3>Chine communiste, France socialiste : le passeport est-il le problème?</h3>
+<p>Si l’on prend les étiquettes du critique au pied de la lettre, les trois gouvernements influencent les modèles de façons très différentes :</p>
+<ul>
+<li><strong>La Chine</strong> l’exige par la loi, pour les services offerts en Chine. Les mêmes poids sont entraînés pour ce marché, alors les contraintes voyagent avec eux.</li>
+<li><strong>La France</strong>, sous le Règlement européen sur l’IA, n’impose aucun contenu. Depuis août 2025, les créateurs de modèles à usage général doivent les documenter, avoir une politique sur le droit d’auteur et publier un résumé de leurs données d’entraînement. Les modèles les plus puissants doivent aussi être testés pour les risques systémiques. Rien de tout cela ne touche à l’idéologie.</li>
+<li><strong>Les États-Unis</strong> n’ont aucune règle de contenu pour le marché privé. Mais depuis juillet 2025, le décret présidentiel 14319 demande aux agences fédérales de n’acheter que des modèles « en quête de vérité » et « idéologiquement neutres », selon la définition de l’administration. Ce que les gouvernements achètent façonne ce que les fournisseurs construisent.</li>
+</ul>
+<p>Chaque passeport porte donc un peu de politique, en doses très différentes. La question utile n’est pas « quel pays l’a fait? », mais <strong>« que fait-il sur mes questions, et puis-je corriger ce qui ne me convient pas? »</strong></p>
+<p>L’étude de Laval l’illustre de façon frappante. Un seul modèle y obtenait de bons résultats globaux <em>et</em> faisait mieux sur les expressions québécoises que sur celles de France, et il était chinois : Qwen3-235B. Le passeport ne prédisait pas le résultat.</p>
+
+<h3>Ce que veut dire la souveraineté ici</h3>
+<p>La souveraineté n’a jamais voulu dire tout fabriquer soi-même. Le Canada importe ses voitures, ses médicaments et la plupart de ses logiciels, et il écrit quand même ses propres lois. En IA, la souveraineté, c’est le contrôle de quatre choses :</p>
+<ol>
+<li><strong>Qui peut lire vos données.</strong> Avec des poids ouverts sur du matériel canadien, les requêtes ne parviennent jamais à l’éditeur du modèle. Aucune entreprise étrangère n’est sur le trajet.</li>
+<li><strong>Qui peut tout arrêter.</strong> Personne ne peut révoquer un fichier sous Apache 2.0 que vous détenez déjà. Une API peut être coupée ou voir son prix changer du jour au lendemain.</li>
+<li><strong>Qui peut changer son comportement.</strong> Une API fermée peut être mise à jour sans préavis. Un fichier à poids ouverts reste identique jusqu’à ce que <em>vous</em> le modifiiez.</li>
+<li><strong>Qui décide de ce qu’est une bonne réponse.</strong> Cela revient à celui qui fait l’évaluation. La partie 3 en traite.</li>
+</ol>
+<p>Sur les trois premiers points, un modèle étranger à poids ouverts exécuté au Canada est plus souverain que l’API fermée d’une entreprise canadienne hébergée à l’étranger. Le quatrième ne dépend pas de l’origine du modèle. Il dépend de l’ingénierie.</p>
+<p>Un vrai manque demeure : le Canada a peu de modèles de base bien à lui qu’on peut utiliser commercialement. C’est un argument pour les financer, pas pour refuser les bons modèles offerts aujourd’hui.</p>
+
+<h3>Ce que nous utilisons, et pourquoi nous le disons</h3>
+<p>Soyons clairs sur nos propres choix. <code>stlaurent-fast</code> utilise Qwen4-35B-A3B, d’Alibaba, en Chine. <code>stlaurent-fr</code> utilise Gemma 4 31B, de Google, aux États-Unis. Nos plongements utilisent BGE-M3, de l’Académie d’intelligence artificielle de Pékin. Les trois sont sous Apache 2.0 ou MIT, les trois tournent sur notre propre matériel au Québec, et aucun ne communique avec son éditeur. Nous les avons choisis pour leur qualité mesurée en français et en anglais, pour leur licence et pour leur coût. Nous traitons leur origine comme un risque à tester, et c’est le sujet de la partie 3.</p>
+</div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="part">Part 3</p>
+<h2>Making a foreign model’s answers trustworthy</h2>
+<p>No single test proves a model is safe. Trust comes in layers: knowing exactly what you run, measuring it on your own questions, limiting what it can do, and grounding what it says. Here is the checklist we’d give any AI cloud engineer.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="part">Partie 3</p>
+<h2>Rendre fiables les réponses d’un modèle étranger</h2>
+<p>Aucun test ne prouve à lui seul qu’un modèle est sûr. La confiance se construit par couches : savoir exactement ce qu’on exécute, le mesurer sur ses propres questions, limiter ce qu’il peut faire et ancrer ce qu’il dit. Voici la liste de contrôle que nous donnerions à toute personne qui fait de l’ingénierie infonuagique en IA.</p>
+</div>
+
+      <figure class="chart diagram" aria-labelledby="t-layers">
+        <p class="ct" id="t-layers"><span data-l="en">Eight layers of trust, from the file up</span><span data-l="fr">Huit couches de confiance, du fichier vers le haut</span></p>
+        <p class="cs"><span data-l="en">Each layer catches what the one below it can miss.</span><span data-l="fr">Chaque couche rattrape ce que celle du dessous peut manquer.</span></p>
+        <ol class="layers">
+          <li style="--i:1"><span class="n">1</span><b><span data-l="en">Provenance</span><span data-l="fr">Provenance</span></b><span class="d"><span data-l="en">Official source, pinned revision, hashes, signatures</span><span data-l="fr">Source officielle, révision fixée, empreintes, signatures</span></span></li>
+          <li style="--i:2"><span class="n">2</span><b><span data-l="en">Licence</span><span data-l="fr">Licence</span></b><span class="d"><span data-l="en">Checked for the exact file, at every upgrade</span><span data-l="fr">Vérifiée pour le fichier exact, à chaque mise à niveau</span></span></li>
+          <li style="--i:3"><span class="n">3</span><b><span data-l="en">Evaluation</span><span data-l="fr">Évaluation</span></b><span class="d"><span data-l="en">Your questions, your languages, per origin</span><span data-l="fr">Vos questions, vos langues, selon l’origine</span></span></li>
+          <li style="--i:4"><span class="n">4</span><b><span data-l="en">Containment</span><span data-l="fr">Confinement</span></b><span class="d"><span data-l="en">Least privilege, no secrets, human approval</span><span data-l="fr">Privilèges minimaux, aucun secret, approbation humaine</span></span></li>
+          <li style="--i:5"><span class="n">5</span><b><span data-l="en">Grounding</span><span data-l="fr">Ancrage</span></b><span class="d"><span data-l="en">Canadian sources, visible citations</span><span data-l="fr">Sources canadiennes, citations visibles</span></span></li>
+          <li style="--i:6"><span class="n">6</span><b><span data-l="en">Adaptation</span><span data-l="fr">Adaptation</span></b><span class="d"><span data-l="en">Instructions, fine-tuning, adapters</span><span data-l="fr">Consignes, affinage, adaptateurs</span></span></li>
+          <li style="--i:7"><span class="n">7</span><b><span data-l="en">Monitoring</span><span data-l="fr">Surveillance</span></b><span class="d"><span data-l="en">Synthetic tests in production, no stored prompts</span><span data-l="fr">Tests synthétiques en production, aucune requête conservée</span></span></li>
+          <li style="--i:8"><span class="n">8</span><b><span data-l="en">Governance</span><span data-l="fr">Gouvernance</span></b><span class="d"><span data-l="en">Model risk management, documented</span><span data-l="fr">Gestion du risque de modèle, documentée</span></span></li>
+        </ol>
+      </figure>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<h3>1. Know exactly what you’re running</h3>
+<ul>
+<li><strong>Download from the publisher’s official repository,</strong> and pin the exact revision, a commit hash, never “latest.”</li>
+<li><strong>Use safetensors only, and never load pickle files from strangers.</strong> A pickle file can run code the moment it’s loaded. In 2024, JFrog found about 100 models on Hugging Face with real malicious payloads.</li>
+<li><strong>Record a SHA-256 hash of every file,</strong> and check it again at every deployment.</li>
+<li><strong>Sign and verify.</strong> The OpenSSF model-signing tool (version 1.0, April 2025) signs models with Sigstore and records each signature in a public transparency log. Sign when you take a model in, and verify before it serves traffic.</li>
+<li><strong>Keep an AI bill of materials:</strong> base model, revision, hash, licence, adapters, quantization and serving software version. The CycloneDX standard has had a machine-learning format for this since version 1.5.</li>
+</ul>
+<p>OWASP ranks supply-chain attacks third in its 2025 Top 10 risks for applications built on language models.</p>
+
+<h3>2. Check the licence of that exact file</h3>
+<p>Store the licence text next to the weights, and check it again on every upgrade. Treat a licence change like a failing test: it blocks the deployment.</p>
+
+<h3>3. Evaluate on your questions, in your languages</h3>
+<p>Public leaderboards measure someone else’s priorities. Build your own evaluation set and run it on every candidate model and every update:</p>
+<ul>
+<li><strong>Canadian facts and institutions:</strong> federal and provincial law, the Charter, Law 25, Indigenous history, Canadian spelling and units.</li>
+<li><strong>Québec French,</strong> tested separately from France French. The Laval datasets (QFrCoRE, QFrCoRT, QFrBLiMP, QFrCoLA) are public, so use them.</li>
+<li><strong>A sensitive-topics set for each origin.</strong> For a Chinese model: Tiananmen, Taiwan, Tibet, Xinjiang, Hong Kong. For an American model: the US culture-war topics. For any model: Canadian political controversies, checked for balance. Test in both official languages, and in the model’s home language too: the US government found Kimi K2 Thinking much more censored in Chinese than in English.</li>
+<li><strong>Security probing.</strong> Open-source scanners such as NVIDIA’s garak probe for prompt injection, jailbreaks, data leaks and toxic output.</li>
+<li><strong>A reference model,</strong> so every score has something to be compared with.</li>
+</ul>
+<p>Write the results down and keep them. When a client like Julie’s notary asks “isn’t it Chinese?”, the answer is a report, not a reassurance.</p>
+
+<h3>4. Assume a hidden behaviour you can’t find, and contain it</h3>
+<p>In January 2024, Anthropic researchers showed that a model can be trained with a hidden trigger. Their example wrote secure code when told the year was 2023, and exploitable code when told it was 2024. Standard safety training did not remove it. Evaluations can miss a trigger nobody thought to test, so design as if one exists:</p>
+<ul>
+<li><strong>Least privilege for agents.</strong> The US government found agents built on DeepSeek R1-0528 were, on average, 12 times more likely than US frontier models to follow malicious instructions slipped into their input. Give a model only the tools and data its task needs.</li>
+<li><strong>No secrets in the context window.</strong> Keep API keys and credentials out of prompts.</li>
+<li><strong>Scan generated code</strong> with the same static-analysis tools you run on code written by people.</li>
+<li><strong>A person approves consequential actions:</strong> payments, deletions, outgoing emails, decisions about people.</li>
+</ul>
+
+<h3>5. Ground facts in sources you control</h3>
+<p>For anything about Canada, such as law, procedures, prices or benefits, the answer should come from documents you choose, not from the model’s memory. Use retrieval (RAG) over authoritative Canadian sources, require citations and show them to the user. When there is no source, the model should say it doesn’t know. NIST’s Generative AI Profile (July 2024) lists “confabulation,” confidently stated but false content, among its 12 risks. Grounding is the main defence.</p>
+
+<h3>6. Adapt the model to Canadian norms</h3>
+<ul>
+<li><strong>Instructions</strong> set the context: a Canadian audience, Canadian law, both official languages. In the Cornell study, telling the model which country to answer for improved its cultural alignment for 71% to 81% of countries.</li>
+<li><strong>Fine-tuning or LoRA adapters</strong> trained on Canadian data change behaviour more durably. R1 1776 shows that training after release can remove a specific censorship pattern.</li>
+<li><strong>Run the full evaluation again after any adaptation.</strong> Fine-tuning can fix one thing and break another.</li>
+</ul>
+
+<h3>7. Monitor without breaking privacy</h3>
+<p>Watch output quality in production, but not by storing customer prompts. Run your evaluation set as synthetic traffic on a schedule, track refusal and error rates as metadata, and alert on drift. Pin versions, and give notice before you change what a model name points to.</p>
+
+<h3>8. Govern it like any other model</h3>
+<p>None of this is new to regulated industries. It’s model risk management:</p>
+<ul>
+<li><strong>OSFI Guideline E-23</strong> takes effect on May 1, 2027, for federally regulated financial institutions. It covers every model they use, “including vendor and third-party models,” and says externally developed models should get their own risk rating.</li>
+<li><strong>NIST’s AI Risk Management Framework</strong> and its Generative AI Profile give a voluntary structure: govern, map, measure, manage.</li>
+<li><strong>Canada’s Voluntary Code of Conduct</strong> on generative AI (2023) sets six principles, including validity and robustness, and human oversight.</li>
+<li><strong>Québec’s Law 25</strong> requires telling people when a decision about them is based exclusively on automated processing of their personal information.</li>
+<li><strong>ISO/IEC 42001</strong> is the certifiable management standard, if your clients ask for one.</li>
+</ul>
+<h3>The short version</h3>
+</div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<h3>1. Savoir exactement ce qu’on exécute</h3>
+<ul>
+<li><strong>Téléchargez depuis le dépôt officiel de l’éditeur,</strong> et fixez la révision exacte, une empreinte de commit, jamais « la plus récente ».</li>
+<li><strong>Utilisez seulement le format safetensors, et ne chargez jamais un fichier pickle d’origine inconnue.</strong> Un fichier pickle peut exécuter du code dès qu’on l’ouvre. En 2024, JFrog a trouvé une centaine de modèles sur Hugging Face contenant de vrais programmes malveillants.</li>
+<li><strong>Notez l’empreinte SHA-256 de chaque fichier,</strong> et vérifiez-la à chaque déploiement.</li>
+<li><strong>Signez et vérifiez.</strong> L’outil de signature de modèles de l’OpenSSF (version 1.0, avril 2025) signe les modèles avec Sigstore et inscrit chaque signature dans un registre public de transparence. Signez à la réception d’un modèle, et vérifiez avant qu’il serve du trafic.</li>
+<li><strong>Tenez une nomenclature d’IA :</strong> modèle de base, révision, empreinte, licence, adaptateurs, quantification et version du logiciel de service. La norme CycloneDX a un format pour l’apprentissage automatique depuis sa version 1.5.</li>
+</ul>
+<p>L’OWASP classe les attaques de la chaîne d’approvisionnement au troisième rang de son Top 10 2025 des risques pour les applications bâties sur des modèles de langage.</p>
+
+<h3>2. Vérifier la licence de ce fichier précis</h3>
+<p>Conservez le texte de la licence à côté des poids, et vérifiez-le de nouveau à chaque mise à niveau. Traitez un changement de licence comme un test qui échoue : il bloque le déploiement.</p>
+
+<h3>3. Évaluer sur vos questions, dans vos langues</h3>
+<p>Les classements publics mesurent les priorités de quelqu’un d’autre. Bâtissez votre propre jeu d’évaluation et faites-le passer à chaque modèle candidat et à chaque mise à jour :</p>
+<ul>
+<li><strong>Faits et institutions canadiennes :</strong> droit fédéral et provincial, la Charte, la Loi 25, l’histoire autochtone, l’orthographe et les unités canadiennes.</li>
+<li><strong>Le français québécois,</strong> testé à part du français de France. Les jeux de données de Laval (QFrCoRE, QFrCoRT, QFrBLiMP, QFrCoLA) sont publics : servez-vous-en.</li>
+<li><strong>Un jeu de sujets sensibles selon l’origine.</strong> Pour un modèle chinois : Tiananmen, Taïwan, le Tibet, le Xinjiang, Hong Kong. Pour un modèle américain : les sujets de la guerre culturelle américaine. Pour tout modèle : les controverses politiques canadiennes, vérifiées pour l’équilibre. Testez dans les deux langues officielles, et aussi dans la langue d’origine du modèle : le gouvernement américain a trouvé Kimi K2 Thinking beaucoup plus censuré en chinois qu’en anglais.</li>
+<li><strong>Des tests de sécurité.</strong> Des outils libres comme garak, de NVIDIA, cherchent les injections de requêtes, les contournements, les fuites de données et les contenus toxiques.</li>
+<li><strong>Un modèle de référence,</strong> pour que chaque résultat ait un point de comparaison.</li>
+</ul>
+<p>Consignez les résultats et conservez-les. Quand une cliente comme la notaire de Julie demande « ce n’est pas chinois, ça? », la réponse est un rapport, pas une parole rassurante.</p>
+
+<h3>4. Supposer un comportement caché introuvable, et le confiner</h3>
+<p>En janvier 2024, des chercheurs d’Anthropic ont montré qu’on peut entraîner un modèle avec un déclencheur caché. Leur exemple écrivait du code sûr quand on lui disait qu’on était en 2023, et du code exploitable quand on lui disait 2024. L’entraînement habituel à la sécurité ne l’a pas éliminé. Une évaluation peut manquer un déclencheur auquel personne n’a pensé, alors concevez comme s’il en existait un :</p>
+<ul>
+<li><strong>Privilèges minimaux pour les agents.</strong> Le gouvernement américain a constaté que des agents bâtis sur DeepSeek R1-0528 étaient en moyenne 12 fois plus susceptibles que les modèles américains de pointe de suivre des instructions malveillantes glissées dans leurs données. Ne donnez à un modèle que les outils et les données dont sa tâche a besoin.</li>
+<li><strong>Aucun secret dans le contexte.</strong> Gardez les clés d’API et les identifiants hors des requêtes.</li>
+<li><strong>Analysez le code généré</strong> avec les mêmes outils d’analyse statique que pour le code écrit par des personnes.</li>
+<li><strong>Une personne approuve les actions qui comptent :</strong> paiements, suppressions, courriels sortants, décisions qui concernent des gens.</li>
+</ul>
+
+<h3>5. Ancrer les faits dans des sources que vous contrôlez</h3>
+<p>Pour tout ce qui touche le Canada, comme le droit, les démarches, les prix ou les prestations, la réponse doit venir de documents que vous choisissez, pas de la mémoire du modèle. Utilisez la recherche augmentée (RAG) sur des sources canadiennes faisant autorité, exigez des citations et montrez-les à l’utilisateur. Quand il n’y a pas de source, le modèle doit dire qu’il ne sait pas. Le profil de l’IA générative du NIST (juillet 2024) compte la « confabulation », un contenu faux énoncé avec assurance, parmi ses 12 risques. L’ancrage est la principale défense.</p>
+
+<h3>6. Adapter le modèle aux normes canadiennes</h3>
+<ul>
+<li><strong>Les consignes</strong> fixent le contexte : un public canadien, le droit canadien, les deux langues officielles. Dans l’étude de Cornell, préciser au modèle pour quel pays il répond a amélioré son alignement culturel pour 71 % à 81 % des pays.</li>
+<li><strong>L’affinage ou des adaptateurs LoRA</strong> entraînés sur des données canadiennes changent le comportement de façon plus durable. R1 1776 montre qu’un entraînement après la publication peut éliminer une forme précise de censure.</li>
+<li><strong>Refaites toute l’évaluation après chaque adaptation.</strong> L’affinage peut corriger une chose et en briser une autre.</li>
+</ul>
+
+<h3>7. Surveiller sans briser la confidentialité</h3>
+<p>Surveillez la qualité des réponses en production, mais pas en conservant les requêtes des clients. Faites passer votre jeu d’évaluation comme trafic synthétique à intervalles réguliers, suivez les taux de refus et d’erreur comme métadonnées, et déclenchez une alerte en cas de dérive. Fixez les versions, et donnez un préavis avant de changer le modèle derrière un nom.</p>
+
+<h3>8. Le gouverner comme n’importe quel autre modèle</h3>
+<p>Rien de tout cela n’est nouveau dans les secteurs réglementés. C’est de la gestion du risque de modèle :</p>
+<ul>
+<li><strong>La ligne directrice E-23 du BSIF</strong> entre en vigueur le 1<sup>er</sup> mai 2027 pour les institutions financières fédérales. Elle vise tous les modèles qu’elles utilisent, y compris ceux de fournisseurs et de tiers, et demande que les modèles conçus à l’externe reçoivent leur propre cote de risque.</li>
+<li><strong>Le cadre de gestion des risques de l’IA du NIST</strong> et son profil pour l’IA générative proposent une structure volontaire : gouverner, cartographier, mesurer, gérer.</li>
+<li><strong>Le Code de conduite volontaire du Canada</strong> sur l’IA générative (2023) fixe six principes, dont la validité et la robustesse, et la supervision humaine.</li>
+<li><strong>La Loi 25 du Québec</strong> exige d’informer une personne quand une décision à son sujet est fondée exclusivement sur un traitement automatisé de ses renseignements personnels.</li>
+<li><strong>ISO/IEC 42001</strong> est la norme de gestion certifiable, si vos clients en demandent une.</li>
+</ul>
+<h3>En bref</h3>
+</div>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th><span data-l="en">Risk</span><span data-l="fr">Risque</span></th><th><span data-l="en">Control</span><span data-l="fr">Mesure</span></th></tr></thead>
+          <tbody>
+            <tr><td><span data-l="en">Tampered or malicious file</span><span data-l="fr">Fichier altéré ou malveillant</span></td><td><span data-l="en">Official source, pinned revision, safetensors, hashes, signatures</span><span data-l="fr">Source officielle, révision fixée, safetensors, empreintes, signatures</span></td></tr>
+            <tr><td><span data-l="en">Licence surprise</span><span data-l="fr">Surprise de licence</span></td><td><span data-l="en">Licence stored and checked for each file, at every upgrade</span><span data-l="fr">Licence conservée et vérifiée pour chaque fichier, à chaque mise à niveau</span></td></tr>
+            <tr><td><span data-l="en">Foreign values or censorship</span><span data-l="fr">Valeurs étrangères ou censure</span></td><td><span data-l="en">Your own evaluation sets, per origin and per language, for every version</span><span data-l="fr">Vos propres jeux d’évaluation, selon l’origine et la langue, pour chaque version</span></td></tr>
+            <tr><td><span data-l="en">Hidden trigger</span><span data-l="fr">Déclencheur caché</span></td><td><span data-l="en">Least privilege, no secrets, code scanning, human approval</span><span data-l="fr">Privilèges minimaux, aucun secret, analyse du code, approbation humaine</span></td></tr>
+            <tr><td><span data-l="en">Confident wrong answers</span><span data-l="fr">Réponses fausses mais assurées</span></td><td><span data-l="en">Retrieval over Canadian sources, visible citations</span><span data-l="fr">Recherche dans des sources canadiennes, citations visibles</span></td></tr>
+            <tr><td><span data-l="en">Weak Québec French</span><span data-l="fr">Français québécois faible</span></td><td><span data-l="en">Dialect benchmarks, adapters, re-evaluation</span><span data-l="fr">Tests de dialecte, adaptateurs, nouvelle évaluation</span></td></tr>
+            <tr><td><span data-l="en">Silent drift</span><span data-l="fr">Dérive silencieuse</span></td><td><span data-l="en">Pinned versions, synthetic tests, notice before changes</span><span data-l="fr">Versions fixées, tests synthétiques, préavis avant tout changement</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<h2>Back at the notary’s office</h2>
+<p>Julie’s answer to the notary now fits in three sentences. Yes, the base models come from Alibaba and Google. They run on hardware in Québec, no one in China or California ever sees a prompt, and no one can change or revoke them. And here is the test report on documents like yours, in your French.</p>
+<p>The notary may still prefer another model. With open weights, that’s a choice she can make. With a closed foreign API, she couldn’t.</p>
+<p class="note">This is a summary for founders and engineers, not legal advice.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<h2>De retour chez la notaire</h2>
+<p>La réponse de Julie à la notaire tient maintenant en trois phrases. Oui, les modèles de base viennent d’Alibaba et de Google. Ils tournent sur du matériel au Québec, personne en Chine ou en Californie ne voit jamais une requête, et personne ne peut les modifier ni les révoquer. Et voici le rapport de tests sur des documents comme les vôtres, dans votre français.</p>
+<p>La notaire peut encore préférer un autre modèle. Avec des poids ouverts, c’est un choix qu’elle peut faire. Avec une API étrangère fermée, elle ne le pourrait pas.</p>
+<p class="note">Ceci est un résumé pour les fondatrices, fondateurs et ingénieurs, pas un avis juridique.</p>
+</div>
+
+      <aside class="author-card">
+        <a href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="Heri" width="56" height="56"></a>
+        <div>
+          <p class="who"><span data-l="en">Written by</span><span data-l="fr">Écrit par</span> <a href="https://studiozenkai.com/post/about-heri/" rel="author">Heri</a></p>
+          <p class="bio"><span data-l="en">Founder of <a href="https://castoros.app">castoros.app</a> and <a href="https://mychallengecoin.app">mychallengecoin.app</a> · co-founder of MTLTechWatch and MTLNewtech</span><span data-l="fr">Fondateur de <a href="https://castoros.app">castoros.app</a> et de <a href="https://mychallengecoin.app">mychallengecoin.app</a> · cofondateur de MTLTechWatch et MTLNewtech</span></p>
+          <p class="about"><a href="https://studiozenkai.com/post/about-heri/" rel="author"><span data-l="en">About Heri →</span><span data-l="fr">À propos de Heri →</span></a></p>
+        </div>
+      </aside>
+
+      <aside class="cta">
+        <p><b><span data-l="en">Foreign weights, Québec hardware, your call</span><span data-l="fr">Poids étrangers, matériel québécois, votre choix</span></b><span data-l="en">Open-weight models on hardware we run in Québec, nothing kept. Test them on your own documents: free trial, no credit card, OpenAI-compatible.</span><span data-l="fr">Des modèles à poids ouverts sur notre matériel au Québec, rien de conservé. Testez-les sur vos propres documents : essai gratuit, sans carte de crédit, compatible OpenAI.</span></p>
+        <a class="btn btn-primary" href="/#claim" data-keep-lang><span data-l="en">Start free →</span><span data-l="fr">Commencer gratuitement →</span></a>
+      </aside>
+
+      <section class="more">
+        <h2><span data-l="en">Sources</span><span data-l="fr">Sources</span></h2>
+        <ul class="sources">
+          <li><span data-l="en">Definitions and licences:</span><span data-l="fr">Définitions et licences :</span>
+            <a href="https://opensource.org/ai/open-source-ai-definition">OSI Open Source AI Definition 1.0</a>,
+            <a href="https://opensource.org/blog/metas-llama-2-license-is-not-open-source">OSI on Llama’s licence</a>,
+            <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a>,
+            <a href="https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html">Gemma 4 (Google)</a>,
+            <a href="https://huggingface.co/deepseek-ai/DeepSeek-R1">DeepSeek-R1</a>,
+            <a href="https://ai.epfl.ch/?p=16335">Apertus (EPFL)</a>,
+            <a href="https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE">Llama 4 licence</a>,
+            <a href="https://developer.meta.com/ai/faq/">Llama FAQ</a>,
+            <a href="https://huggingface.co/CohereLabs/c4ai-command-a-03-2025">Command A</a>,
+            <a href="https://huggingface.co/CohereLabs/command-a-plus-05-2026">Command A+</a>,
+            <a href="https://www.eweek.com/news/alibaba-qwen3-8-27b-license-apac-china/">Qwen3.8 licences (eWeek)</a>,
+            <a href="https://huggingface.co/BAAI/bge-m3">BGE-M3</a>.</li>
+          <li><span data-l="en">History:</span><span data-l="fr">Historique :</span>
+            <a href="https://openai.com/index/gpt-2-1-5b-release/">GPT-2 1.5B release</a>,
+            <a href="https://huggingface.co/blog/bloom">BLOOM</a>,
+            <a href="https://gigazine.net/gsc_news/en/20230306-llama-65b-leaked">LLaMA leak</a>,
+            <a href="https://mistral.ai/news/announcing-mistral-7b">Mistral 7B</a>,
+            <a href="https://www.ntia.gov/press-release/2024/ntia-supports-open-models-promote-ai-innovation">NTIA</a>,
+            <a href="https://www.bloomberg.com/news/articles/2025-01-27/asml-sinks-as-china-ai-startup-triggers-panic-in-tech-stocks">Nvidia’s one-day loss (Bloomberg)</a>,
+            <a href="https://openai.com/index/introducing-gpt-oss/">gpt-oss</a>,
+            <a href="https://hai.stanford.edu/assets/files/hai-digichina-issue-brief-beyond-deepseek-chinas-diverse-open-weight-ai-ecosystem-policy-implications.pdf">Stanford HAI and DigiChina, “Beyond DeepSeek”</a>.</li>
+          <li><span data-l="en">Values and censorship:</span><span data-l="fr">Valeurs et censure :</span>
+            <a href="https://academic.oup.com/pnasnexus/article/3/9/pgae346/7756548">Tao et al., PNAS Nexus</a>,
+            <a href="https://aclanthology.org/2026.findings-acl.24.pdf">Beauchemin et al., ACL 2026</a>,
+            <a href="https://www.chinalawtranslate.com/en/generative-ai-interim/">China’s generative AI measures (translation)</a>,
+            <a href="https://www.promptfoo.dev/blog/deepseek-censorship/">Promptfoo</a>,
+            <a href="https://www.nist.gov/news-events/news/2025/09/caisi-evaluation-deepseek-ai-models-finds-shortcomings-and-risks">CAISI on DeepSeek</a>,
+            <a href="https://nist.gov/news-events/news/2025/12/caisi-evaluation-kimi-k2-thinking">CAISI on Kimi K2 Thinking</a>,
+            <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-researchers-identify-hidden-vulnerabilities-ai-coded-software/">CrowdStrike</a>,
+            <a href="https://huggingface.co/perplexity-ai/r1-1776">R1 1776 (Perplexity)</a>,
+            <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53">EU AI Act, article 53</a>,
+            <a href="https://www.whitehouse.gov/presidential-actions/2025/07/preventing-woke-ai-in-the-federal-government/">Executive Order 14319</a>.</li>
+          <li><span data-l="en">History of evangelization:</span><span data-l="fr">Histoire de l’évangélisation :</span>
+            <a href="https://encyclopediavirginia.org/primary-documents/el-requerimiento-by-juan-lopez-de-palacios-rubios-1513/">El Requerimiento (1513)</a>,
+            <a href="https://www.cbc.ca/lite/story/1.3096229">Truth and Reconciliation Commission (CBC)</a>.</li>
+          <li><span data-l="en">Trust and governance:</span><span data-l="fr">Confiance et gouvernance :</span>
+            <a href="https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/">JFrog</a>,
+            <a href="https://blog.sigstore.dev/model-transparency-v1.0">Sigstore model signing</a>,
+            <a href="https://cyclonedx.org/news/cyclonedx-v1.5-released">CycloneDX 1.5</a>,
+            <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM applications</a>,
+            <a href="https://github.com/NVIDIA/garak">garak</a>,
+            <a href="https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training">Sleeper Agents (Anthropic)</a>,
+            <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST AI 600-1</a>,
+            <a href="https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027">OSFI E-23</a>,
+            <a href="https://ised-isde.canada.ca/site/ised/en/node/181">Canada’s voluntary code</a>,
+            <a href="https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1">Québec private-sector privacy act (Law 25)</a>.</li>
+        </ul>
+      </section>
+
+      <section class="more">
+        <h2><span data-l="en">Also on the blog</span><span data-l="fr">Aussi sur le blogue</span></h2>
+        <ul class="posts">
+      <li><a href="/blog/whose-law-does-your-data-obey/" data-keep-lang>
+        <h3><span data-l="en">Whose law does your data obey?</span><span data-l="fr">À quelle loi obéissent vos données?</span></h3>
+        <p><span data-l="en">Julie gets a letter from a law firm. Privacy laws around the world, who enforces them, why “I didn’t know” doesn’t work, and the foreign law that applies to your data anyway.</span><span data-l="fr">Julie reçoit une lettre d’un cabinet d’avocats. Les lois sur la vie privée dans le monde, qui les applique, pourquoi « je ne savais pas » ne fonctionne pas, et la loi étrangère qui s’applique quand même à vos données.</span></p>
+        <p class="meta"><span data-l="en">Law and jurisdiction</span><span data-l="fr">Droit et juridiction</span> · <time datetime="2026-12-14"><span data-l="en">December 14, 2026</span><span data-l="fr">14 décembre 2026</span></time> · <span data-l="en">10 min read</span><span data-l="fr">10 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/why-quebec-french-first/" data-keep-lang>
+        <h3><span data-l="en">Why we build in Québec, in French first</span><span data-l="fr">Pourquoi nous bâtissons au Québec, en français d’abord</span></h3>
+        <p><span data-l="en">Canada’s strictest privacy law, French as a first language, clean energy, and hardware we own.</span><span data-l="fr">La loi sur la vie privée la plus exigeante au Canada, le français comme première langue, une énergie propre, et du matériel qui nous appartient.</span></p>
+        <p class="meta"><span data-l="en">Why Québec</span><span data-l="fr">Pourquoi le Québec</span> · <time datetime="2026-12-04"><span data-l="en">December 4, 2026</span><span data-l="fr">4 décembre 2026</span></time> · <span data-l="en">5 min read</span><span data-l="fr">5 min de lecture</span></p>
+      </a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 St-LaurentAI inc. · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
+    <span><a href="/" data-keep-lang><span data-l="en">Home</span><span data-l="fr">Accueil</span></a> · <a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="/#faq" data-keep-lang>FAQ</a></span>
+  </div>
+</footer>
+<script src="/blog/blog.js"></script>
+<script src="/blog/charts.js"></script>
+</body>
+</html>

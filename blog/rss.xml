@@ -1,17 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
   <title>StLaurentAI blog</title>
   <link>https://stlaurentai.ca/blog/</link>
   <atom:link href="https://stlaurentai.ca/blog/rss.xml" rel="self" type="application/rss+xml"/>
   <description>How we think about AI in Canada: how we handle your data, why we build in Québec, and who the service is for.</description>
   <language>en-ca</language>
-  <lastBuildDate>Mon, 14 Dec 2026 12:00:00 -0500</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <item>
+    <title>A model with a foreign passport: open weights and sovereign AI</title>
+    <link>https://stlaurentai.ca/blog/open-weights-sovereign-ai/</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/open-weights-sovereign-ai/</guid>
+    <pubDate>Thu, 17 Dec 2026 10:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
+    <category>Models and sovereignty</category>
+    <description>Most open-weight models come from China, the United States or France. What open weights are, what their licences allow, whether a foreign model can serve a sovereign Canada, and how engineers make its answers trustworthy.</description>
+  </item>
   <item>
     <title>Whose law does your data obey?</title>
     <link>https://stlaurentai.ca/blog/whose-law-does-your-data-obey/</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/whose-law-does-your-data-obey/</guid>
     <pubDate>Mon, 14 Dec 2026 12:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
     <category>Law and jurisdiction</category>
     <description>Julie gets a letter from a law firm. Privacy laws around the world, who enforces them, why “I didn’t know” doesn’t work, and the foreign law that applies to your data anyway.</description>
   </item>
@@ -20,6 +30,7 @@
     <link>https://stlaurentai.ca/blog/why-sovereign-ai/</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/why-sovereign-ai/</guid>
     <pubDate>Sun, 13 Dec 2026 11:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
     <category>Why sovereign AI</category>
     <description>A clinic and a solo developer, and the day their AI provider became their problem. Then the reasons for sovereign AI, counted.</description>
   </item>
@@ -28,6 +39,7 @@
     <link>https://stlaurentai.ca/blog/what-happens-to-your-prompt/</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/what-happens-to-your-prompt/</guid>
     <pubDate>Fri, 04 Dec 2026 10:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
     <category>Security</category>
     <description>The whole path a request takes, what protects it at each step, and what is left behind when the answer is sent.</description>
   </item>
@@ -36,6 +48,7 @@
     <link>https://stlaurentai.ca/blog/why-quebec-french-first/</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/why-quebec-french-first/</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
     <category>Why Québec</category>
     <description>Canada’s strictest privacy law, French as a first language, clean energy, and hardware we own.</description>
   </item>
@@ -44,6 +57,7 @@
     <link>https://stlaurentai.ca/blog/who-its-for/</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/who-its-for/</guid>
     <pubDate>Fri, 04 Dec 2026 08:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
     <category>How we think</category>
     <description>Indie builders, small businesses with sensitive data, teams that outgrow shared plans, and the cases where you should look elsewhere.</description>
   </item>

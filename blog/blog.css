@@ -126,3 +126,43 @@ figure.chart .cs{font-size:14px;color:var(--muted);margin:0 0 18px}
 /* sources */
 .sources{font-size:14px;color:var(--muted)}
 .sources li{margin:0 0 6px}
+
+/* data tables in articles */
+.tw{overflow-x:auto;margin:24px 0 28px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tw table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.tw th,.tw td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tw thead th{font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);background:var(--panel-2);white-space:nowrap}
+.tw tbody tr:last-child td{border-bottom:0}
+.tw tbody td:first-child{color:var(--text);font-weight:600}
+.tw td{color:var(--muted)}
+.tw .yes{color:var(--ok);font-weight:600}
+.tw .no{color:#f0915f;font-weight:600}
+.tw .cond{color:#e8c46a;font-weight:600}
+@media (max-width:640px){.tw table{font-size:14px}.tw th,.tw td{padding:9px 10px}}
+
+/* sub-headings, part labels, ordered lists */
+article h3{font-family:var(--display);font-size:20px;line-height:1.3;letter-spacing:-.01em;margin:34px 0 10px;color:var(--text)}
+article ol{margin:0 0 18px;padding-left:1.4em}
+article ol li::marker{color:var(--blue-2);font-family:var(--mono)}
+article .part{font:500 12.5px var(--mono);color:var(--blue-2);letter-spacing:.08em;text-transform:uppercase;margin:72px 0 -8px}
+
+/* layered diagram: first item is the bottom layer */
+.layers{list-style:none;padding:0 !important;margin:6px 0 0 !important;display:flex;flex-direction:column-reverse;gap:6px}
+.layers li{display:grid;grid-template-columns:26px minmax(120px,150px) 1fr;gap:4px 12px;align-items:baseline;margin:0;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:linear-gradient(90deg,rgba(61,123,255,calc(.035 * var(--i))),transparent 70%)}
+.layers li>.n{font:600 12.5px var(--mono);color:var(--blue-2)}
+.layers li>b{color:var(--text);font-weight:600;font-size:15.5px}
+.layers li>.d{font-size:14px;line-height:1.45;color:var(--muted)}
+@media (max-width:640px){.layers li{grid-template-columns:26px 1fr}.layers li>.d{grid-column:2}}
+
+/* author byline and card */
+.meta.byline{display:flex;flex-wrap:wrap;align-items:center;gap:0 .45em}
+.meta .author{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:600}
+.meta .author img{width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2)}
+.author-card{display:flex;gap:16px;align-items:flex-start;margin-top:56px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.author-card img{width:56px;height:56px;border-radius:50%;border:1px solid var(--line-2);flex:none;display:block}
+.author-card p{margin:0}
+.author-card .who{font:600 16px var(--display);color:var(--text)}
+.author-card .who a{color:var(--text)}
+.author-card .bio{font-size:15px;line-height:1.55;color:var(--muted);margin-top:4px}
+.author-card .about{font:500 12.5px var(--mono);margin-top:8px}
+.author-card + .cta{margin-top:20px}

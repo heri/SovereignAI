@@ -1,17 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
   <title>Blogue de StLaurentAI</title>
   <link>https://stlaurentai.ca/blog/?lang=fr</link>
   <atom:link href="https://stlaurentai.ca/blog/rss-fr.xml" rel="self" type="application/rss+xml"/>
   <description>Notre façon de voir l’IA au Canada : comment nous traitons vos données, pourquoi nous bâtissons au Québec, et à qui s’adresse le service.</description>
   <language>fr-ca</language>
-  <lastBuildDate>Mon, 14 Dec 2026 12:00:00 -0500</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <item>
+    <title>Un modèle au passeport étranger : poids ouverts et IA souveraine</title>
+    <link>https://stlaurentai.ca/blog/open-weights-sovereign-ai/?lang=fr</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/open-weights-sovereign-ai/?lang=fr</guid>
+    <pubDate>Thu, 17 Dec 2026 10:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
+    <category>Modèles et souveraineté</category>
+    <description>La plupart des modèles à poids ouverts viennent de Chine, des États-Unis ou de France. Ce que sont les poids ouverts, ce que permettent leurs licences, si un modèle étranger peut servir un Canada souverain, et comment rendre ses réponses fiables.</description>
+  </item>
   <item>
     <title>À quelle loi obéissent vos données?</title>
     <link>https://stlaurentai.ca/blog/whose-law-does-your-data-obey/?lang=fr</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/whose-law-does-your-data-obey/?lang=fr</guid>
     <pubDate>Mon, 14 Dec 2026 12:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
     <category>Droit et juridiction</category>
     <description>Julie reçoit une lettre d’un cabinet d’avocats. Les lois sur la vie privée dans le monde, qui les applique, pourquoi « je ne savais pas » ne fonctionne pas, et la loi étrangère qui s’applique quand même à vos données.</description>
   </item>
@@ -20,6 +30,7 @@
     <link>https://stlaurentai.ca/blog/why-sovereign-ai/?lang=fr</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/why-sovereign-ai/?lang=fr</guid>
     <pubDate>Sun, 13 Dec 2026 11:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
     <category>Pourquoi l’IA souveraine</category>
     <description>Une clinique et une développeuse solo, et le jour où leur fournisseur d’IA est devenu leur problème. Ensuite, les raisons de l’IA souveraine, comptées.</description>
   </item>
@@ -28,6 +39,7 @@
     <link>https://stlaurentai.ca/blog/what-happens-to-your-prompt/?lang=fr</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/what-happens-to-your-prompt/?lang=fr</guid>
     <pubDate>Fri, 04 Dec 2026 10:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
     <category>Sécurité</category>
     <description>Le trajet complet d’une requête, ce qui la protège à chaque étape, et ce qui reste une fois la réponse envoyée.</description>
   </item>
@@ -36,6 +48,7 @@
     <link>https://stlaurentai.ca/blog/why-quebec-french-first/?lang=fr</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/why-quebec-french-first/?lang=fr</guid>
     <pubDate>Fri, 04 Dec 2026 09:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
     <category>Pourquoi le Québec</category>
     <description>La loi sur la vie privée la plus exigeante au Canada, le français comme première langue, une énergie propre, et du matériel qui nous appartient.</description>
   </item>
@@ -44,6 +57,7 @@
     <link>https://stlaurentai.ca/blog/who-its-for/?lang=fr</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/who-its-for/?lang=fr</guid>
     <pubDate>Fri, 04 Dec 2026 08:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
     <category>Notre approche</category>
     <description>Les bâtisseurs indépendants, les petites entreprises aux données sensibles, les équipes qui dépassent les forfaits partagés, et les cas où il vaut mieux regarder ailleurs.</description>
   </item>

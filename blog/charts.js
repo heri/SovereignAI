@@ -11,7 +11,7 @@
   /* Numbers get each language's separators (1,200 / 1 200) and optional currency or unit text */
   const num = (v, l) => v.toLocaleString(l === "fr" ? "fr-CA" : "en-CA");
   const fmt = (v, d) => {
-    if (d.unit === "pct") return `${v} %`;
+    if (d.unit === "pct") return bi({en: `${num(v, "en")} %`, fr: `${num(v, "fr")} %`});
     const p = d.prefix || {en:"",fr:""}, s = d.suffix || {en:"",fr:""};
     return bi({en: p.en + num(v, "en") + s.en, fr: p.fr + num(v, "fr") + s.fr});
   };
