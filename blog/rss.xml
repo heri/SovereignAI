@@ -6,7 +6,16 @@
   <atom:link href="https://stlaurentai.ca/blog/rss.xml" rel="self" type="application/rss+xml"/>
   <description>How we think about AI in Canada: how we handle your data, why we build in Québec, and who the service is for.</description>
   <language>en-ca</language>
-  <lastBuildDate>Thu, 17 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <item>
+    <title>Reading the label: what 35B, Q4 and LoRA mean, and how open models compare with Claude, Gemini and GPT</title>
+    <link>https://stlaurentai.ca/blog/reading-the-label/</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/reading-the-label/</guid>
+    <pubDate>Mon, 21 Dec 2026 10:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
+    <category>Models explained</category>
+    <description>A plain-language guide for people who buy AI rather than build it: how a model is made, what parameters, quantization, GGUF and LoRA mean, how far open-weight models trail Claude, Gemini and GPT, and what to check before choosing one. With an interactive lab.</description>
+  </item>
   <item>
     <title>A model with a foreign passport: open weights and sovereign AI</title>
     <link>https://stlaurentai.ca/blog/open-weights-sovereign-ai/</link>

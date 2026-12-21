@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Reading the label: what 35B, Q4 and LoRA mean, and how open models compare with Claude, Gemini and GPT · StLaurentAI" data-title-fr="Lire l’étiquette : ce que veulent dire 35B, Q4 et LoRA, et comment les modèles ouverts se comparent à Claude, Gemini et GPT · StLaurentAI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the label: what 35B, Q4 and LoRA mean, and how open models compare with Claude, Gemini and GPT · StLaurentAI</title>
+<meta name="description" content="A plain-language guide for people who buy AI rather than build it: how a model is made, what parameters, quantization, GGUF and LoRA mean, how far open-weight models trail Claude, Gemini and GPT, and what to check before choosing one. With an interactive lab.">
+<meta name="author" content="Heri Rakotomalala">
+<link rel="canonical" href="https://stlaurentai.ca/blog/reading-the-label/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reading the label: what 35B, Q4 and LoRA mean, and how open models compare with Claude, Gemini and GPT · StLaurentAI">
+<meta property="og:description" content="A plain-language guide for people who buy AI rather than build it: how a model is made, what parameters, quantization, GGUF and LoRA mean, how far open-weight models trail Claude, Gemini and GPT, and what to check before choosing one. With an interactive lab.">
+<meta property="og:url" content="https://stlaurentai.ca/blog/reading-the-label/">
+<meta property="og:site_name" content="StLaurentAI">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7bff'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="StLaurentAI blog" href="/blog/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Blogue de StLaurentAI" href="/blog/rss-fr.xml">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-keep-lang aria-label="StLaurentAI"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d7bff"/><path d="M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="15" r="2.6" fill="#fff"/></svg> StLaurentAI</a>
+    <div class="navlinks">
+      <a href="/#api" data-keep-lang>API</a>
+      <a href="/#sovereignty" data-keep-lang><span data-l="en">Sovereignty</span><span data-l="fr">Souveraineté</span></a>
+      <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a>
+      <a class="keep" href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set="en" aria-label="English">EN</button>
+      <button type="button" data-set="fr" aria-label="Français">FR</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/#claim" data-keep-lang><span data-l="en">Try it free</span><span data-l="fr">Essai gratuit</span></a>
+  </div>
+</nav>
+<main id="main">
+  <div class="wrap">
+    <article>
+      <p class="kicker"><a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <span data-l="en">Models explained</span><span data-l="fr">Les modèles expliqués</span></p>
+      <h1 data-l="en">Reading the label: what 35B, Q4 and LoRA mean, and how open models compare with Claude, Gemini and GPT</h1><h1 data-l="fr">Lire l’étiquette : ce que veulent dire 35B, Q4 et LoRA, et comment les modèles ouverts se comparent à Claude, Gemini et GPT</h1>
+      <p class="meta byline"><a class="author" href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="" width="24" height="24">Heri</a> · <time datetime="2026-12-21"><span data-l="en">December 21, 2026</span><span data-l="fr">21 décembre 2026</span></time> · <span data-l="en">28 min read</span><span data-l="fr">28 min de lecture</span></p>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="lede">An open-weight model arrives with a name like <code>Qwen4-35B-A3B-Instruct-Q4_K_M.gguf</code>. A closed one arrives with a brand: Claude, Gemini, GPT. This guide is for the people who sign off on the choice: a founder, a finance director, a law partner. It explains how a model is made, what each part of that name means, what you give up when a model is compressed to fit on cheaper hardware, how far open models trail the frontier in law, medicine, finance and Québec French, and what to check before you choose. Halfway through, a lab lets you change the settings yourself and see what happens to the answers.</p>
+
+<h2>The quote</h2>
+<div class="scenario">
+<span class="tag">A fictional firm · every number in it is real</span>
+<p>Julie, the developer from <a href="/blog/open-weights-sovereign-ai/" data-keep-lang>our last post</a>, is quoting a contract-review assistant for a 40-lawyer firm in Québec City. Her quote has two options.</p>
+<ol class="timeline">
+<li><span class="when">Option A</span>Claude Opus 5.5, through Anthropic’s API. About $180 in model fees for every 10,000 answers. Prompts go to Anthropic’s servers.</li>
+<li><span class="when">Option B</span><code>Qwen4-35B-A3B</code>, quantized to <code>Q4_K_M</code>, with a LoRA adapter trained on the firm’s templates, on hardware in Québec. Under $2 in model fees for the same 10,000 answers, plus hosting. Prompts stay in the province.</li>
+<li class="bad"><span class="when">Tuesday, 4 p.m.</span>The managing partner reads it twice. “Thirty-five billion of what? Is ‘Q4’ the discount version? What’s a LoRA, and does it mean our files end up inside the model?” The firm’s finance director adds one more: “If B costs a hundredth of A, what exactly are we giving up?”</li>
+</ol>
+</div>
+<p>Those are the right questions, and the honest answers take more than a sales call. This post answers them in the order the label is written. First, though, you need to know where a model comes from.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="lede">Un modèle à poids ouverts arrive avec un nom comme <code>Qwen4-35B-A3B-Instruct-Q4_K_M.gguf</code>. Un modèle fermé arrive avec une marque : Claude, Gemini, GPT. Ce guide s’adresse aux personnes qui approuvent le choix : une fondatrice, un directeur financier, une associée d’un cabinet. Il explique comment un modèle est fabriqué, ce que veut dire chaque partie de ce nom, ce qu’on perd quand on compresse un modèle pour qu’il tienne sur du matériel moins cher, quel retard ont les modèles ouverts sur les modèles de pointe en droit, en médecine, en finance et en français québécois, et quoi vérifier avant de choisir. À mi-parcours, un labo vous laisse changer les réglages vous-même et voir ce qui arrive aux réponses.</p>
+
+<h2>La soumission</h2>
+<div class="scenario">
+<span class="tag">Un cabinet fictif · chaque chiffre est réel</span>
+<p>Julie, la développeuse de <a href="/blog/open-weights-sovereign-ai/" data-keep-lang>notre dernier billet</a>, soumissionne un assistant de révision de contrats pour un cabinet de 40 avocats à Québec. Sa soumission propose deux options.</p>
+<ol class="timeline">
+<li><span class="when">Option A</span>Claude Opus 5.5, par l’API d’Anthropic. Environ 180 $ en frais de modèle par tranche de 10 000 réponses. Les requêtes vont sur les serveurs d’Anthropic.</li>
+<li><span class="when">Option B</span><code>Qwen4-35B-A3B</code>, quantifié en <code>Q4_K_M</code>, avec un adaptateur LoRA entraîné sur les modèles de documents du cabinet, sur du matériel au Québec. Moins de 2 $ en frais de modèle pour les mêmes 10 000 réponses, plus l’hébergement. Les requêtes restent dans la province.</li>
+<li class="bad"><span class="when">Mardi, 16 h</span>L’associée directrice la relit deux fois. « Trente-cinq milliards de quoi? “Q4”, c’est la version au rabais? C’est quoi, un LoRA, et est-ce que nos dossiers se retrouvent dans le modèle? » Le directeur financier du cabinet en ajoute une : « Si B coûte le centième de A, qu’est-ce qu’on perd, au juste? »</li>
+</ol>
+</div>
+<p>Ce sont les bonnes questions, et les réponses honnêtes demandent plus qu’un appel de vente. Ce billet y répond dans l’ordre où l’étiquette est écrite. Mais il faut d’abord savoir d’où vient un modèle.</p>
+</div>
+
+      <div class="anatomy" aria-label="Qwen4-35B-A3B-Instruct-Q4_K_M.gguf">
+        <span>Qwen4<i><span data-l="en">family, version</span><span data-l="fr">famille, version</span></i></span>
+        <span>35B<i><span data-l="en">parameters</span><span data-l="fr">paramètres</span></i></span>
+        <span>A3B<i><span data-l="en">active per word</span><span data-l="fr">actifs par mot</span></i></span>
+        <span>Instruct<i><span data-l="en">post-training</span><span data-l="fr">post-entraînement</span></i></span>
+        <span>Q4_K_M<i><span data-l="en">precision</span><span data-l="fr">précision</span></i></span>
+        <span>.gguf<i><span data-l="en">file format</span><span data-l="fr">format de fichier</span></i></span>
+      </div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="part">Part 1</p>
+<h2>How a model is made</h2>
+<h3>Pretraining: trillions of guesses</h3>
+<p>Picture a machine with billions of dials, all set at random. Show it a piece of text and ask it to guess the next piece, a <em>token</em>, which is roughly three-quarters of a word. When the guess is wrong, nudge every dial a tiny amount in the direction that would have made it less wrong. Then do that again, trillions of times. That is pretraining, and the dials are the model’s <em>parameters</em>, also called <em>weights</em>.</p>
+<p>The amounts are hard to picture. Meta trained Llama 3 on about 15 trillion tokens. Alibaba trained Qwen3 on about 36 trillion, in 119 languages and dialects. DeepSeek-V3 saw 14.8 trillion. Meta’s largest Llama 3 run used 16,384 Nvidia H100 chips, and in one 54-day stretch the job was interrupted 466 times, mostly by hardware failures.</p>
+<p>What comes out is a <em>base model</em>: an autocomplete for the internet. Ask it “What is the capital of France?” and it may answer, or it may carry on with three more quiz questions, because that’s what usually follows such a line on the web.</p>
+<h3>What it costs, and why the famous $5.6 million is misleading</h3>
+<p>In December 2024, DeepSeek reported that the final training run of DeepSeek-V3 took 2.788 million hours on Nvidia H800 chips: about $5.6 million at $2 an hour. The figure went around the world. DeepSeek’s own paper says it covers only that final run, “excluding the costs associated with prior research and ablation experiments.” The research firm SemiAnalysis estimated that DeepSeek’s servers cost about $1.6 billion. That is the price of the final exam, not of the degree.</p>
+<p>For the largest models, the bill keeps rising. Epoch AI, a research group that tracks AI costs, estimates that the cost of the biggest training runs has grown about 2.4 times a year since 2016, and that runs costing more than $1 billion are likely by 2027. Chips account for 47% to 67% of the cost of developing a frontier model, and staff for 29% to 49%. Electricity is 2% to 6%.</p>
+<h3>Post-training: finishing school</h3>
+<p>A base model knows a lot and is useless as an assistant. Post-training turns it into one, in a few stages:</p>
+<ul>
+<li><strong>Supervised fine-tuning.</strong> Show the model thousands of examples of a request and an ideal answer.</li>
+<li><strong>Preference tuning.</strong> Show it pairs of answers and which one people preferred. This is where “reinforcement learning from human feedback” (RLHF) and its simpler cousin, DPO, come in.</li>
+<li><strong>Reinforcement learning with checkable answers.</strong> Reward the model only when its answer can be verified: the math is right, the code passes its tests, the format was followed.</li>
+<li><strong>Reasoning.</strong> More reinforcement learning, so the model writes out a long chain of thought before answering. These are the “thinking” models.</li>
+</ul>
+<p>This stage matters as much as size. In OpenAI’s 2022 InstructGPT study, people preferred the answers of a post-trained model with 1.3 billion parameters over those of the 175-billion-parameter GPT-3, a model more than 100 times larger.</p>
+<p>That’s why the same family often comes in several versions: <code>Base</code> (raw), <code>Instruct</code> (trained to follow instructions) and <code>Thinking</code> (trained to reason first). There is also <em>distillation</em>: training a smaller model on the answers of a bigger one. DeepSeek trained six small “R1” models this way, on 800,000 answers written by the full R1. If you run “deepseek-r1” on a laptop, you are probably running a Qwen or Llama student taught by R1, not R1 itself.</p>
+<h3>What you get when a model is “open”</h3>
+<p>An open-weight release gives you the dials as a file. It usually doesn’t give you the training data or the full recipe, as <a href="/blog/open-weights-sovereign-ai/" data-keep-lang>our last post</a> explained. Stanford’s Foundation Model Transparency Index scored the major developers in December 2025: the average was 40 out of 100, and the researchers noted that “major open developers like DeepSeek and Meta are quite opaque.” Open weights let you inspect, run and change the model. They don’t tell you how it was made.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="part">Partie 1</p>
+<h2>Comment on fabrique un modèle</h2>
+<h3>Le préentraînement : des billions de devinettes</h3>
+<p>Imaginez une machine munie de milliards de cadrans, tous réglés au hasard. On lui montre un bout de texte et on lui demande de deviner le bout suivant, un <em>jeton</em>, soit environ les trois quarts d’un mot. Quand elle se trompe, on tourne chaque cadran d’un tout petit peu dans la direction qui l’aurait rendue moins fautive. Puis on recommence, des billions de fois. C’est le préentraînement, et les cadrans sont les <em>paramètres</em> du modèle, qu’on appelle aussi ses <em>poids</em>.</p>
+<p>Les quantités sont difficiles à imaginer. Meta a entraîné Llama 3 sur environ 15 billions de jetons. Alibaba a entraîné Qwen3 sur environ 36 billions, dans 119 langues et dialectes. DeepSeek-V3 en a vu 14,8 billions. Le plus gros entraînement de Llama 3 a mobilisé 16 384 puces Nvidia H100, et pendant une période de 54 jours, le travail a été interrompu 466 fois, surtout par des pannes matérielles.</p>
+<p>Il en sort un <em>modèle de base</em> : une saisie semi-automatique d’Internet. Demandez-lui « Quelle est la capitale de la France? » et il répondra peut-être, ou il enchaînera avec trois autres questions de quiz, parce que c’est ce qui suit souvent ce genre de ligne sur le Web.</p>
+<h3>Ce que ça coûte, et pourquoi les fameux 5,6 millions trompent</h3>
+<p>En décembre 2024, DeepSeek a rapporté que l’entraînement final de DeepSeek-V3 avait demandé 2,788 millions d’heures sur des puces Nvidia H800 : environ 5,6 millions de dollars à 2 $ l’heure. Le chiffre a fait le tour du monde. L’article de DeepSeek précise lui-même qu’il ne couvre que cet entraînement final, en excluant les coûts de la recherche et des expériences préalables. La firme de recherche SemiAnalysis a estimé que les serveurs de DeepSeek avaient coûté environ 1,6 milliard de dollars. C’est le prix de l’examen final, pas celui du diplôme.</p>
+<p>Pour les plus grands modèles, la facture ne cesse de grimper. Epoch AI, un groupe de recherche qui suit les coûts de l’IA, estime que le coût des plus gros entraînements augmente d’environ 2,4 fois par année depuis 2016, et que des entraînements de plus d’un milliard de dollars sont probables d’ici 2027. Les puces représentent de 47 % à 67 % du coût de développement d’un modèle de pointe, et le personnel de 29 % à 49 %. L’électricité, de 2 % à 6 %.</p>
+<h3>Le post-entraînement : l’école de finition</h3>
+<p>Un modèle de base sait beaucoup de choses et ne sert à rien comme assistant. Le post-entraînement en fait un assistant, en quelques étapes :</p>
+<ul>
+<li><strong>L’affinage supervisé.</strong> On montre au modèle des milliers d’exemples d’une demande et d’une réponse idéale.</li>
+<li><strong>L’apprentissage des préférences.</strong> On lui montre des paires de réponses et laquelle les gens ont préférée. C’est là qu’interviennent l’« apprentissage par renforcement à partir de rétroaction humaine » (RLHF) et sa variante plus simple, la DPO.</li>
+<li><strong>L’apprentissage par renforcement avec réponses vérifiables.</strong> On récompense le modèle seulement quand sa réponse peut être vérifiée : le calcul est juste, le code passe ses tests, le format est respecté.</li>
+<li><strong>Le raisonnement.</strong> Encore de l’apprentissage par renforcement, pour que le modèle rédige une longue chaîne de réflexion avant de répondre. Ce sont les modèles « qui réfléchissent ».</li>
+</ul>
+<p>Cette étape compte autant que la taille. Dans l’étude InstructGPT d’OpenAI, en 2022, les gens préféraient les réponses d’un modèle post-entraîné de 1,3 milliard de paramètres à celles de GPT-3, avec ses 175 milliards, un modèle plus de 100 fois plus gros.</p>
+<p>Voilà pourquoi une même famille existe souvent en plusieurs versions : <code>Base</code> (brute), <code>Instruct</code> (entraînée à suivre des consignes) et <code>Thinking</code> (entraînée à réfléchir d’abord). Il y a aussi la <em>distillation</em> : entraîner un petit modèle sur les réponses d’un gros. DeepSeek a ainsi entraîné six petits modèles « R1 », sur 800 000 réponses rédigées par le vrai R1. Si vous faites tourner « deepseek-r1 » sur un portable, c’est probablement un élève Qwen ou Llama formé par R1, et non R1 lui-même.</p>
+<h3>Ce qu’on obtient quand un modèle est « ouvert »</h3>
+<p>Une publication à poids ouverts vous donne les cadrans dans un fichier. Elle ne vous donne généralement pas les données d’entraînement ni la recette complète, comme l’expliquait <a href="/blog/open-weights-sovereign-ai/" data-keep-lang>notre dernier billet</a>. L’indice de transparence des modèles de fondation de Stanford a noté les grands développeurs en décembre 2025 : la moyenne était de 40 sur 100, et les chercheurs soulignaient que de grands développeurs ouverts comme DeepSeek et Meta restent très opaques. Les poids ouverts vous permettent d’inspecter, d’exécuter et de modifier le modèle. Ils ne vous disent pas comment il a été fait.</p>
+</div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="part">Part 2</p>
+<h2>Reading the label: 35B, A3B and the context window</h2>
+<h3>“35B” is a count of dials</h3>
+<p>The B stands for billions of parameters. <code>35B</code> means about 35 billion dials, each stored as a number. At the standard 16-bit precision, a number takes 2 bytes, so the file is about 70 GB. The rule of thumb that matters for your hardware budget is simple:</p>
+<p class="note"><strong>Memory for the weights ≈ parameters × bits per parameter ÷ 8.</strong> A 35B model at 16 bits: 35 × 16 ÷ 8 = 70 GB. At 4 bits: about 21 GB.</p>
+<p>The odd sizes, 27B, 31B, 35B, come from design choices (how many layers, how wide each one is, how big the vocabulary is), and they are often chosen to fit a particular chip. Google says Gemma 4 31B fits, unquantized, on a single 80 GB H100.</p>
+<h3>“A3B”: stored is not the same as used</h3>
+<p>Gemma 4 31B is <em>dense</em>: every one of its 31 billion parameters works on every word. Qwen4-35B-A3B is a <em>mixture of experts</em>: it stores 35 billion parameters but, for each word, a small router picks a few “expert” blocks, so only about 3 billion are active. The rule of thumb: <strong>speed follows the active parameters; memory follows the total.</strong> A 35B-A3B model runs about as fast as a 3B model and needs the memory of a 35B one.</p>
+<p>The biggest open models push this further. DeepSeek V4.1 Flash stores 552 billion parameters and uses 16 billion per word. Moonshot’s Kimi K3.1 Pro stores 2.8 trillion and uses 104 billion.</p>
+<p>One correction to a popular picture: the “experts” are not a panel of specialists, with a lawyer here and a doctor there. When Mistral examined how its Mixtral model routed text from math, biology and philosophy, it found the routing followed syntax more than subject. Think of a switchboard sorting words by grammar, not a hospital sorting patients by illness.</p>
+<h3>Bigger is not automatically better</h3>
+<p>On the Artificial Analysis Intelligence Index, an independent composite of tests, Qwen4-35B-A3B scores 24, Kimi K3.1 Pro scores 43 and Claude Opus 5.5 scores 55. Size helps. But Anthropic, Google and OpenAI no longer publish the size of their models, and the trillion-parameter figures you see quoted for them are estimates. And as InstructGPT showed, a smaller, better-trained model can beat a bigger one. The parameter count tells you about cost. It doesn’t tell you about quality.</p>
+<h3>The context window: the model’s desk</h3>
+<p>The context window is how much text the model can consider at once: your question, the documents you attach and the conversation so far. Qwen4-35B-A3B accepts more than a million tokens. But every token on the desk takes memory, on top of the weights. For a Llama 3 70B model, it’s about 320 KB per token, so a 128,000-token contract bundle needs about 43 GB: as much as the model itself at 4 bits. “It fits on my graphics card” depends on how long your documents are.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="part">Partie 2</p>
+<h2>Lire l’étiquette : 35B, A3B et la fenêtre de contexte</h2>
+<h3>« 35B » compte des cadrans</h3>
+<p>Le B veut dire milliards (<em>billions</em> en anglais) de paramètres. <code>35B</code> signifie environ 35 milliards de cadrans, chacun stocké sous forme de nombre. À la précision habituelle de 16 bits, un nombre occupe 2 octets, donc le fichier pèse environ 70 Go. La règle qui compte pour votre budget de matériel est simple :</p>
+<p class="note"><strong>Mémoire pour les poids ≈ paramètres × bits par paramètre ÷ 8.</strong> Un modèle de 35B à 16 bits : 35 × 16 ÷ 8 = 70 Go. À 4 bits : environ 21 Go.</p>
+<p>Les tailles bizarres, 27B, 31B, 35B, viennent de choix de conception (combien de couches, quelle largeur pour chacune, quelle taille de vocabulaire), et sont souvent choisies pour tenir sur une puce précise. Google indique que Gemma 4 31B tient, sans quantification, sur un seul H100 de 80 Go.</p>
+<h3>« A3B » : stocké n’est pas utilisé</h3>
+<p>Gemma 4 31B est <em>dense</em> : ses 31 milliards de paramètres travaillent tous sur chaque mot. Qwen4-35B-A3B est un <em>mélange d’experts</em> : il stocke 35 milliards de paramètres, mais pour chaque mot, un petit aiguilleur choisit quelques blocs « experts », de sorte que seulement 3 milliards environ sont actifs. La règle : <strong>la vitesse suit les paramètres actifs; la mémoire suit le total.</strong> Un modèle 35B-A3B tourne à peu près aussi vite qu’un modèle de 3B et demande la mémoire d’un 35B.</p>
+<p>Les plus gros modèles ouverts vont plus loin. DeepSeek V4.1 Flash stocke 552 milliards de paramètres et en utilise 16 milliards par mot. Kimi K3.1 Pro, de Moonshot, en stocke 2 800 milliards et en utilise 104 milliards.</p>
+<p>Une correction à une image répandue : les « experts » ne forment pas un comité de spécialistes, avec une avocate ici et un médecin là. Quand Mistral a examiné comment son modèle Mixtral aiguillait des textes de mathématiques, de biologie et de philosophie, il a constaté que l’aiguillage suivait la syntaxe plus que le sujet. Pensez à un standard téléphonique qui trie les mots selon la grammaire, pas à un hôpital qui trie les patients selon la maladie.</p>
+<h3>Plus gros ne veut pas dire meilleur</h3>
+<p>Sur l’Intelligence Index d’Artificial Analysis, un indice indépendant qui combine plusieurs tests, Qwen4-35B-A3B obtient 24, Kimi K3.1 Pro 43 et Claude Opus 5.5 55. La taille aide. Mais Anthropic, Google et OpenAI ne publient plus la taille de leurs modèles, et les chiffres de milliers de milliards de paramètres qu’on leur prête sont des estimations. Et comme l’a montré InstructGPT, un modèle plus petit et mieux entraîné peut battre un plus gros. Le nombre de paramètres vous renseigne sur le coût. Il ne vous dit rien sur la qualité.</p>
+<h3>La fenêtre de contexte : le bureau du modèle</h3>
+<p>La fenêtre de contexte, c’est la quantité de texte que le modèle peut considérer d’un coup : votre question, les documents joints et la conversation jusque-là. Qwen4-35B-A3B accepte plus d’un million de jetons. Mais chaque jeton posé sur le bureau prend de la mémoire, en plus des poids. Pour un modèle Llama 3 de 70B, c’est environ 320 Ko par jeton, donc une liasse de contrats de 128 000 jetons demande environ 43 Go : autant que le modèle lui-même à 4 bits. « Ça tient sur ma carte graphique » dépend de la longueur de vos documents.</p>
+</div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="part">Part 3</p>
+<h2>Q4_K_M and GGUF: compression, and what it costs</h2>
+<h3>Quantization is rounding</h3>
+<p>Each of the 35 billion dials is stored as a number with 16 bits of precision. <em>Quantization</em> stores it with fewer bits, which means rounding. Think of prices: 16 bits is like writing every price to a fraction of a cent. 8 bits is roughly rounding to the cent. 4 bits is closer to rounding to the dollar. Fewer bits means a smaller file, less memory, cheaper hardware and usually faster answers. The question is what the rounding does to the answers.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="part">Partie 3</p>
+<h2>Q4_K_M et GGUF : la compression, et ce qu’elle coûte</h2>
+<h3>Quantifier, c’est arrondir</h3>
+<p>Chacun des 35 milliards de cadrans est stocké sous forme de nombre avec 16 bits de précision. La <em>quantification</em> le stocke avec moins de bits, ce qui veut dire arrondir. Pensez à des prix : 16 bits, c’est écrire chaque prix à une fraction de cent près. 8 bits, c’est à peu près arrondir au cent. 4 bits, c’est plutôt arrondir au dollar. Moins de bits, c’est un fichier plus petit, moins de mémoire, du matériel moins cher et, d’habitude, des réponses plus rapides. Reste à savoir ce que l’arrondi fait aux réponses.</p>
+</div>
+
+      <figure class="chart" data-chart="d-mem" aria-labelledby="t-mem">
+        <p class="ct" id="t-mem"><span data-l="en">How much memory a 35-billion-parameter model needs</span><span data-l="fr">La mémoire dont a besoin un modèle de 35 milliards de paramètres</span></p>
+        <p class="cs"><span data-l="en">Weights only, in GB, at each precision. The conversation and attached documents take more on top.</span><span data-l="fr">Les poids seulement, en Go, à chaque précision. La conversation et les documents joints en prennent davantage.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Our arithmetic from the average bits per weight of each llama.cpp format, measured by the llama.cpp project. Real files vary by about 10%.</span><span data-l="fr">Notre calcul, à partir du nombre moyen de bits par poids de chaque format llama.cpp, mesuré par le projet llama.cpp. Les vrais fichiers varient d’environ 10 %.</span></p>
+      </figure>
+<script type="application/json" id="d-mem">
+{"max":80,"unit":"count","suffix":{"en":" GB","fr":" Go"},"head":{"en":"Precision","fr":"Précision"},
+ "series":[{"en":"Memory for the weights","fr":"Mémoire pour les poids"}],
+ "rows":[
+  {"en":"BF16, full precision (16 bits)","fr":"BF16, pleine précision (16 bits)","v":[70]},
+  {"en":"Q8_0 (8.5 bits on average)","fr":"Q8_0 (8,5 bits en moyenne)","v":[37]},
+  {"en":"Q4_K_M (4.9 bits on average)","fr":"Q4_K_M (4,9 bits en moyenne)","v":[21]},
+  {"en":"Q3_K_M (about 4 bits on average)","fr":"Q3_K_M (environ 4 bits en moyenne)","v":[18]},
+  {"en":"Q2_K (3.2 bits on average)","fr":"Q2_K (3,2 bits en moyenne)","v":[14]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<h3>GGUF is a file, not a method</h3>
+<p>GGUF is a file format. It was introduced in August 2023 by the llama.cpp project, started by Georgi Gerganov, and it’s what Ollama and LM Studio load when you run a model on a laptop. One GGUF file holds the weights, the tokenizer, the chat template and a description of the model. A GGUF can hold full-precision weights; quantization is a separate choice.</p>
+<p>The codes in the file name describe that choice:</p>
+<dl class="terms">
+<dt>Q4</dt><dd>Most weights are stored at 4 bits.</dd>
+<dt>K</dt><dd>A “k-quant”: weights are rounded in small blocks, each with its own scale, so a block of tiny numbers isn’t rounded the same way as a block of large ones.</dd>
+<dt>M</dt><dd>Medium mix. The parts of the model most sensitive to rounding are kept at higher precision. On average, <code>Q4_K_M</code> uses 4.89 bits per weight. Note that <code>Q2_K</code>, despite its name, averages 3.16.</dd>
+<dt>imatrix</dt><dd>An “importance matrix”: sample text is run through the model to find which weights matter most, and those are protected. Which sample text is used changes the result.</dd>
+</dl>
+<p>GGUF is the laptop and workstation world. Data centres use other formats with the same idea: GPTQ and AWQ for 4-bit on GPUs, FP8 on H100-class chips, NVFP4 on Nvidia’s Blackwell chips, and MLX on Apple hardware. A growing number of labs now train their models to run at 4 bits from the start. OpenAI released gpt-oss in a 4-bit format called MXFP4, and Kimi K3.1 Pro ships in it too. Google says this kind of training cut the loss from 4-bit rounding by 54% on Gemma 3.</p>
+<h3>The headline: 8 bits is nearly free, 4 bits is usually fine, then there’s a cliff</h3>
+<p>The largest study, by Red Hat and the Institute of Science and Technology Austria, ran more than 500,000 evaluations on Meta’s Llama 3.1 models. Eight-bit versions recovered more than 99% of full-precision accuracy, and good 4-bit versions were competitive with 8-bit. Red Hat sells quantized models, so it has an interest, but the results match independent work. In 2023, Tim Dettmers and Luke Zettlemoyer ran 35,000 experiments and found 4 bits was almost always the best trade-off between size and accuracy.</p>
+<p>Below 4 bits, things change fast. This is one model, Google’s Gemma 3 27B, on a standard knowledge test:</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<h3>GGUF est un fichier, pas une méthode</h3>
+<p>GGUF est un format de fichier. Il a été lancé en août 2023 par le projet llama.cpp, fondé par Georgi Gerganov, et c’est ce que chargent Ollama et LM Studio quand vous faites tourner un modèle sur un portable. Un fichier GGUF contient les poids, le découpeur en jetons, le gabarit de conversation et une description du modèle. Un GGUF peut contenir des poids en pleine précision; la quantification est un choix distinct.</p>
+<p>Les codes dans le nom du fichier décrivent ce choix :</p>
+<dl class="terms">
+<dt>Q4</dt><dd>La plupart des poids sont stockés sur 4 bits.</dd>
+<dt>K</dt><dd>Une « k-quant » : les poids sont arrondis par petits blocs, chacun avec sa propre échelle, pour qu’un bloc de tout petits nombres ne soit pas arrondi comme un bloc de grands nombres.</dd>
+<dt>M</dt><dd>Mélange moyen. Les parties du modèle les plus sensibles à l’arrondi sont gardées à une précision plus élevée. En moyenne, <code>Q4_K_M</code> utilise 4,89 bits par poids. Notez que <code>Q2_K</code>, malgré son nom, en utilise 3,16.</dd>
+<dt>imatrix</dt><dd>Une « matrice d’importance » : on fait passer un texte d’exemple dans le modèle pour repérer les poids qui comptent le plus, et on les protège. Le choix du texte d’exemple change le résultat.</dd>
+</dl>
+<p>GGUF, c’est le monde des portables et des postes de travail. Les centres de données utilisent d’autres formats, sur la même idée : GPTQ et AWQ pour le 4 bits sur GPU, FP8 sur les puces de la classe H100, NVFP4 sur les puces Blackwell de Nvidia, et MLX sur le matériel Apple. De plus en plus de labos entraînent maintenant leurs modèles pour tourner à 4 bits dès le départ. OpenAI a publié gpt-oss dans un format 4 bits appelé MXFP4, et Kimi K3.1 Pro est distribué dans ce format aussi. Google indique que ce type d’entraînement a réduit de 54 % la perte due à l’arrondi à 4 bits sur Gemma 3.</p>
+<h3>L’essentiel : 8 bits ne coûte presque rien, 4 bits va d’habitude, puis vient la falaise</h3>
+<p>La plus vaste étude, menée par Red Hat et l’Institute of Science and Technology Austria, a réalisé plus de 500 000 évaluations sur les modèles Llama 3.1 de Meta. Les versions 8 bits retrouvaient plus de 99 % de la précision complète, et les bonnes versions 4 bits rivalisaient avec le 8 bits. Red Hat vend des modèles quantifiés, donc a un intérêt, mais les résultats concordent avec des travaux indépendants. En 2023, Tim Dettmers et Luke Zettlemoyer ont mené 35 000 expériences et conclu que 4 bits était presque toujours le meilleur compromis entre taille et précision.</p>
+<p>Sous 4 bits, tout change vite. Voici un seul modèle, Gemma 3 27B de Google, sur un test de connaissances courant :</p>
+</div>
+
+      <figure class="chart" data-chart="d-cliff" aria-labelledby="t-cliff">
+        <p class="ct" id="t-cliff"><span data-l="en">The cliff: one model, eight precisions</span><span data-l="fr">La falaise : un modèle, huit précisions</span></p>
+        <p class="cs"><span data-l="en">Gemma 3 27B on MMLU, a 57-subject knowledge test. Score out of 100; 25 is random guessing.</span><span data-l="fr">Gemma 3 27B sur MMLU, un test de connaissances en 57 matières. Score sur 100; 25 correspond au hasard.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Unsloth, “Unsloth Dynamic 2.0 GGUFs,” 2025. Unsloth publishes quantized models, so it has an interest; the shape matches academic studies.</span><span data-l="fr">Source : Unsloth, « Unsloth Dynamic 2.0 GGUFs », 2025. Unsloth publie des modèles quantifiés, donc a un intérêt; la forme concorde avec les études universitaires.</span></p>
+      </figure>
+<script type="application/json" id="d-cliff">
+{"max":80,"unit":"count","head":{"en":"Precision (file size)","fr":"Précision (taille du fichier)"},
+ "series":[{"en":"MMLU score","fr":"Score MMLU"}],
+ "rows":[
+  {"en":"BF16, full (54 GB)","fr":"BF16, complète (54 Go)","v":[71.5]},
+  {"en":"Q8_0 (26.7 GB)","fr":"Q8_0 (26,7 Go)","v":[71.6]},
+  {"en":"Q6_K","fr":"Q6_K","v":[71.87]},
+  {"en":"Q4_K_M (15.4 GB)","fr":"Q4_K_M (15,4 Go)","v":[71.23]},
+  {"en":"Q3_K_M (12.5 GB)","fr":"Q3_K_M (12,5 Go)","v":[70.7]},
+  {"en":"Q2_K (9.8 GB)","fr":"Q2_K (9,8 Go)","v":[68.5]},
+  {"en":"IQ2_XXS (7.3 GB)","fr":"IQ2_XXS (7,3 Go)","v":[59.2]},
+  {"en":"IQ1_S (6.1 GB)","fr":"IQ1_S (6,1 Go)","v":[41.87]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>One more rule holds up well: <strong>a bigger model at 4 bits usually beats a smaller model at full precision.</strong> In a 2024 study, Llama 3 70B rounded to 3 bits still scored 73.2 on a set of reasoning tests, against 68.6 for the 8B model at full precision.</p>
+<h3>Where averages hide the damage</h3>
+<p>If the story ended there, quantization would be a free lunch. It doesn’t, for six reasons.</p>
+<p><strong>1. The score stays, the answers change.</strong> Microsoft Research looked at <em>flips</em>: questions that a model got right before compression and wrong after, or the reverse. On a grade-school math test, Cohere’s Command R+ scored 69.5% at full precision and still 69.5% at 8 bits, yet 12.4% of its answers had changed. Across their tests, 4% to 14% of answers flipped while averages moved by 2 points or less. The same average doesn’t mean the same answer to <em>your</em> question.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Une autre règle tient bien : <strong>un gros modèle à 4 bits bat d’habitude un modèle plus petit en pleine précision.</strong> Dans une étude de 2024, Llama 3 70B arrondi à 3 bits obtenait encore 73,2 sur un ensemble de tests de raisonnement, contre 68,6 pour le modèle de 8B en pleine précision.</p>
+<h3>Là où les moyennes cachent les dégâts</h3>
+<p>Si l’histoire s’arrêtait là, la quantification serait gratuite. Elle ne s’arrête pas là, pour six raisons.</p>
+<p><strong>1. Le score reste, les réponses changent.</strong> Microsoft Research s’est intéressé aux <em>bascules</em> : les questions qu’un modèle réussissait avant la compression et ratait après, ou l’inverse. Sur un test de mathématiques de niveau primaire, Command R+ de Cohere obtenait 69,5 % en pleine précision et toujours 69,5 % à 8 bits, mais 12,4 % de ses réponses avaient changé. Dans l’ensemble de leurs tests, de 4 % à 14 % des réponses basculaient pendant que les moyennes bougeaient de 2 points ou moins. Une même moyenne ne veut pas dire une même réponse à <em>votre</em> question.</p>
+</div>
+
+      <figure class="chart" data-chart="d-top" aria-labelledby="t-top">
+        <p class="ct" id="t-top"><span data-l="en">How often the compressed model picks the same next word</span><span data-l="fr">À quelle fréquence le modèle compressé choisit le même mot suivant</span></p>
+        <p class="cs"><span data-l="en">Llama 3 8B, compared word by word with the full-precision model.</span><span data-l="fr">Llama 3 8B, comparé mot à mot au modèle en pleine précision.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: llama.cpp project, perplexity tool documentation (“same top token” measure). At Q4_K_M, about one word in 12 differs.</span><span data-l="fr">Source : projet llama.cpp, documentation de l’outil de perplexité (mesure du « même premier jeton »). En Q4_K_M, environ un mot sur 12 diffère.</span></p>
+      </figure>
+<script type="application/json" id="d-top">
+{"max":100,"unit":"pct","head":{"en":"Precision","fr":"Précision"},
+ "series":[{"en":"Same next word as full precision","fr":"Même mot suivant qu’en pleine précision"}],
+ "rows":[
+  {"en":"Q8_0","fr":"Q8_0","v":[97.7]},
+  {"en":"Q6_K","fr":"Q6_K","v":[96]},
+  {"en":"Q4_K_M","fr":"Q4_K_M","v":[91.9]},
+  {"en":"Q2_K","fr":"Q2_K","v":[71.1]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p><strong>2. French suffers, and the benchmarks don’t show it.</strong> This is the most important finding for anyone working in Québec. Cohere tested its own models in several languages, with automatic benchmarks and with human raters reading real answers. At 4 bits, French dropped 0.3% on the benchmarks. Human raters saw it drop 16.6%.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p><strong>2. Le français souffre, et les tests ne le montrent pas.</strong> C’est la constatation la plus importante pour qui travaille au Québec. Cohere a testé ses propres modèles dans plusieurs langues, avec des tests automatiques et avec des évaluateurs humains qui lisaient de vraies réponses. À 4 bits, le français reculait de 0,3 % dans les tests. Les évaluateurs humains l’ont vu reculer de 16,6 %.</p>
+</div>
+
+      <figure class="chart" data-chart="d-fr" aria-labelledby="t-fr">
+        <p class="ct" id="t-fr"><span data-l="en">What the benchmark said, and what people saw</span><span data-l="fr">Ce que disait le test, et ce que les gens ont vu</span></p>
+        <p class="cs"><span data-l="en">Drop in quality after 4-bit quantization, Cohere’s Command R+ (103 billion parameters).</span><span data-l="fr">Baisse de qualité après une quantification à 4 bits, Command R+ de Cohere (103 milliards de paramètres).</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Marchisio et al. (Cohere), “How Does Quantization Affect Multilingual LLMs?”, Findings of EMNLP 2024. The Japanese figure is from the paper’s summary; the French figures are from its tables.</span><span data-l="fr">Source : Marchisio et coll. (Cohere), « How Does Quantization Affect Multilingual LLMs? », Findings of EMNLP 2024. Le chiffre japonais vient du résumé de l’article; les chiffres français, de ses tableaux.</span></p>
+      </figure>
+<script type="application/json" id="d-fr">
+{"max":20,"unit":"pct","head":{"en":"Language","fr":"Langue"},
+ "series":[{"en":"Automatic benchmarks","fr":"Tests automatiques"},{"en":"Human raters","fr":"Évaluateurs humains"}],
+ "rows":[
+  {"en":"French","fr":"Français","v":[0.3,16.6]},
+  {"en":"Japanese","fr":"Japonais","v":[1.7,16.0]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p><strong>3. Long documents.</strong> Researchers at the University of Massachusetts Amherst tested models on inputs longer than 64,000 tokens, the size of a long contract with its schedules. Eight-bit versions lost about 0.8%. Four-bit versions lost 1.8% to 6.9% on average, depending on the method, and up to 59% on some tasks. Text in languages other than English lost up to five times more than English.</p>
+<p><strong>4. The highest-stakes questions.</strong> A September 2026 preprint tested five medical-sized models. At 8 bits, every result stayed within 1.9%. At 4 bits, one model lost 26.8% on HealthBench’s emergency questions. The questions where a wrong answer hurts most were the most fragile. It’s a preprint, not yet peer reviewed, and it tested small models.</p>
+<p><strong>5. Refusals.</strong> A 2026 preprint by a single author found that in 10 of 51 quantized setups, quality scores held steady while the rate at which the model refused harmful requests fell by 12 to 68 points. Other studies disagree on the direction. Researchers have also shown an attack in which a model behaves safely at full precision and harmfully only once quantized, which is a reason to get quantized files from known sources.</p>
+<p><strong>6. Who made the file, and who serves it.</strong> Two files both called <code>Q4_K_M</code> can differ, depending on who made them and with which sample text. How a model is served can matter even more. When Artificial Analysis tested OpenAI’s gpt-oss-120b, the same weights scored 93.3% at most providers and 36.7% at one that served an aggressively compressed version. The coding-tool maker Aider found a coding model scored 72% at most hosts and 51.9% in a popular local setup, because the software silently cut the model’s memory of the conversation. That was a bigger loss than any quantization they tested.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p><strong>3. Les longs documents.</strong> Des chercheurs de l’Université du Massachusetts à Amherst ont testé des modèles sur des textes de plus de 64 000 jetons, la taille d’un long contrat avec ses annexes. Les versions 8 bits perdaient environ 0,8 %. Les versions 4 bits perdaient de 1,8 % à 6,9 % en moyenne, selon la méthode, et jusqu’à 59 % sur certaines tâches. Les textes dans d’autres langues que l’anglais perdaient jusqu’à cinq fois plus que l’anglais.</p>
+<p><strong>4. Les questions les plus graves.</strong> Une prépublication de septembre 2026 a testé cinq modèles de taille médicale. À 8 bits, tous les résultats sont restés à moins de 1,9 %. À 4 bits, un modèle a perdu 26,8 % sur les questions d’urgence de HealthBench. Les questions où une erreur fait le plus de tort étaient les plus fragiles. C’est une prépublication, pas encore révisée par les pairs, et elle portait sur de petits modèles.</p>
+<p><strong>5. Les refus.</strong> Une prépublication de 2026, d’un seul auteur, a constaté que dans 10 configurations quantifiées sur 51, les scores de qualité restaient stables pendant que le taux de refus des demandes dangereuses baissait de 12 à 68 points. D’autres études ne vont pas dans le même sens. Des chercheurs ont aussi démontré une attaque où un modèle se comporte sans danger en pleine précision et devient nuisible seulement une fois quantifié, une raison de prendre ses fichiers quantifiés auprès de sources connues.</p>
+<p><strong>6. Qui a fait le fichier, et qui le sert.</strong> Deux fichiers appelés <code>Q4_K_M</code> peuvent différer, selon qui les a faits et avec quel texte d’exemple. La façon de servir le modèle peut compter encore plus. Quand Artificial Analysis a testé gpt-oss-120b d’OpenAI, les mêmes poids obtenaient 93,3 % chez la plupart des fournisseurs et 36,7 % chez un fournisseur qui en servait une version très compressée. L’éditeur d’outils de programmation Aider a constaté qu’un modèle de code obtenait 72 % chez la plupart des hébergeurs et 51,9 % dans une configuration locale populaire, parce que le logiciel coupait en silence la mémoire de la conversation. C’était une perte plus grande que toutes les quantifications testées.</p>
+</div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="part">Part 4</p>
+<h2>The knob you turn: temperature</h2>
+<p>Temperature is not a parameter of the model. It’s a setting you choose each time you ask. At every step, the model produces a list of possible next words with probabilities. At temperature 0, it always takes the most likely one. Higher temperatures flatten the list, so less likely words get picked more often. It’s often called a creativity dial. It’s more accurately a randomness dial.</p>
+<p>Three findings are worth knowing:</p>
+<ul>
+<li><strong>Within the normal range, it barely affects accuracy.</strong> In a 2024 study of nine models, including GPT-4 and Claude 3 Opus, moving from 0 to 1.0 made no statistically significant difference on multiple-choice problems. Above 1.0, accuracy fell fast, and around 1.6 the text became incoherent.</li>
+<li><strong>Temperature 0 doesn’t guarantee the same answer twice.</strong> Thinking Machines Lab asked Qwen3-235B the same question 1,000 times at temperature 0 and got 80 different answers. They were identical for 102 tokens; at token 103, 992 runs said Feynman was born in “Queens, New York” and 8 said “New York City.” The cause is that servers batch many users’ requests together, which changes the order of the arithmetic. On hardware you control, it can be fixed, at a cost: their deterministic version took 42 seconds where the normal one took 26. If you need an audit trail that reproduces exactly, that’s an argument for running your own model.</li>
+<li><strong>Frontier vendors are taking the knob away.</strong> Anthropic’s API no longer accepts a temperature for Claude Opus 5.5; you steer it with an “effort” setting and with instructions. Its documentation notes that temperature 0 “never guaranteed identical outputs” on earlier models either. Qwen tells users not to use temperature 0 with its thinking models, because it “can lead to performance degradation and endless repetitions.”</li>
+</ul>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="part">Partie 4</p>
+<h2>Le bouton que vous tournez : la température</h2>
+<p>La température n’est pas un paramètre du modèle. C’est un réglage que vous choisissez à chaque demande. À chaque étape, le modèle produit une liste de mots suivants possibles, avec leurs probabilités. À température 0, il prend toujours le plus probable. Plus la température monte, plus la liste s’aplatit, et plus les mots improbables sont choisis souvent. On l’appelle souvent le bouton de la créativité. C’est plus exactement le bouton du hasard.</p>
+<p>Trois constats valent la peine d’être connus :</p>
+<ul>
+<li><strong>Dans la plage normale, elle change peu la précision.</strong> Dans une étude de 2024 portant sur neuf modèles, dont GPT-4 et Claude 3 Opus, passer de 0 à 1,0 ne faisait aucune différence statistiquement significative sur des problèmes à choix multiples. Au-delà de 1,0, la précision chutait vite, et vers 1,6, le texte devenait incohérent.</li>
+<li><strong>La température 0 ne garantit pas deux fois la même réponse.</strong> Thinking Machines Lab a posé 1 000 fois la même question à Qwen3-235B à température 0 et a obtenu 80 réponses différentes. Elles étaient identiques pendant 102 jetons; au 103<sup>e</sup>, 992 exécutions disaient que Feynman était né à « Queens, New York » et 8, à « New York City ». La cause : les serveurs regroupent les requêtes de nombreux utilisateurs, ce qui change l’ordre des calculs. Sur du matériel que vous contrôlez, on peut corriger ça, à un coût : leur version déterministe prenait 42 secondes, contre 26 pour la version normale. Si vous avez besoin d’une piste d’audit qui se reproduit à l’identique, c’est un argument pour faire tourner votre propre modèle.</li>
+<li><strong>Les fournisseurs de pointe retirent le bouton.</strong> L’API d’Anthropic n’accepte plus de température pour Claude Opus 5.5; on l’oriente avec un réglage d’« effort » et par des consignes. Sa documentation précise que la température 0 n’a jamais garanti des sorties identiques, même avec les modèles précédents. Qwen recommande de ne pas utiliser la température 0 avec ses modèles qui réfléchissent, parce qu’elle peut dégrader les performances et causer des répétitions sans fin.</li>
+</ul>
+</div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="part">Part 5</p>
+<h2>LoRA, fine-tuning and retrieval: making a model yours</h2>
+<h3>LoRA is a clip-on lens</h3>
+<p>Fine-tuning means continuing to train a model on your own examples. Done the full way, it changes all 35 billion dials, which takes a lot of hardware and produces a whole new 70 GB file for each version. LoRA, short for low-rank adaptation and published by Microsoft researchers in 2021, leaves the original untouched and trains a small add-on instead. Think of a clip-on lens: the camera doesn’t change, and you can swap lenses between shots.</p>
+<p>The numbers are what made it popular. On GPT-3, LoRA needed 10,000 times fewer trainable parameters and 3 times less GPU memory than a full fine-tune, and the saved file shrank from 350 GB to 35 MB. In 2023, QLoRA combined it with quantization, so a 65-billion-parameter model could be fine-tuned on a single 48 GB graphics card. Serving software can now hold thousands of adapters next to one base model and pick the right one for each request. In practice, that means one adapter per client, per practice area or per house style, all on the same hardware.</p>
+<h3>What the evidence says</h3>
+<ul>
+<li><strong>For narrow tasks, it works very well.</strong> Predibase trained 310 LoRA adapters on 31 narrow tasks such as classification and extraction. 224 of them beat GPT-4, as it was in early 2024, on their task, for under $8 per fine-tune. Predibase sells this service, and the tasks were narrow.</li>
+<li><strong>It learns less and forgets less.</strong> A 2024 study by Columbia and Databricks found LoRA fell well short of full fine-tuning when teaching code, and did better at keeping the model’s general abilities.</li>
+<li><strong>Set up well, it can match a full fine-tune.</strong> Thinking Machines Lab found in 2025 that LoRA matched full fine-tuning on small and medium datasets when applied to all parts of the model, not just some.</li>
+</ul>
+<h3>LoRA is for behaviour; retrieval is for facts</h3>
+<p>A LoRA teaches a model how to answer: your format, your vocabulary, your house style, a particular extraction task. It is a poor way to teach it facts. A Microsoft study at EMNLP 2024 found that <em>retrieval</em> beat fine-tuning at adding knowledge, both new and old. Retrieval, often called RAG, means searching your own documents at question time and handing the relevant passages to the model with the question. Statutes, client files and price lists belong in retrieval, where they can be updated, cited and removed.</p>
+<p>Retrieval is no guarantee either. Stanford tested the legal research tools from LexisNexis and Thomson Reuters, which use retrieval, in 2024. They gave hallucinated answers on 17% to 33% of queries.</p>
+<p>That answers the partner’s question. Training a LoRA on the firm’s files does bake patterns from those files into the adapter, so treat the adapter as being as confidential as the files, and keep one per client. Retrieval keeps the documents outside the model entirely.</p>
+<h3>The flip side: guardrails are a default, not a lock</h3>
+<p>Whatever you can change, so can someone else with a copy. Researchers removed GPT-3.5 Turbo’s safety training by fine-tuning it on 10 examples, for under $0.20. A NeurIPS 2024 paper showed that across 13 open chat models, a single edit to the weights switches refusals off. Modified versions labelled “uncensored” or “abliterated” are common on Hugging Face. Download models from the publisher’s official repository.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="part">Partie 5</p>
+<h2>LoRA, affinage et recherche documentaire : adapter un modèle</h2>
+<h3>Un LoRA, c’est une lentille à clipser</h3>
+<p>Affiner un modèle, c’est poursuivre son entraînement sur vos propres exemples. Fait au complet, l’affinage modifie les 35 milliards de cadrans, ce qui demande beaucoup de matériel et produit un nouveau fichier de 70 Go pour chaque version. Le LoRA, pour <em>low-rank adaptation</em>, publié par des chercheurs de Microsoft en 2021, laisse l’original intact et entraîne plutôt un petit ajout. Pensez à une lentille à clipser : l’appareil photo ne change pas, et on peut changer de lentille entre deux photos.</p>
+<p>Ce sont les chiffres qui l’ont rendu populaire. Sur GPT-3, le LoRA demandait 10 000 fois moins de paramètres à entraîner et 3 fois moins de mémoire GPU qu’un affinage complet, et le fichier sauvegardé passait de 350 Go à 35 Mo. En 2023, QLoRA l’a combiné à la quantification, si bien qu’un modèle de 65 milliards de paramètres pouvait être affiné sur une seule carte graphique de 48 Go. Les logiciels de service peuvent maintenant garder des milliers d’adaptateurs à côté d’un même modèle de base et choisir le bon pour chaque requête. Concrètement : un adaptateur par client, par domaine de pratique ou par style maison, tous sur le même matériel.</p>
+<h3>Ce que disent les données</h3>
+<ul>
+<li><strong>Pour des tâches pointues, ça marche très bien.</strong> Predibase a entraîné 310 adaptateurs LoRA sur 31 tâches pointues comme la classification et l’extraction. 224 d’entre eux battaient GPT-4, dans sa version du début de 2024, sur leur tâche, pour moins de 8 $ par affinage. Predibase vend ce service, et les tâches étaient étroites.</li>
+<li><strong>Il apprend moins et oublie moins.</strong> Une étude de Columbia et de Databricks, en 2024, a trouvé que le LoRA restait loin derrière l’affinage complet pour enseigner le code, et qu’il préservait mieux les capacités générales du modèle.</li>
+<li><strong>Bien configuré, il peut égaler un affinage complet.</strong> Thinking Machines Lab a trouvé en 2025 que le LoRA égalait l’affinage complet sur des jeux de données petits et moyens, quand on l’appliquait à toutes les parties du modèle et pas seulement à certaines.</li>
+</ul>
+<h3>Le LoRA pour le comportement, la recherche documentaire pour les faits</h3>
+<p>Un LoRA apprend au modèle comment répondre : votre format, votre vocabulaire, votre style maison, une tâche d’extraction précise. C’est un mauvais moyen de lui apprendre des faits. Une étude de Microsoft présentée à EMNLP 2024 a trouvé que la <em>recherche documentaire</em> battait l’affinage pour ajouter des connaissances, nouvelles comme anciennes. La recherche documentaire, souvent appelée RAG, consiste à chercher dans vos propres documents au moment de la question et à donner les passages pertinents au modèle avec la question. Les lois, les dossiers clients et les listes de prix vont dans la recherche documentaire, où on peut les mettre à jour, les citer et les retirer.</p>
+<p>La recherche documentaire n’est pas une garantie non plus. Stanford a testé en 2024 les outils de recherche juridique de LexisNexis et de Thomson Reuters, qui s’appuient sur la recherche documentaire. Ils donnaient des réponses inventées pour 17 % à 33 % des requêtes.</p>
+<p>Voilà la réponse à la question de l’associée. Entraîner un LoRA sur les dossiers du cabinet imprime des tendances de ces dossiers dans l’adaptateur : traitez l’adaptateur comme aussi confidentiel que les dossiers, et gardez-en un par client. La recherche documentaire, elle, garde les documents entièrement hors du modèle.</p>
+<h3>Le revers : les garde-fous sont un réglage par défaut, pas un verrou</h3>
+<p>Ce que vous pouvez modifier, quelqu’un d’autre qui a une copie le peut aussi. Des chercheurs ont retiré l’entraînement de sécurité de GPT-3.5 Turbo en l’affinant sur 10 exemples, pour moins de 0,20 $. Un article de NeurIPS 2024 a montré que, dans 13 modèles de conversation ouverts, une seule modification des poids suffit à désactiver les refus. Des versions modifiées étiquetées « uncensored » ou « abliterated » abondent sur Hugging Face. Téléchargez les modèles depuis le dépôt officiel de l’éditeur.</p>
+</div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="part">Part 6</p>
+<h2>The lab: same question, seven models</h2>
+<p>Here is everything above in one place. Pick a question, a model, a precision and a temperature, and see the kind of answer the published evidence says you would get. Three things to try:</p>
+<ul>
+<li><strong>Medicine, Qwen4-35B-A3B:</strong> move from BF16 to Q4_K_M. The answer goes from safe to dangerous, and it still reads calmly.</li>
+<li><strong>Québec French, any open model:</strong> watch the corner store turn into a tow garage and Québec’s insurance rules turn into France’s.</li>
+<li><strong>Finance, temperature 0.7:</strong> press “Run again” a few times. The same setup sometimes gets the number right.</li>
+</ul>
+<p>The answers are reconstructions, not recordings. How we built them is explained just below the lab.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="part">Partie 6</p>
+<h2>Le labo : même question, sept modèles</h2>
+<p>Voici tout ce qui précède, réuni au même endroit. Choisissez une question, un modèle, une précision et une température, et voyez le genre de réponse que les données publiées vous laissent prévoir. Trois choses à essayer :</p>
+<ul>
+<li><strong>Médecine, Qwen4-35B-A3B :</strong> passez de BF16 à Q4_K_M. La réponse passe de sûre à dangereuse, et elle reste posée.</li>
+<li><strong>Français québécois, n’importe quel modèle ouvert :</strong> regardez le dépanneur devenir un garage de remorquage et les règles d’assurance du Québec devenir celles de la France.</li>
+<li><strong>Finance, température 0,7 :</strong> appuyez quelques fois sur « Relancer ». La même configuration trouve parfois le bon montant.</li>
+</ul>
+<p>Les réponses sont des reconstitutions, pas des enregistrements. Nous expliquons comment nous les avons construites juste sous le labo.</p>
+</div>
+
+      <div class="lab" id="lab"><noscript><p>This lab needs JavaScript. / Ce labo nécessite JavaScript.</p></noscript></div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<div class="note" id="method">
+<p><strong>How we built the lab.</strong> We haven’t run these models on these prompts yet; our own benchmark will come later, and when it does we’ll replace these reconstructions with recorded outputs and publish the raw files. For now, each model gets an estimated quality score per field, based on independent results where they exist: the Artificial Analysis Intelligence Index and Vals.ai’s legal, finance and medical benchmarks (December 2026), and Université Laval’s Québec French studies. Where no field-specific result exists, for example Grok 4.6 on Québec French, we estimated from the model’s general score and say so here. Each precision then subtracts points based on the studies cited above for that field, more for smaller models. Temperature follows the 2024 study of nine models. We wrote one answer for each quality level, checked against the Civil Code of Québec (articles 1886 and 1887), Heart &amp; Stroke’s guidance, Global Affairs Canada’s export-control rules, the IFRS 16 arithmetic and Québec’s direct-compensation agreement for car insurance. None of it is legal, medical or accounting advice.</p>
+</div>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<div class="note" id="methode">
+<p><strong>Comment nous avons construit le labo.</strong> Nous n’avons pas encore fait tourner ces modèles sur ces questions; notre propre banc d’essai viendra plus tard, et nous remplacerons alors ces reconstitutions par des sorties enregistrées, avec les fichiers bruts. Pour l’instant, chaque modèle reçoit un score de qualité estimé par domaine, fondé sur des résultats indépendants quand il y en a : l’Intelligence Index d’Artificial Analysis et les tests juridiques, financiers et médicaux de Vals.ai (décembre 2026), et les études de l’Université Laval sur le français québécois. Là où aucun résultat propre au domaine n’existe, par exemple Grok 4.6 en français québécois, nous avons estimé à partir du score général du modèle, et nous le disons ici. Chaque précision retire ensuite des points selon les études citées plus haut pour ce domaine, davantage pour les petits modèles. La température suit l’étude de 2024 sur neuf modèles. Nous avons rédigé une réponse par niveau de qualité, vérifiée par rapport au Code civil du Québec (articles 1886 et 1887), aux consignes de Cœur + AVC, aux règles de contrôle des exportations d’Affaires mondiales Canada, au calcul d’IFRS 16 et à la Convention d’indemnisation directe en assurance automobile. Rien de tout cela n’est un avis juridique, médical ou comptable.</p>
+</div>
+</div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="part">Part 7</p>
+<h2>How far behind are open models?</h2>
+<h3>About four months, on average</h3>
+<p>Epoch AI has tracked the gap between the best open-weight model and the best closed one for several years. In 2023 and 2024 it was about a year. Between January 2023 and October 2025, it averaged about three months. Since January 2026, Epoch puts it at about four months, which on its capability index is roughly the distance between GPT-5 and GPT-5.5. On cybersecurity tasks, open models trail by six to seven months. Models small enough to run on one gaming graphics card trailed the frontier by 6 to 12 months in Epoch’s August 2025 analysis.</p>
+<p>The gap breathes. It narrows when a strong open model comes out and widens as the closed labs ship. The researcher Sebastian Raschka measured that the best open model, Kimi K3.1 Pro, was 93 days behind on December 3 and 109 days behind by December 19.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="part">Partie 7</p>
+<h2>Quel retard ont les modèles ouverts?</h2>
+<h3>Environ quatre mois, en moyenne</h3>
+<p>Epoch AI mesure depuis plusieurs années l’écart entre le meilleur modèle à poids ouverts et le meilleur modèle fermé. En 2023 et 2024, il était d’environ un an. Entre janvier 2023 et octobre 2025, il était en moyenne d’environ trois mois. Depuis janvier 2026, Epoch l’évalue à environ quatre mois, soit, sur son indice de capacités, à peu près la distance entre GPT-5 et GPT-5.5. Pour les tâches de cybersécurité, les modèles ouverts ont de six à sept mois de retard. Les modèles assez petits pour tourner sur une seule carte graphique de jeu avaient de 6 à 12 mois de retard dans l’analyse d’Epoch d’août 2025.</p>
+<p>L’écart respire. Il se resserre quand un modèle ouvert solide sort et s’élargit quand les labos fermés publient. Le chercheur Sebastian Raschka a mesuré que le meilleur modèle ouvert, Kimi K3.1 Pro, avait 93 jours de retard le 3 décembre, et 109 jours le 19 décembre.</p>
+</div>
+
+      <figure class="chart" data-chart="d-aa" aria-labelledby="t-aa">
+        <p class="ct" id="t-aa"><span data-l="en">The leaderboard, December 2026</span><span data-l="fr">Le classement, décembre 2026</span></p>
+        <p class="cs"><span data-l="en">Artificial Analysis Intelligence Index, an independent composite of tests. Higher is better.</span><span data-l="fr">Intelligence Index d’Artificial Analysis, un indice indépendant qui combine plusieurs tests. Plus c’est élevé, mieux c’est.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Artificial Analysis leaderboards, retrieved December 21, 2026. Scores at the reasoning settings Artificial Analysis lists for each model. Gemma 4 31B is not shown on the same index.</span><span data-l="fr">Source : classements d’Artificial Analysis, consultés le 21 décembre 2026. Scores aux réglages de raisonnement indiqués par Artificial Analysis pour chaque modèle. Gemma 4 31B n’apparaît pas sur le même indice.</span></p>
+      </figure>
+<script type="application/json" id="d-aa">
+{"max":70,"unit":"count","head":{"en":"Model","fr":"Modèle"},
+ "series":[{"en":"Index score","fr":"Score à l’indice"}],
+ "rows":[
+  {"en":"Claude Fable 5.2 · closed","fr":"Claude Fable 5.2 · fermé","v":[62]},
+  {"en":"GPT-6.3 Astra · closed","fr":"GPT-6.3 Astra · fermé","v":[61]},
+  {"en":"Gemini 4 Neon · closed","fr":"Gemini 4 Neon · fermé","v":[59]},
+  {"en":"Claude Opus 5.5 · closed","fr":"Claude Opus 5.5 · fermé","v":[55]},
+  {"en":"Gemini 4 Carbon · closed","fr":"Gemini 4 Carbon · fermé","v":[55]},
+  {"en":"GPT-6.2 Sol · closed","fr":"GPT-6.2 Sol · fermé","v":[54]},
+  {"en":"Kimi K3.1 Pro · open","fr":"Kimi K3.1 Pro · ouvert","v":[43]},
+  {"en":"DeepSeek V4.1 Flash · open","fr":"DeepSeek V4.1 Flash · ouvert","v":[38]},
+  {"en":"Mistral 5 Flash · open","fr":"Mistral 5 Flash · ouvert","v":[37]},
+  {"en":"Qwen4-35B-A3B · open","fr":"Qwen4-35B-A3B · ouvert","v":[24]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<h3>The model card and the independent test</h3>
+<p>Compare what a model’s maker says with what independent testers find. Moonshot’s model card for Kimi K3.1 Pro shows it nearly level with Claude Opus 5.5: 65.7 against 66.4 on Terminal-Bench, a test of command-line work. On Artificial Analysis’s independent index, it scores 43 against Opus 5.5’s 55. Both can be true; makers pick the tests they do well on. Prefer independent results, and best of all, your own.</p>
+<h3>It depends on the field</h3>
+<p>Vals.ai, an independent evaluator, runs the same tests on open and closed models in specific fields. The gap ranges from almost nothing to large:</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<h3>La fiche du modèle et le test indépendant</h3>
+<p>Comparez ce que dit le créateur d’un modèle avec ce que trouvent les évaluateurs indépendants. La fiche de Kimi K3.1 Pro publiée par Moonshot le montre presque à égalité avec Claude Opus 5.5 : 65,7 contre 66,4 sur Terminal-Bench, un test de travail en ligne de commande. Sur l’indice indépendant d’Artificial Analysis, il obtient 43, contre 55 pour Opus 5.5. Les deux peuvent être vrais; les créateurs choisissent les tests où ils brillent. Préférez les résultats indépendants et, mieux encore, les vôtres.</p>
+<h3>Ça dépend du domaine</h3>
+<p>Vals.ai, un évaluateur indépendant, fait passer les mêmes tests à des modèles ouverts et fermés dans des domaines précis. L’écart va de presque rien à beaucoup :</p>
+</div>
+
+      <figure class="chart" data-chart="d-vals" aria-labelledby="t-vals">
+        <p class="ct" id="t-vals"><span data-l="en">Best open model against best closed model, by field</span><span data-l="fr">Meilleur modèle ouvert contre meilleur modèle fermé, par domaine</span></p>
+        <p class="cs"><span data-l="en">Accuracy on Vals.ai benchmarks, December 2026, in %.</span><span data-l="fr">Précision aux tests de Vals.ai, décembre 2026, en %.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Vals.ai leaderboards (LegalBench, Finance Agent, MedCode, Tax Agent), updated December 3 to 20, 2026. Best open: GLM Legal, Inkling 2 Small, Kimi K3 and MiniMax-M4. Best closed: GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5 and Gemini 4 Neon.</span><span data-l="fr">Source : classements de Vals.ai (LegalBench, Finance Agent, MedCode, Tax Agent), mis à jour du 3 au 20 décembre 2026. Meilleurs ouverts : GLM Legal, Inkling 2 Small, Kimi K3 et MiniMax-M4. Meilleurs fermés : GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5 et Gemini 4 Neon.</span></p>
+      </figure>
+<script type="application/json" id="d-vals">
+{"max":100,"unit":"pct","head":{"en":"Benchmark","fr":"Test"},
+ "series":[{"en":"Best closed","fr":"Meilleur fermé"},{"en":"Best open","fr":"Meilleur ouvert"}],
+ "rows":[
+  {"en":"Legal reasoning (LegalBench)","fr":"Raisonnement juridique (LegalBench)","v":[89.1,86.2]},
+  {"en":"Financial analysis (Finance Agent)","fr":"Analyse financière (Finance Agent)","v":[69.5,67.5]},
+  {"en":"Medical billing codes (MedCode)","fr":"Codes de facturation médicale (MedCode)","v":[63.6,49.4]},
+  {"en":"Tax questions (Tax Agent)","fr":"Questions fiscales (Tax Agent)","v":[54.9,44.5]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>The legal result deserves a second look. The best open model on LegalBench, GLM Legal, a model trained for law, scores 86.2% at $0.075 per million input tokens. The top closed model, GPT-6.3 Astra, scores 89.1% at $8: about three points more for about 100 times the price. LegalBench is also close to saturated, with the top 20 models within three points of each other, so it no longer separates the field well.</p>
+<h3>Québec French is the widest gap</h3>
+<p>In Université Laval’s COLE benchmark of 23 French tasks (October 2025), the top 23 places all went to closed models: the best scored 70% and the best open model 49%. In Laval’s November 2026 test of Québec-versus-France expressions, Gemini 3.8 Flash scored 93.5%, Claude Opus 4.8 about 76% and GPT-5.4 about 67%. Several small open models scored 7% to 12%, below chance. Large open models weren’t tested. One encouraging result: a small French model fine-tuned for the task, CamemBERT, with 110 million parameters, scored 72%, ahead of GPT-5.4.</p>
+<h3>The risk is in the field, open or closed</h3>
+<ul>
+<li><strong>Law.</strong> In 2024, Stanford found general chatbots invented answers to 58% to 88% of specific questions about US federal cases. Damien Charlotin’s database of court decisions involving AI hallucinations listed 2,470 cases on December 21, 2026, and he notes it only counts the people who were caught.</li>
+<li><strong>Medicine.</strong> In an Oxford study published in Nature Medicine in February 2026, models working alone identified the right condition 94.9% of the time. Members of the public using the same models identified it less than 34.5% of the time, no better than people who used their usual methods. The weak point was the conversation, not the model.</li>
+<li><strong>Code.</strong> Veracode tested more than 100 models in 2025 and found security flaws in about 45% of the code they generated. Newer and bigger models did no better.</li>
+<li><strong>Security.</strong> The US government’s AI evaluation centre called Zhipu’s GLM-5.3 the most capable open model on cyber tasks so far, about four months behind the US frontier (September 2026).</li>
+</ul>
+<h3>The price</h3>
+<p>We picked one model from each major closed vendor: not the top one, but the one a step below it, which is what most businesses deploy. Claude Fable 5.2 and GPT-6.3 Astra list at $8 per million input tokens and $40 per million output tokens. The ones we picked cost half that or less.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Le résultat juridique mérite un deuxième regard. Le meilleur modèle ouvert sur LegalBench, GLM Legal, un modèle entraîné pour le droit, obtient 86,2 % à 0,075 $ par million de jetons en entrée. Le meilleur modèle fermé, GPT-6.3 Astra, obtient 89,1 % à 8 $ : environ trois points de plus pour environ 100 fois le prix. LegalBench est aussi presque saturé, les 20 meilleurs modèles se tenant en trois points, donc il ne départage plus bien les concurrents.</p>
+<h3>Le français québécois, l’écart le plus large</h3>
+<p>Dans COLE, le banc d’essai de 23 tâches en français de l’Université Laval (octobre 2025), les 23 premières places revenaient toutes à des modèles fermés : le meilleur obtenait 70 % et le meilleur modèle ouvert, 49 %. Dans le test de Laval de novembre 2026 sur les expressions du Québec et de France, Gemini 3.8 Flash obtenait 93,5 %, Claude Opus 4.8 environ 76 % et GPT-5.4 environ 67 %. Plusieurs petits modèles ouverts obtenaient de 7 % à 12 %, sous le hasard. Les gros modèles ouverts n’ont pas été testés. Un résultat encourageant : un petit modèle français affiné pour la tâche, CamemBERT, avec 110 millions de paramètres, obtenait 72 %, devant GPT-5.4.</p>
+<h3>Le risque est dans le domaine, ouvert ou fermé</h3>
+<ul>
+<li><strong>Droit.</strong> En 2024, Stanford a trouvé que des agents conversationnels généraux inventaient des réponses à 58 % à 88 % des questions précises sur des affaires fédérales américaines. La base de données de Damien Charlotin sur les décisions judiciaires impliquant des hallucinations d’IA recensait 2 470 affaires le 21 décembre 2026, et il précise qu’elle ne compte que les gens qui se sont fait prendre.</li>
+<li><strong>Médecine.</strong> Dans une étude d’Oxford publiée dans Nature Medicine en février 2026, les modèles seuls trouvaient la bonne affection 94,9 % du temps. Des membres du public qui utilisaient les mêmes modèles la trouvaient moins de 34,5 % du temps, pas mieux que les gens qui utilisaient leurs méthodes habituelles. Le point faible, c’était la conversation, pas le modèle.</li>
+<li><strong>Code.</strong> Veracode a testé plus de 100 modèles en 2025 et a trouvé des failles de sécurité dans environ 45 % du code généré. Les modèles plus récents et plus gros ne faisaient pas mieux.</li>
+<li><strong>Sécurité.</strong> Le centre d’évaluation de l’IA du gouvernement américain a qualifié GLM-5.3, de Zhipu, de modèle ouvert le plus capable en cybersécurité à ce jour, avec environ quatre mois de retard sur la pointe américaine (septembre 2026).</li>
+</ul>
+<h3>Le prix</h3>
+<p>Nous avons retenu un modèle par grand fournisseur fermé : pas le plus puissant, mais celui juste en dessous, celui que déploient la plupart des entreprises. Claude Fable 5.2 et GPT-6.3 Astra coûtent 8 $ par million de jetons en entrée et 40 $ par million en sortie. Ceux que nous avons retenus coûtent moitié moins ou moins encore.</p>
+</div>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th><span data-l="en">Model</span><span data-l="fr">Modèle</span></th><th><span data-l="en">Input / output, per million tokens</span><span data-l="fr">Entrée / sortie, par million de jetons</span></th><th><span data-l="en">10,000 answers</span><span data-l="fr">10 000 réponses</span></th></tr></thead>
+          <tbody>
+            <tr><td>Claude Opus 5.5</td><td>$4 / $20</td><td><span data-l="en">$180</span><span data-l="fr">180 $</span></td></tr>
+            <tr><td>Gemini 4 Carbon</td><td>$4 / $20</td><td><span data-l="en">$180</span><span data-l="fr">180 $</span></td></tr>
+            <tr><td>GPT-6.2 Sol</td><td>$2 / $10</td><td><span data-l="en">$90</span><span data-l="fr">90 $</span></td></tr>
+            <tr><td>Grok 4.6</td><td>$2 / $6</td><td><span data-l="en">$70</span><span data-l="fr">70 $</span></td></tr>
+            <tr><td>DeepSeek V4.1 Flash</td><td>$0.30 / $1.20</td><td><span data-l="en">$12</span><span data-l="fr">12 $</span></td></tr>
+            <tr><td>Qwen4-35B-A3B</td><td><span data-l="en">about $0.05 blended</span><span data-l="fr">environ 0,05 $ combiné</span></td><td><span data-l="en">about $1.25</span><span data-l="fr">environ 1,25 $</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="note">List prices in US dollars, December 2026. We assume 2,000 tokens in and 500 out per answer. Anthropic’s prices are from its documentation; the others are from vendor pages as reported by price trackers, so check them before you budget. Gemini 4 Carbon doubled from $2 / $10 on December 1. Open-model prices are for third-party hosts. Two caveats change the picture. Reasoning models also bill for the thinking they do before answering, so price per token isn’t price per task: Artificial Analysis measured about $12.22 per task for Opus 5.5 against $0.97 for DeepSeek V4.1 Flash. And self-hosting replaces per-token fees with hardware, power and staff.</p>
+<p class="part">Part 8</p>
+<h2>What to look for in an open-weight model</h2>
+<p>Ten questions to ask before you sign:</p>
+<ol>
+<li><strong>How does it do on <em>our</em> questions?</strong> Collect 30 to 50 real questions from your work, in the languages you use, and have someone who knows the answers grade them. Leaderboards average away your field.</li>
+<li><strong>Who measured it?</strong> Prefer independent results over the model card. A gap between the two is a warning.</li>
+<li><strong>Total and active parameters?</strong> The total sets your memory and hardware cost. The active count sets the speed.</li>
+<li><strong>Which precision, exactly?</strong> 8-bit is close to the original. 4-bit is fine for most work in English, but test French, long documents and anything with numbers. Below 4 bits, only for big models and forgiving tasks. If someone hosts it for you, ask which precision they serve.</li>
+<li><strong>Who made the file?</strong> Use the publisher’s official repository or a well-known quantizer, record the file’s fingerprint (hash) and avoid “uncensored” variants.</li>
+<li><strong>How much context do you really need?</strong> Long documents need memory on top of the weights, and they’re where 4-bit hurts most.</li>
+<li><strong>What does the licence allow?</strong> Apache 2.0 and MIT are simple. Custom licences can carry conditions. <a href="/blog/open-weights-sovereign-ai/" data-keep-lang>Our last post</a> compares them.</li>
+<li><strong>Can you reproduce an answer?</strong> Pin the exact version. If an audit trail matters, run it where you control the settings.</li>
+<li><strong>How will you adapt it?</strong> Retrieval for facts, LoRA for style and format. Test again after every change.</li>
+<li><strong>What does a finished task cost?</strong> Count thinking tokens, hardware, power and the human review that legal, medical and financial work needs anyway.</li>
+</ol>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="note">Prix courants en dollars américains, décembre 2026. Nous supposons 2 000 jetons en entrée et 500 en sortie par réponse. Les prix d’Anthropic viennent de sa documentation; les autres, des pages des fournisseurs telles que rapportées par des sites de suivi des prix, donc vérifiez-les avant de faire votre budget. Gemini 4 Carbon a doublé, de 2 $ / 10 $, le 1<sup>er</sup> décembre. Les prix des modèles ouverts sont ceux d’hébergeurs tiers. Deux réserves changent le portrait. Les modèles qui réfléchissent facturent aussi la réflexion qui précède la réponse, donc le prix par jeton n’est pas le prix par tâche : Artificial Analysis a mesuré environ 12,22 $ par tâche pour Opus 5.5, contre 0,97 $ pour DeepSeek V4.1 Flash. Et l’hébergement chez soi remplace les frais par jeton par le matériel, l’électricité et le personnel.</p>
+<p class="part">Partie 8</p>
+<h2>Quoi vérifier dans un modèle à poids ouverts</h2>
+<p>Dix questions à poser avant de signer :</p>
+<ol>
+<li><strong>Que donne-t-il sur <em>nos</em> questions?</strong> Rassemblez de 30 à 50 vraies questions tirées de votre travail, dans les langues que vous utilisez, et faites-les noter par quelqu’un qui connaît les réponses. Les classements noient votre domaine dans la moyenne.</li>
+<li><strong>Qui l’a mesuré?</strong> Préférez les résultats indépendants à la fiche du modèle. Un écart entre les deux est un signal d’alarme.</li>
+<li><strong>Paramètres totaux et actifs?</strong> Le total fixe la mémoire et le coût du matériel. Le nombre actif fixe la vitesse.</li>
+<li><strong>Quelle précision, exactement?</strong> Le 8 bits est proche de l’original. Le 4 bits convient à la plupart des travaux en anglais, mais testez le français, les longs documents et tout ce qui comporte des chiffres. Sous 4 bits, seulement pour les gros modèles et les tâches tolérantes. Si quelqu’un l’héberge pour vous, demandez quelle précision il sert.</li>
+<li><strong>Qui a fait le fichier?</strong> Utilisez le dépôt officiel de l’éditeur ou un quantificateur reconnu, notez l’empreinte (hash) du fichier et évitez les variantes « uncensored ».</li>
+<li><strong>De combien de contexte avez-vous vraiment besoin?</strong> Les longs documents demandent de la mémoire en plus des poids, et c’est là que le 4 bits fait le plus mal.</li>
+<li><strong>Que permet la licence?</strong> Apache 2.0 et MIT sont simples. Les licences maison peuvent avoir des conditions. <a href="/blog/open-weights-sovereign-ai/" data-keep-lang>Notre dernier billet</a> les compare.</li>
+<li><strong>Pouvez-vous reproduire une réponse?</strong> Fixez la version exacte. Si une piste d’audit compte, faites-le tourner là où vous contrôlez les réglages.</li>
+<li><strong>Comment allez-vous l’adapter?</strong> La recherche documentaire pour les faits, le LoRA pour le style et le format. Testez de nouveau après chaque changement.</li>
+<li><strong>Combien coûte une tâche terminée?</strong> Comptez les jetons de réflexion, le matériel, l’électricité et la révision humaine que le travail juridique, médical et financier exige de toute façon.</li>
+</ol>
+</div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<h2>Back at the firm</h2>
+<p>Julie went back with answers. “35B” is the size of the model and sets the hardware bill. “A3B” is why it’s fast. “Q4_K_M” is rounding: nearly free for English, worth testing in French and on the long leases the firm reviews. The LoRA learns the firm’s format, the firm’s documents stay in a search index, and the adapter is as confidential as the files. And the hundredfold price difference is real, but it buys a model about four months behind the frontier, by Epoch’s average, and less tested in Québec French.</p>
+<p>The finance director summed it up: B isn’t the discount version of A, it’s a different trade-off. So the firm asked for what this post recommends: 40 of its own questions, half in French, run through both options at 4 and 8 bits, and graded by two of its lawyers before anyone signs.</p>
+<p class="note">This is a summary for business readers, not legal, medical or financial advice.</p>
+</div>
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<h2>De retour au cabinet</h2>
+<p>Julie est revenue avec des réponses. « 35B », c’est la taille du modèle, et c’est ce qui fixe la facture de matériel. « A3B », c’est ce qui le rend rapide. « Q4_K_M », c’est de l’arrondi : presque gratuit en anglais, à tester en français et sur les longs baux que le cabinet révise. Le LoRA apprend le format du cabinet, les documents du cabinet restent dans un index de recherche, et l’adaptateur est aussi confidentiel que les dossiers. Et l’écart de prix du simple au centuple est réel, mais il achète un modèle qui a environ quatre mois de retard sur la pointe, selon la moyenne d’Epoch, et moins éprouvé en français québécois.</p>
+<p>Le directeur financier a résumé : B n’est pas la version au rabais de A, c’est un autre compromis. Le cabinet a donc demandé ce que recommande ce billet : 40 de ses propres questions, la moitié en français, soumises aux deux options à 4 et à 8 bits, et notées par deux de ses avocats avant toute signature.</p>
+<p class="note">Ceci est un résumé pour des lecteurs d’affaires, pas un avis juridique, médical ou financier.</p>
+</div>
+
+      <aside class="author-card">
+        <a href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="Heri" width="56" height="56"></a>
+        <div>
+          <p class="who"><span data-l="en">Written by</span><span data-l="fr">Écrit par</span> <a href="https://studiozenkai.com/post/about-heri/" rel="author">Heri</a></p>
+          <p class="bio"><span data-l="en">Founder of <a href="https://castoros.app">castoros.app</a> and <a href="https://mychallengecoin.app">mychallengecoin.app</a> · co-founder of MTLTechWatch and MTLNewtech</span><span data-l="fr">Fondateur de <a href="https://castoros.app">castoros.app</a> et de <a href="https://mychallengecoin.app">mychallengecoin.app</a> · cofondateur de MTLTechWatch et MTLNewtech</span></p>
+          <p class="about"><a href="https://studiozenkai.com/post/about-heri/" rel="author"><span data-l="en">About Heri →</span><span data-l="fr">À propos de Heri →</span></a></p>
+        </div>
+      </aside>
+
+      <aside class="cta">
+        <p><b><span data-l="en">Test it on your own questions</span><span data-l="fr">Testez-le sur vos propres questions</span></b><span data-l="en">Open-weight models on hardware we run in Québec, nothing kept. Bring your 40 questions: free trial, no credit card, OpenAI-compatible.</span><span data-l="fr">Des modèles à poids ouverts sur notre matériel au Québec, rien de conservé. Apportez vos 40 questions : essai gratuit, sans carte de crédit, compatible OpenAI.</span></p>
+        <a class="btn btn-primary" href="/#claim" data-keep-lang><span data-l="en">Start free →</span><span data-l="fr">Commencer gratuitement →</span></a>
+      </aside>
+
+      <section class="more">
+        <h2><span data-l="en">Sources</span><span data-l="fr">Sources</span></h2>
+        <ul class="sources">
+          <li><span data-l="en">How models are made:</span><span data-l="fr">Fabrication des modèles :</span>
+            <a href="https://arxiv.org/abs/2407.21783">The Llama 3 Herd of Models (Meta)</a>,
+            <a href="https://arxiv.org/abs/2505.09388">Qwen3 Technical Report</a>,
+            <a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report</a>,
+            <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-might-not-be-as-disruptive-as-claimed-firm-reportedly-has-50-000-nvidia-gpus-and-spent-usd1-6-billion-on-buildouts">SemiAnalysis estimate (Tom’s Hardware)</a>,
+            <a href="https://epoch.ai/blog/how-much-does-it-cost-to-train-frontier-ai-models">Epoch AI, training costs</a>,
+            <a href="https://arxiv.org/abs/2203.02155">InstructGPT (OpenAI)</a>,
+            <a href="https://arxiv.org/abs/2411.15124">Tülu 3 (Allen AI)</a>,
+            <a href="https://huggingface.co/deepseek-ai/DeepSeek-R1">DeepSeek-R1 model card</a>,
+            <a href="https://crfm.stanford.edu/fmti/December-2025">Foundation Model Transparency Index</a>,
+            <a href="https://www.technologyreview.com/2026/01/07/1130795/what-even-is-a-parameter/">MIT Technology Review, “What’s a parameter?”</a>.</li>
+          <li><span data-l="en">Sizes and architecture:</span><span data-l="fr">Tailles et architecture :</span>
+            <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/">Gemma 4 (Google)</a>,
+            <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a>,
+            <a href="https://arxiv.org/abs/2401.04088">Mixtral of Experts (Mistral)</a>,
+            <a href="https://arxiv.org/abs/2409.02060">OLMoE</a>,
+            <a href="https://sebastianraschka.com/llm-architecture-gallery/kv-cache-calculations.md">KV-cache calculations (Raschka)</a>.</li>
+          <li><span data-l="en">Quantization:</span><span data-l="fr">Quantification :</span>
+            <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md">llama.cpp quantize</a>,
+            <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/perplexity/README.md">llama.cpp perplexity</a>,
+            <a href="https://github.com/ggerganov/ggml/blob/master/docs/gguf.md">GGUF specification</a>,
+            <a href="https://arxiv.org/abs/2411.02355">Kurtic et al., “Give Me BF16 or Give Me Death?”</a>,
+            <a href="https://developers.redhat.com/articles/2024/10/17/we-ran-over-half-million-evaluations-quantized-llms">Red Hat, 500,000 evaluations</a>,
+            <a href="https://arxiv.org/abs/2212.09720">Dettmers and Zettlemoyer, 4-bit scaling laws</a>,
+            <a href="https://arxiv.org/abs/2404.14047">Huang et al., low-bit Llama 3</a>,
+            <a href="https://arxiv.org/abs/2504.04823">Liu et al., quantization and reasoning</a>,
+            <a href="https://arxiv.org/abs/2407.09141">Dutta et al. (Microsoft), “Accuracy is Not All You Need”</a>,
+            <a href="https://arxiv.org/abs/2407.03211">Marchisio et al. (Cohere), multilingual quantization</a>,
+            <a href="https://arxiv.org/abs/2505.20276">Mekala et al. (UMass Amherst), long context</a>,
+            <a href="https://arxiv.org/abs/2609.22216">Twagirayezu and Mitra, clinical benchmarks (preprint)</a>,
+            <a href="https://arxiv.org/abs/2606.10154">Kadadekar, quality and safety (preprint)</a>,
+            <a href="https://arxiv.org/abs/2502.15799">Kharinaev et al., quantization and safety</a>,
+            <a href="https://arxiv.org/abs/2601.14277">Kurt, llama.cpp quantization on Llama 3.1</a>,
+            <a href="https://unsloth.ai/docs/basics/unsloth-dynamic-2.0-ggufs">Unsloth Dynamic 2.0</a>,
+            <a href="https://developers.googleblog.com/en/gemma-3-quantized-aware-trained-state-of-the-art-ai-to-consumer-gpus/">Gemma 3 QAT (Google)</a>,
+            <a href="https://huggingface.co/openai/gpt-oss-120b">gpt-oss-120b model card</a>,
+            <a href="https://simonwillison.net/2025/Aug/15/inconsistent-performance/">Provider differences for gpt-oss (Simon Willison)</a>,
+            <a href="https://aider.chat/2024/11/21/quantization.html">Aider, “Quantization matters”</a>.</li>
+          <li><span data-l="en">Temperature:</span><span data-l="fr">Température :</span>
+            <a href="https://arxiv.org/abs/2402.05201">Renze and Guven, sampling temperature</a>,
+            <a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">Thinking Machines, nondeterminism</a>,
+            <a href="https://platform.claude.com/docs/en/models/opus-5-5/migration-guide">Claude Opus 5.5 migration guide</a>.</li>
+          <li><span data-l="en">Adapting models:</span><span data-l="fr">Adaptation des modèles :</span>
+            <a href="https://arxiv.org/abs/2106.09685">LoRA (Hu et al.)</a>,
+            <a href="https://arxiv.org/abs/2305.14314">QLoRA</a>,
+            <a href="https://arxiv.org/abs/2405.00732">LoRA Land (Predibase)</a>,
+            <a href="https://arxiv.org/abs/2405.09673">LoRA Learns Less and Forgets Less</a>,
+            <a href="https://thinkingmachines.ai/blog/lora/">LoRA Without Regret</a>,
+            <a href="https://arxiv.org/abs/2311.03285">S-LoRA</a>,
+            <a href="https://arxiv.org/abs/2312.05934">Ovadia et al., fine-tuning or retrieval</a>,
+            <a href="https://arxiv.org/abs/2310.03693">Qi et al., fine-tuning and safety</a>,
+            <a href="https://arxiv.org/abs/2406.11717">Arditi et al., refusal direction</a>.</li>
+          <li><span data-l="en">The gap and the fields:</span><span data-l="fr">L’écart et les domaines :</span>
+            <a href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI, open–closed gap</a>,
+            <a href="https://epoch.ai/data-insights/open-closed-cyber-eci-gap">Epoch AI, cyber gap</a>,
+            <a href="https://epoch.ai/data-insights/consumer-gpu-model-gap">Epoch AI, consumer GPUs</a>,
+            <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html">Raschka, “How far behind are open-weight models?”</a>,
+            <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis leaderboard</a>,
+            <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Kimi K3.1 Pro model card</a>,
+            <a href="https://www.vals.ai/benchmarks/legal_bench">Vals.ai LegalBench</a>,
+            <a href="https://www.vals.ai/content/best-open-source-llm">Vals.ai open models</a>,
+            <a href="https://arxiv.org/abs/2510.05046">COLE (Université Laval)</a>,
+            <a href="https://arxiv.org/html/2611.41884v1">QFrBLiMa (Université Laval)</a>,
+            <a href="https://arxiv.org/abs/2401.01301">Dahl et al., “Large Legal Fictions”</a>,
+            <a href="https://arxiv.org/abs/2405.20362">Magesh et al., “Hallucination-Free?”</a>,
+            <a href="https://www.damiencharlotin.com/hallucinations/">AI Hallucination Cases database</a>,
+            <a href="https://www.ox.ac.uk/news/2026-02-10-new-study-warns-risks-ai-chatbots-giving-medical-advice">Oxford, chatbots and medical advice</a>,
+            <a href="https://www.veracode.com/blog/genai-code-security-report/">Veracode GenAI Code Security Report</a>,
+            <a href="https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities">CAISI on GLM-5.3</a>.</li>
+          <li><span data-l="en">Prices and the lab’s reference answers:</span><span data-l="fr">Prix et réponses de référence du labo :</span>
+            <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing</a>,
+            <a href="https://models.litellm.ai/models/gpt-6.2-sol">GPT-6.2 Sol pricing (LiteLLM)</a>,
+            <a href="https://apidog.com/blog/gemini-4-carbon-pricing/">Gemini 4 Carbon pricing (Apidog)</a>,
+            <a href="https://docs.x.ai/developers/models/grok-4.6">Grok 4.6 (xAI)</a>,
+            <a href="https://artificialanalysis.ai/models/open-source">Artificial Analysis, open models</a>,
+            <a href="https://www.legisquebec.gouv.qc.ca/en/document/cs/CCQ-1991">Civil Code of Québec</a>,
+            <a href="https://www.heartandstroke.ca/heart-disease/emergency-signs">Heart &amp; Stroke, emergency signs</a>,
+            <a href="https://www.international.gc.ca/trade-commerce/controls-controles/index.aspx">Global Affairs Canada, export controls</a>,
+            <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/">IFRS 16</a>,
+            <a href="https://gaa.qc.ca/">Groupement des assureurs automobiles</a>.</li>
+        </ul>
+      </section>
+
+      <section class="more">
+        <h2><span data-l="en">Also on the blog</span><span data-l="fr">Aussi sur le blogue</span></h2>
+        <ul class="posts">
+      <li><a href="/blog/open-weights-sovereign-ai/" data-keep-lang>
+        <h3><span data-l="en">A model with a foreign passport: open weights and sovereign AI</span><span data-l="fr">Un modèle au passeport étranger : poids ouverts et IA souveraine</span></h3>
+        <p><span data-l="en">Most open-weight models come from China, the United States or France. What open weights are, what their licences allow, whether a foreign model can serve a sovereign Canada, and how engineers make its answers trustworthy.</span><span data-l="fr">La plupart des modèles à poids ouverts viennent de Chine, des États-Unis ou de France. Ce que sont les poids ouverts, ce que permettent leurs licences, si un modèle étranger peut servir un Canada souverain, et comment rendre ses réponses fiables.</span></p>
+        <p class="meta"><span data-l="en">Models and sovereignty</span><span data-l="fr">Modèles et souveraineté</span> · <time datetime="2026-12-17"><span data-l="en">December 17, 2026</span><span data-l="fr">17 décembre 2026</span></time> · <span data-l="en">15 min read</span><span data-l="fr">15 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/whose-law-does-your-data-obey/" data-keep-lang>
+        <h3><span data-l="en">Whose law does your data obey?</span><span data-l="fr">À quelle loi obéissent vos données?</span></h3>
+        <p><span data-l="en">Julie gets a letter from a law firm. Privacy laws around the world, who enforces them, why “I didn’t know” doesn’t work, and the foreign law that applies to your data anyway.</span><span data-l="fr">Julie reçoit une lettre d’un cabinet d’avocats. Les lois sur la vie privée dans le monde, qui les applique, pourquoi « je ne savais pas » ne fonctionne pas, et la loi étrangère qui s’applique quand même à vos données.</span></p>
+        <p class="meta"><span data-l="en">Law and jurisdiction</span><span data-l="fr">Droit et juridiction</span> · <time datetime="2026-12-14"><span data-l="en">December 14, 2026</span><span data-l="fr">14 décembre 2026</span></time> · <span data-l="en">10 min read</span><span data-l="fr">10 min de lecture</span></p>
+      </a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 St-LaurentAI inc. · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
+    <span><a href="/" data-keep-lang><span data-l="en">Home</span><span data-l="fr">Accueil</span></a> · <a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="/#faq" data-keep-lang>FAQ</a></span>
+  </div>
+</footer>
+<script src="/blog/blog.js"></script>
+<script src="/blog/charts.js"></script>
+<script src="/blog/reading-the-label/lab-prompts.js"></script>
+<script src="/blog/reading-the-label/lab.js"></script>
+</body>
+</html>

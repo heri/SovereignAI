@@ -6,7 +6,16 @@
   <atom:link href="https://stlaurentai.ca/blog/rss-fr.xml" rel="self" type="application/rss+xml"/>
   <description>Notre façon de voir l’IA au Canada : comment nous traitons vos données, pourquoi nous bâtissons au Québec, et à qui s’adresse le service.</description>
   <language>fr-ca</language>
-  <lastBuildDate>Thu, 17 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <item>
+    <title>Lire l’étiquette : ce que veulent dire 35B, Q4 et LoRA, et comment les modèles ouverts se comparent à Claude, Gemini et GPT</title>
+    <link>https://stlaurentai.ca/blog/reading-the-label/?lang=fr</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/reading-the-label/?lang=fr</guid>
+    <pubDate>Mon, 21 Dec 2026 10:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
+    <category>Les modèles expliqués</category>
+    <description>Un guide en langage clair pour ceux qui achètent de l’IA plutôt que de la bâtir : comment on fabrique un modèle, ce que veulent dire paramètres, quantification, GGUF et LoRA, quel retard ont les modèles ouverts sur Claude, Gemini et GPT, et quoi vérifier avant d’en choisir un. Avec un labo interactif.</description>
+  </item>
   <item>
     <title>Un modèle au passeport étranger : poids ouverts et IA souveraine</title>
     <link>https://stlaurentai.ca/blog/open-weights-sovereign-ai/?lang=fr</link>
