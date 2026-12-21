@@ -119,7 +119,6 @@
   root.innerHTML = `
     <div class="lab-head">
       <p class="lab-title">${bi({ en: "Same question, seven models", fr: "Même question, sept modèles" })}</p>
-      <p class="lab-warn">${bi({ en: "<b>Reconstructed answers.</b> We wrote each answer to match what published studies measured for that kind of model and setting. They are not recorded outputs. <a href=\"#method\">How we built them</a>.", fr: "<b>Réponses reconstituées.</b> Nous avons rédigé chaque réponse pour refléter ce que les études publiées ont mesuré pour ce type de modèle et ce réglage. Ce ne sont pas des sorties enregistrées. <a href=\"#methode\">Comment nous les avons construites</a>." })}</p>
     </div>
     <div class="lab-tabs" role="tablist" aria-label="Prompt">${Object.entries(PROMPTS).map(([k, p]) =>
       `<button type="button" role="tab" data-p="${k}">${bi(p.label)}</button>`).join("")}</div>
