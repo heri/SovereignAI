@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Canada helped invent modern AI. Why doesn’t it have a frontier model? · StLaurentAI" data-title-fr="Le Canada a contribué à inventer l’IA moderne. Pourquoi n’a-t-il pas de modèle de pointe? · StLaurentAI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canada helped invent modern AI. Why doesn’t it have a frontier model? · StLaurentAI</title>
+<meta name="description" content="What a frontier model is, who has one, where Cohere ranks and why, and what changed when Ottawa invested up to $1.6 billion. Part 1 of a three-part series on whether Canada can have its own model.">
+<meta name="author" content="Heri Rakotomalala">
+<link rel="canonical" href="https://stlaurentai.ca/blog/why-no-frontier-model/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Canada helped invent modern AI. Why doesn’t it have a frontier model? · StLaurentAI">
+<meta property="og:description" content="What a frontier model is, who has one, where Cohere ranks and why, and what changed when Ottawa invested up to $1.6 billion. Part 1 of a three-part series on whether Canada can have its own model.">
+<meta property="og:url" content="https://stlaurentai.ca/blog/why-no-frontier-model/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1517935706615-2717063c2225?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<meta property="og:site_name" content="StLaurentAI">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7bff'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="StLaurentAI blog" href="/blog/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Blogue de StLaurentAI" href="/blog/rss-fr.xml">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-keep-lang aria-label="StLaurentAI"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d7bff"/><path d="M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="15" r="2.6" fill="#fff"/></svg> StLaurentAI</a>
+    <div class="navlinks">
+      <a href="/#api" data-keep-lang>API</a>
+      <a href="/#sovereignty" data-keep-lang><span data-l="en">Sovereignty</span><span data-l="fr">Souveraineté</span></a>
+      <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a>
+      <a class="keep" href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set="en" aria-label="English">EN</button>
+      <button type="button" data-set="fr" aria-label="Français">FR</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/#claim" data-keep-lang><span data-l="en">Try it free</span><span data-l="fr">Essai gratuit</span></a>
+  </div>
+</nav>
+<main id="main">
+  <div class="wrap">
+    <article>
+      <p class="kicker"><a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <span data-l="en">Sovereign models, part 1 of 3</span><span data-l="fr">Modèles souverains, partie 1 de 3</span></p>
+      <h1 data-l="en">Canada helped invent modern AI. Why doesn’t it have a frontier model?</h1><h1 data-l="fr">Le Canada a contribué à inventer l’IA moderne. Pourquoi n’a-t-il pas de modèle de pointe?</h1>
+      <p class="meta byline"><a class="author" href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="" width="24" height="24">Heri</a> · <time datetime="2026-12-24"><span data-l="en">December 24, 2026</span><span data-l="fr">24 décembre 2026</span></time> · <span data-l="en">8 min read</span><span data-l="fr">8 min de lecture</span></p>
+
+      <figure class="photo">
+        <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="" width="1600" height="900" loading="eager">
+        <figcaption><span data-l="en">Toronto, where Cohere was founded in 2019. Photo: <a href="https://unsplash.com/photos/cn-tower-skyline-in-toronto-qlKaN7eqay8">mwangi gatheca</a> on Unsplash.</span><span data-l="fr">Toronto, où Cohere a été fondée en 2019. Photo : <a href="https://unsplash.com/photos/cn-tower-skyline-in-toronto-qlKaN7eqay8">mwangi gatheca</a>, Unsplash.</span></figcaption>
+      </figure>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="note"><strong>Disclosure:</strong> I run StLaurentAI, which sells access to open-weight models hosted in Québec. I have a commercial interest in where this series ends up.</p>
+
+<p class="lede">On October 29, 2026, the Prime Minister announced that Canada would invest up to $1.6 billion in Cohere, the country’s best-known AI company. The same day, Cohere’s founders wrote that their ambition is “to build frontier models that compete with the best in the world.”</p>
+
+<p>That raises three questions. What is a frontier model? Does Canada have one? And if Cohere has been building language models in Toronto since 2019, why isn’t it there already?</p>
+
+<p><strong>The short answer:</strong> Canada has no frontier model. Cohere chose a different product for years, and it has a small fraction of the money the leaders spend. It now says it wants to reach the frontier, with allies.</p>
+
+<h2>What “frontier” means</h2>
+<p>A frontier model is one of the handful of most capable general-purpose AI models available at a given time. That’s my working definition. There is no official one, and the three in common use measure different things.</p>
+<div class="tw"><table>
+<thead><tr><th>Who defines it</th><th>The test</th><th>The catch</th></tr></thead>
+<tbody>
+<tr><td>Governments and industry groups</td><td>Capability: does it match or beat the most advanced models?</td><td>The bar moves every few months</td></tr>
+<tr><td>Regulators (EU, California)</td><td>Computing: was it trained with more than a set amount of computing power?</td><td>A model can cross the line without being the best</td></tr>
+<tr><td>Cohere</td><td>Many “domain frontiers”: the best achievable result on one kind of valuable problem</td><td>Cohere benefits from the broader definition</td></tr>
+</tbody></table></div>
+<p>Two things follow. The label is relative, because it compares a model with the others available that day. And it expires: Claude Opus 5.5 topped the main public index when it launched in September 2026, and three months later its maker lists it as a legacy model.</p>
+<p>Two related terms come up throughout this series:</p>
+<ul>
+<li><strong>Open-weight</strong> means the trained model can be downloaded and run on your own machines. A closed model can only be rented through the maker’s service.</li>
+<li><strong>Near-frontier</strong> has no official meaning. The most useful version is a time lag: no more than a set number of months behind the best.</li>
+</ul>
+
+<h2>Who is at the frontier</h2>
+<p>The chart below uses the Artificial Analysis Intelligence Index, one of the main public scoreboards. It combines several tests into one score.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="note"><strong>Divulgation :</strong> je dirige StLaurentAI, qui vend l’accès à des modèles à poids ouverts hébergés au Québec. J’ai un intérêt commercial dans la conclusion de cette série.</p>
+
+<p class="lede">Le 29 octobre 2026, le premier ministre a annoncé que le Canada investirait jusqu’à 1,6 milliard de dollars dans Cohere, l’entreprise d’IA la plus connue au pays. Le même jour, les fondateurs de Cohere écrivaient que leur ambition est de bâtir des modèles de pointe capables de rivaliser avec les meilleurs au monde.</p>
+
+<p>Ça soulève trois questions. Qu’est-ce qu’un modèle de pointe? Le Canada en a-t-il un? Et si Cohere bâtit des modèles de langage à Toronto depuis 2019, pourquoi n’y est-elle pas déjà?</p>
+
+<p><strong>La réponse courte :</strong> le Canada n’a pas de modèle de pointe. Pendant des années, Cohere a choisi un autre produit, et elle dispose d’une petite fraction de l’argent que dépensent les meneurs. Elle dit maintenant vouloir atteindre la pointe, avec des alliés.</p>
+
+<h2>Ce que veut dire « de pointe »</h2>
+<p>Un modèle de pointe (<em>frontier model</em>, en anglais) est l’un des quelques modèles d’IA à usage général les plus capables à un moment donné. C’est ma définition de travail. Il n’en existe pas d’officielle, et les trois qui circulent mesurent des choses différentes.</p>
+<div class="tw"><table>
+<thead><tr><th>Qui le définit</th><th>Le critère</th><th>Le hic</th></tr></thead>
+<tbody>
+<tr><td>Gouvernements et regroupements de l’industrie</td><td>La capacité : égale-t-il ou dépasse-t-il les modèles les plus avancés?</td><td>La barre bouge tous les quelques mois</td></tr>
+<tr><td>Organismes de réglementation (UE, Californie)</td><td>Le calcul : a-t-il été entraîné avec plus qu’une quantité donnée de puissance de calcul?</td><td>Un modèle peut franchir le seuil sans être le meilleur</td></tr>
+<tr><td>Cohere</td><td>Plusieurs « frontières par domaine » : le meilleur résultat possible sur un type de problème utile</td><td>La définition large avantage Cohere</td></tr>
+</tbody></table></div>
+<p>Deux conséquences. L’étiquette est relative, parce qu’elle compare un modèle aux autres modèles offerts ce jour-là. Et elle expire : Claude Opus 5.5 dominait le principal indice public à son lancement en septembre 2026, et trois mois plus tard, son fabricant le classe parmi les anciens modèles.</p>
+<p>Deux termes reviennent tout au long de la série :</p>
+<ul>
+<li><strong>À poids ouverts</strong> : le modèle entraîné peut être téléchargé et exécuté sur vos propres machines. Un modèle fermé ne peut qu’être loué par le service de son fabricant.</li>
+<li><strong>Proche de la pointe</strong> : pas de sens officiel. La version la plus utile est un retard mesuré en mois : pas plus d’un certain nombre de mois derrière les meilleurs.</li>
+</ul>
+
+<h2>Qui est à la pointe</h2>
+<p>Le graphique ci-dessous utilise l’indice d’intelligence d’Artificial Analysis, l’un des principaux classements publics. Il combine plusieurs tests en une seule note.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-scores" aria-labelledby="t-scores">
+        <p class="ct" id="t-scores"><span data-l="en">Where the best models stand, December 2026</span><span data-l="fr">Où se situent les meilleurs modèles, décembre 2026</span></p>
+        <p class="cs"><span data-l="en">Artificial Analysis Intelligence Index, version 5.1.1. Selected models; higher is better. Hover or tab to a bar to see who makes it.</span><span data-l="fr">Indice d’intelligence d’Artificial Analysis, version 5.1.1. Modèles choisis; plus c’est haut, mieux c’est. Survolez une barre ou naviguez-y au clavier pour voir qui le fabrique.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Artificial Analysis leaderboard, read December 24, 2026. Country labels are mine.</span><span data-l="fr">Source : classement d’Artificial Analysis, consulté le 24 décembre 2026. Les pays sont indiqués par moi.</span></p>
+      </figure>
+<script type="application/json" id="d-scores">
+{"max":65,"unit":"count",
+ "head":{"en":"Model","fr":"Modèle"},"whoHead":{"en":"Maker and rank","fr":"Fabricant et rang"},
+ "series":[{"en":"Score","fr":"Note"}],
+ "rows":[
+  {"en":"Claude Opus 5.6","fr":"Claude Opus 5.6","v":[65],"who":{"en":"Anthropic, United States · rank 1","fr":"Anthropic, États-Unis · 1er rang"}},
+  {"en":"Claude Fable 5.2","fr":"Claude Fable 5.2","v":[62],"who":{"en":"Anthropic, United States · rank 2","fr":"Anthropic, États-Unis · 2e rang"}},
+  {"en":"GPT-6.3 Astra","fr":"GPT-6.3 Astra","v":[61],"who":{"en":"OpenAI, United States · rank 3","fr":"OpenAI, États-Unis · 3e rang"}},
+  {"en":"Gemini 4 Neon","fr":"Gemini 4 Neon","v":[59],"who":{"en":"Google, United States · rank 4","fr":"Google, États-Unis · 4e rang"}},
+  {"en":"Muse Wonder Full","fr":"Muse Wonder Full","v":[46],"who":{"en":"Meta, United States · rank 11","fr":"Meta, États-Unis · 11e rang"}},
+  {"en":"Kimi K3.2 Flash","fr":"Kimi K3.2 Flash","v":[44],"who":{"en":"Moonshot, China · rank 12","fr":"Moonshot, Chine · 12e rang"}},
+  {"en":"Kimi K3.1 Pro (open weights)","fr":"Kimi K3.1 Pro (poids ouverts)","v":[43],"who":{"en":"Moonshot, China · rank 14","fr":"Moonshot, Chine · 14e rang"}},
+  {"en":"DeepSeek V4.1 Flash (open weights)","fr":"DeepSeek V4.1 Flash (poids ouverts)","v":[40],"who":{"en":"DeepSeek, China · rank 16","fr":"DeepSeek, Chine · 16e rang"}},
+  {"en":"Mistral 5 Flash","fr":"Mistral 5 Flash","v":[37],"who":{"en":"Mistral, France · rank 21","fr":"Mistral, France · 21e rang"}},
+  {"en":"Command A+ (open weights)","fr":"Command A+ (poids ouverts)","v":[6],"who":{"en":"Cohere, Canada · 42nd of 43 scored models","fr":"Cohere, Canada · 42e de 43 modèles notés"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p><strong>The top eleven models all come from four American companies:</strong> Anthropic, OpenAI, Google and Meta. Chinese labs hold the tier just behind them and make the best open-weight models. France appears once, through Mistral. Here is the top 25, counted by the maker’s home country:</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p><strong>Les onze premiers modèles viennent tous de quatre entreprises américaines :</strong> Anthropic, OpenAI, Google et Meta. Les laboratoires chinois occupent le palier juste derrière et fabriquent les meilleurs modèles à poids ouverts. La France apparaît une fois, avec Mistral. Voici les 25 premiers, comptés selon le pays du fabricant :</p>
+      </div>
+
+      <div class="stats">
+        <div><b data-count="17">17</b><span data-l="en">from the United States</span><span data-l="fr">des États-Unis</span></div>
+        <div><b data-count="7">7</b><span data-l="en">from China</span><span data-l="fr">de Chine</span></div>
+        <div><b data-count="1">1</b><span data-l="en">from France</span><span data-l="fr">de France</span></div>
+        <div><b data-count="0">0</b><span data-l="en">from Canada</span><span data-l="fr">du Canada</span></div>
+      </div>
+
+      <figure class="chart" data-chart="d-top25" aria-labelledby="t-top25">
+        <p class="ct" id="t-top25"><span data-l="en">Who makes the top 25 models</span><span data-l="fr">Qui fabrique les 25 meilleurs modèles</span></p>
+        <p class="cs"><span data-l="en">Models in the top 25 of the Artificial Analysis index, by the maker’s home country.</span><span data-l="fr">Modèles parmi les 25 premiers de l’indice d’Artificial Analysis, selon le pays du fabricant.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Artificial Analysis leaderboard, read December 24, 2026. Country labels are mine.</span><span data-l="fr">Source : classement d’Artificial Analysis, consulté le 24 décembre 2026. Les pays sont indiqués par moi.</span></p>
+      </figure>
+<script type="application/json" id="d-top25">
+{"type":"pie","unit":"count",
+ "head":{"en":"Country","fr":"Pays"},
+ "centre":{"en":"25","fr":"25"},"centreSub":{"en":"models","fr":"modèles"},
+ "series":[{"en":"Models in the top 25","fr":"Modèles parmi les 25 premiers"}],
+ "rows":[
+  {"en":"United States","fr":"États-Unis","v":[17]},
+  {"en":"China","fr":"Chine","v":[7]},
+  {"en":"France","fr":"France","v":[1]},
+  {"en":"Canada","fr":"Canada","v":[0]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>A caution on scoreboards: they change. Artificial Analysis rebuilt its index in 2026, and scores from different versions can’t be compared. Command A+ scored 37 on the version in use when it launched, which put it level with a small Anthropic model. On the current, harder version it scores 6.</p>
+
+<h2>Does Canada have a frontier model?</h2>
+<p>No, by any of the three definitions.</p>
+<p>Cohere is the only Canadian organization I could find that trains large general-purpose language models from start to finish. I found no model trained by the federal government. A search for general-purpose models trained by the three national AI institutes (Mila, Vector and Amii) turned up partnerships and testing work, not a model. That is one search, not proof.</p>
+<p>What Canada has is the origin story. Geoffrey Hinton, at the University of Toronto, shared the 2024 Nobel Prize in Physics for work on neural networks. Yoshua Bengio, at the Université de Montréal, shared the 2018 Turing Award with Hinton and Yann LeCun. Richard Sutton, at the University of Alberta, shared the 2024 Turing Award. And Aidan Gomez, Cohere’s chief executive, co-wrote the 2017 paper that introduced the transformer, the design behind today’s models, while he was at Google.</p>
+<p>“Invented here, built elsewhere” is a fair summary.</p>
+
+<h2>Cohere in brief</h2>
+<div class="tw"><table>
+<tbody>
+<tr><td>Founded</td><td>2019, in Toronto, by Aidan Gomez, Ivan Zhang and Nick Frosst</td></tr>
+<tr><td>Staff</td><td>More than 450 in 2025</td></tr>
+<tr><td>Revenue</td><td>US$240 million a year, as reported for 2025</td></tr>
+<tr><td>Equity raised</td><td>About US$1.5 billion from 2021 to September 2025 (my sum of its funding rounds)</td></tr>
+<tr><td>2026 merger</td><td>Combined with Germany’s Aleph Alpha; completed in December 2026</td></tr>
+<tr><td>2026 funding round</td><td>Targets up to C$7 billion, led by Germany’s Schwarz Group</td></tr>
+<tr><td>Federal stake</td><td>Up to C$1.6 billion, paid in stages</td></tr>
+</tbody></table></div>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Une mise en garde sur les classements : ils changent. Artificial Analysis a refait son indice en 2026, et les notes de versions différentes ne se comparent pas. Command A+ obtenait 37 sur la version en usage à son lancement, à égalité avec un petit modèle d’Anthropic. Sur la version actuelle, plus difficile, il obtient 6.</p>
+
+<h2>Le Canada a-t-il un modèle de pointe?</h2>
+<p>Non, selon aucune des trois définitions.</p>
+<p>Cohere est la seule organisation canadienne que j’ai trouvée qui entraîne de grands modèles de langage à usage général du début à la fin. Je n’ai trouvé aucun modèle entraîné par le gouvernement fédéral. Une recherche de modèles à usage général entraînés par les trois instituts nationaux d’IA (Mila, Vector et Amii) a donné des partenariats et des travaux d’évaluation, pas un modèle. C’est une seule recherche, pas une preuve.</p>
+<p>Ce que le Canada possède, c’est l’histoire des origines. Geoffrey Hinton, de l’Université de Toronto, a partagé le prix Nobel de physique 2024 pour ses travaux sur les réseaux de neurones. Yoshua Bengio, de l’Université de Montréal, a partagé le prix Turing 2018 avec Hinton et Yann LeCun. Richard Sutton, de l’Université de l’Alberta, a partagé le prix Turing 2024. Et Aidan Gomez, chef de la direction de Cohere, a cosigné en 2017 l’article qui a présenté le transformeur, l’architecture derrière les modèles d’aujourd’hui, quand il était chez Google.</p>
+<p>« Inventé ici, bâti ailleurs » : le résumé est juste.</p>
+
+<h2>Cohere en bref</h2>
+<div class="tw"><table>
+<tbody>
+<tr><td>Fondation</td><td>2019, à Toronto, par Aidan Gomez, Ivan Zhang et Nick Frosst</td></tr>
+<tr><td>Personnel</td><td>Plus de 450 personnes en 2025</td></tr>
+<tr><td>Revenus</td><td>240 millions de dollars américains par année, selon les chiffres rapportés pour 2025</td></tr>
+<tr><td>Capitaux levés</td><td>Environ 1,5 milliard de dollars américains de 2021 à septembre 2025 (ma somme de ses rondes de financement)</td></tr>
+<tr><td>Fusion de 2026</td><td>Regroupement avec l’allemande Aleph Alpha, conclu en décembre 2026</td></tr>
+<tr><td>Ronde de 2026</td><td>Vise jusqu’à 7 milliards de dollars canadiens, menée par le groupe allemand Schwarz</td></tr>
+<tr><td>Participation fédérale</td><td>Jusqu’à 1,6 milliard de dollars canadiens, versés par étapes</td></tr>
+</tbody></table></div>
+      </div>
+
+      <figure class="chart" data-chart="d-valuation" aria-labelledby="t-valuation">
+        <p class="ct" id="t-valuation"><span data-l="en">Cohere’s valuation over time</span><span data-l="fr">La valeur de Cohere au fil du temps</span></p>
+        <p class="cs"><span data-l="en">US dollars, billions. The last two figures are press reports, not company statements.</span><span data-l="fr">En milliards de dollars américains. Les deux derniers chiffres viennent d’articles de presse, pas de l’entreprise.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Sources: Wikipedia’s list of funding rounds; New York Times as cited there (April 2026); Pulse 2.0 (October 2026), converted from C$35.7 billion at US$1 = C$1.447.</span><span data-l="fr">Sources : liste des rondes de financement sur Wikipédia; New York Times, cité par Wikipédia (avril 2026); Pulse 2.0 (octobre 2026), converti de 35,7 milliards de dollars canadiens à 1 $ US = 1,447 $ CA.</span></p>
+      </figure>
+<script type="application/json" id="d-valuation">
+{"max":24.7,"unit":"count","prefix":{"en":"US$","fr":""},"suffix":{"en":"B","fr":" G$ US"},
+ "head":{"en":"Date","fr":"Date"},"whoHead":{"en":"Note","fr":"Remarque"},
+ "series":[{"en":"Valuation","fr":"Valeur"}],
+ "rows":[
+  {"en":"June 2023","fr":"Juin 2023","v":[2.2],"who":{"en":"Funding round","fr":"Ronde de financement"}},
+  {"en":"July 2024","fr":"Juillet 2024","v":[5.5],"who":{"en":"Funding round","fr":"Ronde de financement"}},
+  {"en":"August 2025","fr":"Août 2025","v":[6.8],"who":{"en":"Funding round","fr":"Ronde de financement"}},
+  {"en":"September 2025","fr":"Septembre 2025","v":[7],"who":{"en":"Funding round; about US$7 billion","fr":"Ronde de financement; environ 7 milliards de dollars américains"}},
+  {"en":"April 2026 (reported)","fr":"Avril 2026 (selon la presse)","v":[20],"who":{"en":"Combined with Aleph Alpha, as reported in the press","fr":"Avec Aleph Alpha, selon la presse"}},
+  {"en":"October 2026 (reported)","fr":"Octobre 2026 (selon la presse)","v":[24.7],"who":{"en":"New funding round; reported at C$35.7 billion, not confirmed","fr":"Nouvelle ronde; 35,7 milliards de dollars canadiens selon la presse, non confirmé"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Its best model, Command A+, came out in May 2026. Anyone can download it and use it commercially. On the general index it sits near the bottom, but that index doesn’t measure everything Cohere sells:</p>
+<div class="tw"><table>
+<thead><tr><th>Measure</th><th>Command A+</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>General index score</td><td>6 (leader: 65)</td><td>Far from the frontier on broad tests</td></tr>
+<tr><td>Avoiding made-up answers</td><td>86%</td><td>Strong; first among compared models at launch</td></tr>
+<tr><td>Speed</td><td>176 tokens a second</td><td>Second-fastest of 18 comparable models</td></tr>
+<tr><td>Hardware needed</td><td>Two high-end GPUs, per Cohere</td><td>Small enough to run inside a customer’s own building</td></tr>
+<tr><td>Licence</td><td>Apache 2.0</td><td>Free to use, change and sell</td></tr>
+</tbody></table></div>
+<p>A fair one-line description: a fast, careful, mid-sized model that anyone can run privately, and that isn’t close to the frontier on general capability.</p>
+
+<h2>Why Cohere isn’t at the frontier</h2>
+<h3>Reason 1: it chose a different product</h3>
+<p>From 2024 to mid-2026, Cohere’s leaders said they weren’t chasing artificial general intelligence, the idea of AI that matches people at everything. Co-founder Nick Frosst’s mantra, as BetaKit reported in May 2026, was four words: “not AGI but ROI.” ROI means return on investment.</p>
+<p>The company sells to banks, governments and other large organizations that want a model running on their own machines, with their data kept private. A model that fits on two GPUs is easy to deploy that way. It is also smaller than a frontier model by design.</p>
+
+<h3>Reason 2: the money gap</h3>
+<p>In the third quarter of 2026 alone, Anthropic spent US$9.86 billion on computing, according to Epoch AI’s reading of its filings. That is about US$107 million a day. About half of that quarter was a single US$5 billion payment, so it is a high-water mark, but the trend is steep: Epoch estimates the bill grows about four times a year.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Son meilleur modèle, Command A+, est sorti en mai 2026. N’importe qui peut le télécharger et l’utiliser commercialement. Sur l’indice général, il se trouve près du bas, mais cet indice ne mesure pas tout ce que Cohere vend :</p>
+<div class="tw"><table>
+<thead><tr><th>Mesure</th><th>Command A+</th><th>Ce que ça veut dire</th></tr></thead>
+<tbody>
+<tr><td>Note à l’indice général</td><td>6 (meneur : 65)</td><td>Loin de la pointe sur les tests généraux</td></tr>
+<tr><td>Éviter les réponses inventées</td><td>86 %</td><td>Solide; premier parmi les modèles comparés au lancement</td></tr>
+<tr><td>Vitesse</td><td>176 jetons par seconde</td><td>Deuxième plus rapide de 18 modèles comparables</td></tr>
+<tr><td>Matériel requis</td><td>Deux processeurs graphiques haut de gamme, selon Cohere</td><td>Assez petit pour tourner dans les locaux du client</td></tr>
+<tr><td>Licence</td><td>Apache 2.0</td><td>Libre d’utilisation, de modification et de vente</td></tr>
+</tbody></table></div>
+<p>Une description juste en une ligne : un modèle de taille moyenne, rapide et prudent, que n’importe qui peut exécuter en privé, et qui n’est pas proche de la pointe en capacité générale.</p>
+
+<h2>Pourquoi Cohere n’est pas à la pointe</h2>
+<h3>Raison 1 : elle a choisi un autre produit</h3>
+<p>De 2024 à la mi-2026, les dirigeants de Cohere disaient ne pas courir après l’intelligence artificielle générale, l’idée d’une IA qui égale l’humain en tout. Le mantra du cofondateur Nick Frosst, rapporté par BetaKit en mai 2026, tenait en quatre mots : « not AGI but ROI », soit le rendement de l’investissement plutôt que l’intelligence artificielle générale.</p>
+<p>L’entreprise vend à des banques, à des gouvernements et à d’autres grandes organisations qui veulent un modèle sur leurs propres machines, avec des données qui restent privées. Un modèle qui tient sur deux processeurs graphiques se déploie facilement de cette façon. Il est aussi, par conception, plus petit qu’un modèle de pointe.</p>
+
+<h3>Raison 2 : l’écart d’argent</h3>
+<p>Au seul troisième trimestre de 2026, Anthropic a dépensé 9,86 milliards de dollars américains en calcul, selon la lecture que fait Epoch AI de ses documents financiers. Ça représente environ 107 millions par jour. La moitié de ce trimestre tient à un seul paiement de 5 milliards, donc c’est un sommet, mais la pente est raide : Epoch estime que la facture quadruple à peu près chaque année.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-spend" aria-labelledby="t-spend">
+        <p class="ct" id="t-spend"><span data-l="en">One lab’s quarterly computing bill against Cohere’s whole funding history</span><span data-l="fr">La facture trimestrielle de calcul d’un seul laboratoire, face à tout le financement de Cohere</span></p>
+        <p class="cs"><span data-l="en">US dollars, billions. Anthropic’s spending on computing and infrastructure in each quarter; the last bar is everything Cohere raised in equity.</span><span data-l="fr">En milliards de dollars américains. Les dépenses d’Anthropic en calcul et en infrastructure à chaque trimestre; la dernière barre montre tous les capitaux levés par Cohere.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Sources: Epoch AI’s analysis of Anthropic’s S-1/A filing (November 18, 2026); the Cohere total is my sum of the rounds listed on Wikipedia.</span><span data-l="fr">Sources : analyse par Epoch AI du document S-1/A d’Anthropic (18 novembre 2026); le total de Cohere est ma somme des rondes énumérées sur Wikipédia.</span></p>
+      </figure>
+<script type="application/json" id="d-spend">
+{"max":9.86,"unit":"count","prefix":{"en":"US$","fr":""},"suffix":{"en":"B","fr":" G$ US"},
+ "head":{"en":"Period","fr":"Période"},
+ "series":[{"en":"Amount","fr":"Montant"}],
+ "rows":[
+  {"en":"Anthropic, Q1 2025","fr":"Anthropic, T1 2025","v":[0.94]},
+  {"en":"Anthropic, Q2 2025","fr":"Anthropic, T2 2025","v":[1.39]},
+  {"en":"Anthropic, Q3 2025","fr":"Anthropic, T3 2025","v":[2.05]},
+  {"en":"Anthropic, Q4 2025","fr":"Anthropic, T4 2025","v":[2.95]},
+  {"en":"Anthropic, Q1 2026","fr":"Anthropic, T1 2026","v":[3.39]},
+  {"en":"Anthropic, Q2 2026","fr":"Anthropic, T2 2026","v":[5.56]},
+  {"en":"Anthropic, Q3 2026","fr":"Anthropic, T3 2026","v":[9.86]},
+  {"en":"Cohere: all equity raised, 2021 to September 2025","fr":"Cohere : tous les capitaux levés, de 2021 à septembre 2025","v":[1.5]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<div class="tw"><table>
+<thead><tr><th>Cohere’s money</th><th>Amount</th><th>Equals this much of Anthropic’s bill</th></tr></thead>
+<tbody>
+<tr><td>All equity raised, 2021 to September 2025</td><td>About US$1.5 billion</td><td>About 14 days</td></tr>
+<tr><td>The federal stake</td><td>Up to C$1.6 billion</td><td>About 10 days</td></tr>
+<tr><td>The full 2026 round, if it reaches its target</td><td>Up to C$7 billion</td><td>About 45 days</td></tr>
+</tbody></table></div>
+<p>That is my arithmetic, at US$1 = C$1.447 and the daily rate of the third quarter of 2026.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<div class="tw"><table>
+<thead><tr><th>L’argent de Cohere</th><th>Montant</th><th>Équivaut à cette part de la facture d’Anthropic</th></tr></thead>
+<tbody>
+<tr><td>Tous les capitaux levés, de 2021 à septembre 2025</td><td>Environ 1,5 milliard de dollars américains</td><td>Environ 14 jours</td></tr>
+<tr><td>La participation fédérale</td><td>Jusqu’à 1,6 milliard de dollars canadiens</td><td>Environ 10 jours</td></tr>
+<tr><td>Toute la ronde de 2026, si elle atteint sa cible</td><td>Jusqu’à 7 milliards de dollars canadiens</td><td>Environ 45 jours</td></tr>
+</tbody></table></div>
+<p>C’est mon calcul, à 1 $ US = 1,447 $ CA et au rythme quotidien du troisième trimestre de 2026.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-stake" aria-labelledby="t-stake">
+        <p class="ct" id="t-stake"><span data-l="en">The federal stake inside Cohere’s funding round</span><span data-l="fr">La participation fédérale dans la ronde de Cohere</span></p>
+        <p class="cs"><span data-l="en">Canadian dollars, billions. Both figures are upper limits: the round targets up to C$7 billion.</span><span data-l="fr">En milliards de dollars canadiens. Les deux chiffres sont des plafonds : la ronde vise jusqu’à 7 milliards.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Sources: Cohere and the Prime Minister’s Office, October 29, 2026.</span><span data-l="fr">Sources : Cohere et le Cabinet du premier ministre, 29 octobre 2026.</span></p>
+      </figure>
+<script type="application/json" id="d-stake">
+{"type":"pie","unit":"count","prefix":{"en":"C$","fr":""},"suffix":{"en":"B","fr":" G$"},
+ "head":{"en":"Investor","fr":"Investisseur"},
+ "centre":{"en":"C$7B","fr":"7 G$"},"centreSub":{"en":"target","fr":"cible"},
+ "series":[{"en":"Amount","fr":"Montant"}],
+ "rows":[
+  {"en":"Government of Canada, up to","fr":"Gouvernement du Canada, jusqu’à","v":[1.6]},
+  {"en":"Other investors, rest of the target","fr":"Autres investisseurs, reste de la cible","v":[5.4]}
+ ]}
+</script>
+
+      <figure class="photo">
+        <img src="https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="" width="1600" height="900" loading="lazy">
+        <figcaption><span data-l="en">A server room. Photo: <a href="https://unsplash.com/photos/server-room-aisle-with-metal-equipment-racks-lVZjvw-u9V8">İsmail Enes Ayhan</a> on Unsplash.</span><span data-l="fr">Une salle de serveurs. Photo : <a href="https://unsplash.com/photos/server-room-aisle-with-metal-equipment-racks-lVZjvw-u9V8">İsmail Enes Ayhan</a>, Unsplash.</span></figcaption>
+      </figure>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<h3>Reason 3: computing at home</h3>
+<p>As of March 2025, Cohere didn’t train its large models in Canada, because it couldn’t get enough computing power here, The Logic reported. Its federally supported data centre in Ontario is built and run by CoreWeave, an American company.</p>
+
+<h2>What changed on October 29</h2>
+<p>On the day of the federal announcement, Cohere’s three founders published a new position:</p>
+<p class="note">“Our ambition is to build frontier models that compete with the best in the world.”</p>
+<p>They named the view they reject: “We call it frontier fatalism.” Their plan for the next twelve months includes releasing a new generation of models and beginning “frontier-scale training with allied partners.”</p>
+<p>Three cautions apply:</p>
+<ul>
+<li><strong>It’s an ambition, not a result.</strong> No Cohere model is near the top of a general index today.</li>
+<li><strong>The definition is theirs.</strong> The same post argues there are many “domain frontiers” and not one.</li>
+<li><strong>The timing matters.</strong> The post appeared on the day of a C$7 billion fundraising, so it also works as a pitch to investors.</li>
+</ul>
+<p>Note the last two words of the plan, too. “Allied partners” suggests Cohere doesn’t expect to do this with Canadian resources alone.</p>
+
+<h2>What Ottawa said, and didn’t say</h2>
+<p>The government’s release doesn’t claim Cohere will build a frontier model. It says the money will let Cohere “develop far more advanced models and products,” expand its computing in Canada and hire. The word “frontier” appears once, in a quote from Gomez.</p>
+<div class="tw"><table>
+<thead><tr><th>Cohere’s commitment</th><th>What the release says</th></tr></thead>
+<tbody>
+<tr><td>Jobs</td><td>At least 1,000 new technical jobs in Canada by 2030</td></tr>
+<tr><td>Computing</td><td>At least C$1.7 billion in additional Canadian infrastructure by 2030</td></tr>
+<tr><td>Headquarters</td><td>Stays incorporated and headquartered in Canada</td></tr>
+<tr><td>Reporting</td><td>Regular progress reports; money paid in stages</td></tr>
+</tbody></table></div>
+<p>Nothing in the release ties the money to a capability target, such as a score or a ranking. That’s my reading of it.</p>
+
+<h2>The bottom line</h2>
+<p>Canada has no frontier model. The reason isn’t a lack of talent or ideas. It’s that staying at the frontier now costs about US$100 million a day in computing alone, and Canada’s one large model-builder spent its first six years aiming at something else.</p>
+<p>Cohere now says it wants in, with allies. Whether that can work is the subject of part 2: could Canada build its own, alone, with partners, or the way Switzerland did?</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<h3>Raison 3 : le calcul au pays</h3>
+<p>En mars 2025, Cohere n’entraînait pas ses grands modèles au Canada, faute d’y trouver assez de puissance de calcul, rapportait The Logic. Son centre de données en Ontario, soutenu par le fédéral, est bâti et exploité par CoreWeave, une entreprise américaine.</p>
+
+<h2>Ce qui a changé le 29 octobre</h2>
+<p>Le jour de l’annonce fédérale, les trois fondateurs de Cohere ont publié une nouvelle position (en anglais; les traductions sont de moi) :</p>
+<p class="note">« Notre ambition est de bâtir des modèles de pointe capables de rivaliser avec les meilleurs au monde. »</p>
+<p>Ils ont nommé l’idée qu’ils rejettent : le « fatalisme de la frontière » (<em>frontier fatalism</em>). Leur plan pour les douze prochains mois comprend le lancement d’une nouvelle génération de modèles et le début d’un entraînement « à l’échelle de la pointe, avec des partenaires alliés ».</p>
+<p>Trois mises en garde :</p>
+<ul>
+<li><strong>C’est une ambition, pas un résultat.</strong> Aucun modèle de Cohere n’est près du sommet d’un indice général aujourd’hui.</li>
+<li><strong>La définition est la leur.</strong> Le même billet soutient qu’il existe plusieurs « frontières par domaine », et non une seule.</li>
+<li><strong>Le moment compte.</strong> Le billet est paru le jour d’une ronde de financement de 7 milliards de dollars canadiens; il sert donc aussi d’argumentaire pour les investisseurs.</li>
+</ul>
+<p>Remarquez aussi les derniers mots du plan. « Partenaires alliés » laisse entendre que Cohere ne compte pas y arriver avec les seules ressources canadiennes.</p>
+
+<h2>Ce qu’Ottawa a dit, et n’a pas dit</h2>
+<p>Le communiqué du gouvernement ne prétend pas que Cohere bâtira un modèle de pointe. Il dit que l’argent permettra à Cohere de développer des modèles et des produits beaucoup plus avancés, d’accroître sa puissance de calcul au Canada et d’embaucher. Dans la version anglaise que j’ai lue, le mot « frontier » apparaît une seule fois, dans une citation d’Aidan Gomez.</p>
+<div class="tw"><table>
+<thead><tr><th>Engagement de Cohere</th><th>Ce que dit le communiqué</th></tr></thead>
+<tbody>
+<tr><td>Emplois</td><td>Au moins 1 000 nouveaux emplois techniques au Canada d’ici 2030</td></tr>
+<tr><td>Calcul</td><td>Au moins 1,7 milliard de dollars canadiens d’infrastructure supplémentaire au Canada d’ici 2030</td></tr>
+<tr><td>Siège social</td><td>Reste constituée et établie au Canada</td></tr>
+<tr><td>Reddition de comptes</td><td>Rapports d’étape réguliers; argent versé par étapes</td></tr>
+</tbody></table></div>
+<p>Rien dans le communiqué ne lie l’argent à une cible de capacité, comme une note ou un rang. C’est ma lecture.</p>
+
+<h2>En résumé</h2>
+<p>Le Canada n’a pas de modèle de pointe. Ce n’est pas faute de talent ou d’idées. C’est que rester à la pointe coûte maintenant environ 100 millions de dollars américains par jour en calcul seulement, et que le seul grand constructeur de modèles au pays a passé ses six premières années à viser autre chose.</p>
+<p>Cohere dit maintenant vouloir en être, avec des alliés. Est-ce que ça peut fonctionner? C’est le sujet de la partie 2 : le Canada pourrait-il bâtir son propre modèle, seul, avec des partenaires, ou à la manière de la Suisse?</p>
+      </div>
+
+      <aside class="author-card">
+        <a href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="Heri" width="56" height="56"></a>
+        <div>
+          <p class="who"><span data-l="en">Written by</span><span data-l="fr">Écrit par</span> <a href="https://studiozenkai.com/post/about-heri/" rel="author">Heri</a></p>
+          <p class="bio"><span data-l="en">Founder of <a href="https://castoros.app">castoros.app</a> and <a href="https://mychallengecoin.app">mychallengecoin.app</a> · co-founder of MTLTechWatch and MTLNewtech</span><span data-l="fr">Fondateur de <a href="https://castoros.app">castoros.app</a> et de <a href="https://mychallengecoin.app">mychallengecoin.app</a> · cofondateur de MTLTechWatch et MTLNewtech</span></p>
+          <p class="about"><a href="https://studiozenkai.com/post/about-heri/" rel="author"><span data-l="en">About Heri →</span><span data-l="fr">À propos de Heri →</span></a></p>
+        </div>
+      </aside>
+
+      <aside class="cta">
+        <p><b><span data-l="en">Ask the four questions, then try it</span><span data-l="fr">Posez les quatre questions, puis essayez</span></b><span data-l="en">Who owns it, which law applies, what is kept, who can reach it. Free trial, no credit card, OpenAI-compatible.</span><span data-l="fr">À qui appartient-il, quelle loi s’applique, qu’est-ce qui est conservé, qui peut y accéder. Essai gratuit, sans carte de crédit, compatible OpenAI.</span></p>
+        <a class="btn btn-primary" href="/#claim" data-keep-lang><span data-l="en">Start free →</span><span data-l="fr">Commencer gratuitement →</span></a>
+      </aside>
+
+      <section class="more">
+        <h2><span data-l="en">Sources</span><span data-l="fr">Sources</span></h2>
+        <ul class="sources">
+          <li><span data-l="en">Leaderboard and scores:</span><span data-l="fr">Classement et notes :</span>
+            <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis leaderboard</a>,
+            <a href="https://artificialanalysis.ai/models/command-a-plus">Command A+ model page</a>,
+            <a href="https://artificialanalysis.ai/articles/cohere-launches-open-weights-model-command-a-more-than-a-year-since-the-command-a-release">Command A+ launch article</a>,
+            <a href="https://platform.claude.com/docs/en/models/opus-5-5/overview">Claude Opus 5.5 status</a>.</li>
+          <li><span data-l="en">Cohere:</span><span data-l="fr">Cohere :</span>
+            <a href="https://cohere.com/blog/who-gets-to-build-the-frontier-for-ai">“Who gets to build the frontier for AI”, October 29, 2026</a>,
+            <a href="https://betakit.com/canadas-ai-champion-cohere-is-standing-up-the-load-bearing-walls-of-our-economy/">BetaKit profile, May 2026</a>,
+            <a href="https://techcrunch.com/2026/04/25/why-cohere-is-merging-with-aleph-alpha/">TechCrunch on the Aleph Alpha merger</a>,
+            <a href="https://www.itpro.com/it-infrastructure/cloud-platforms/cohere-and-aleph-alpha-complete-merger-target-transatlantic-sovereignty-gains">ITPro on its completion</a>,
+            <a href="https://en.wikipedia.org/wiki/Cohere">Wikipedia: funding rounds</a>,
+            <a href="https://pulse2.com/cohere-announces-series-e-initial-close-targeting-up-to-c7-billion-at-c35-7-billion-valuation/">Pulse 2.0 on the valuation</a>,
+            <a href="https://thelogic.co/news/exclusive/cohere-ai-data-center-coreweave/">The Logic on training outside Canada</a>.</li>
+          <li><span data-l="en">Government:</span><span data-l="fr">Gouvernement :</span>
+            <a href="https://www.pm.gc.ca/en/news/news-releases/2026/10/29/canada-announces-landmark-investment-cohere-scale-secure-sovereign-ai">Prime Minister’s Office release, October 29, 2026</a>.</li>
+          <li><span data-l="en">Spending:</span><span data-l="fr">Dépenses :</span>
+            <a href="https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth">Epoch AI: Anthropic and OpenAI compute spending</a>.</li>
+          <li><span data-l="en">Top 25 by country:</span><span data-l="fr">Les 25 premiers par pays :</span>
+            <a href="https://venturebeat.com/technology/miami-startup-subquadratic-claims-1-000x-ai-efficiency-gain-with-subq-model-researchers-demand-independent-proof">VentureBeat on Subquadratic, a Miami company</a>.</li>
+        </ul>
+      </section>
+
+      <section class="more">
+        <h2><span data-l="en">Also on the blog</span><span data-l="fr">Aussi sur le blogue</span></h2>
+        <ul class="posts">
+      <li><a href="/blog/open-weights-sovereign-ai/" data-keep-lang>
+        <h3><span data-l="en">A model with a foreign passport: open weights and sovereign AI</span><span data-l="fr">Un modèle au passeport étranger : poids ouverts et IA souveraine</span></h3>
+        <p><span data-l="en">Most open-weight models come from China, the United States or France. What open weights are, what their licences allow, whether a foreign model can serve a sovereign Canada, and how engineers make its answers trustworthy.</span><span data-l="fr">La plupart des modèles à poids ouverts viennent de Chine, des États-Unis ou de France. Ce que sont les poids ouverts, ce que permettent leurs licences, si un modèle étranger peut servir un Canada souverain, et comment rendre ses réponses fiables.</span></p>
+        <p class="meta"><span data-l="en">Models and sovereignty</span><span data-l="fr">Modèles et souveraineté</span> · <time datetime="2026-12-17"><span data-l="en">December 17, 2026</span><span data-l="fr">17 décembre 2026</span></time> · <span data-l="en">15 min read</span><span data-l="fr">15 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/reading-the-label/" data-keep-lang>
+        <h3><span data-l="en">Reading the label: what 35B, Q4 and LoRA mean, and how open models compare with Claude, Gemini and GPT</span><span data-l="fr">Lire l’étiquette : ce que veulent dire 35B, Q4 et LoRA, et comment les modèles ouverts se comparent à Claude, Gemini et GPT</span></h3>
+        <p><span data-l="en">A plain-language guide for people who buy AI rather than build it: how a model is made, what parameters, quantization, GGUF and LoRA mean, how far open-weight models trail Claude, Gemini and GPT, and what to check before choosing one. With an interactive lab.</span><span data-l="fr">Un guide en langage clair pour ceux qui achètent de l’IA plutôt que de la bâtir : comment on fabrique un modèle, ce que veulent dire paramètres, quantification, GGUF et LoRA, quel retard ont les modèles ouverts sur Claude, Gemini et GPT, et quoi vérifier avant d’en choisir un. Avec un labo interactif.</span></p>
+        <p class="meta"><span data-l="en">Models explained</span><span data-l="fr">Les modèles expliqués</span> · <time datetime="2026-12-21"><span data-l="en">December 21, 2026</span><span data-l="fr">21 décembre 2026</span></time> · <span data-l="en">28 min read</span><span data-l="fr">28 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/why-sovereign-ai/" data-keep-lang>
+        <h3><span data-l="en">Why sovereign AI: two worst cases, and what 24 providers and 13 governments say</span><span data-l="fr">Pourquoi l’IA souveraine : deux pires scénarios, et ce qu’en disent 24 fournisseurs et 13 gouvernements</span></h3>
+        <p><span data-l="en">A clinic and a solo developer, and the day their AI provider became their problem. Then the reasons for sovereign AI, counted.</span><span data-l="fr">Une clinique et une développeuse solo, et le jour où leur fournisseur d’IA est devenu leur problème. Ensuite, les raisons de l’IA souveraine, comptées.</span></p>
+        <p class="meta"><span data-l="en">Why sovereign AI</span><span data-l="fr">Pourquoi l’IA souveraine</span> · <time datetime="2026-12-13"><span data-l="en">December 13, 2026</span><span data-l="fr">13 décembre 2026</span></time> · <span data-l="en">9 min read</span><span data-l="fr">9 min de lecture</span></p>
+      </a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 St-LaurentAI inc. · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
+    <span><a href="/" data-keep-lang><span data-l="en">Home</span><span data-l="fr">Accueil</span></a> · <a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="/#faq" data-keep-lang>FAQ</a></span>
+  </div>
+</footer>
+<script src="/blog/blog.js"></script>
+<script src="/blog/charts.js"></script>
+</body>
+</html>

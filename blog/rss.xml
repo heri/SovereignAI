@@ -6,7 +6,16 @@
   <atom:link href="https://stlaurentai.ca/blog/rss.xml" rel="self" type="application/rss+xml"/>
   <description>How we think about AI in Canada: how we handle your data, why we build in Québec, and who the service is for.</description>
   <language>en-ca</language>
-  <lastBuildDate>Mon, 21 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <item>
+    <title>Canada helped invent modern AI. Why doesn’t it have a frontier model?</title>
+    <link>https://stlaurentai.ca/blog/why-no-frontier-model/</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/why-no-frontier-model/</guid>
+    <pubDate>Thu, 24 Dec 2026 10:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
+    <category>Sovereign models</category>
+    <description>What a frontier model is, who has one, where Cohere ranks and why, and what changed when Ottawa invested up to $1.6 billion. Part 1 of a three-part series on whether Canada can have its own model.</description>
+  </item>
   <item>
     <title>Reading the label: what 35B, Q4 and LoRA mean, and how open models compare with Claude, Gemini and GPT</title>
     <link>https://stlaurentai.ca/blog/reading-the-label/</link>

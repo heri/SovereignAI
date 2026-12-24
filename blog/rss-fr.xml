@@ -6,7 +6,16 @@
   <atom:link href="https://stlaurentai.ca/blog/rss-fr.xml" rel="self" type="application/rss+xml"/>
   <description>Notre façon de voir l’IA au Canada : comment nous traitons vos données, pourquoi nous bâtissons au Québec, et à qui s’adresse le service.</description>
   <language>fr-ca</language>
-  <lastBuildDate>Mon, 21 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <item>
+    <title>Le Canada a contribué à inventer l’IA moderne. Pourquoi n’a-t-il pas de modèle de pointe?</title>
+    <link>https://stlaurentai.ca/blog/why-no-frontier-model/?lang=fr</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/why-no-frontier-model/?lang=fr</guid>
+    <pubDate>Thu, 24 Dec 2026 10:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
+    <category>Modèles souverains</category>
+    <description>Ce qu’est un modèle de pointe, qui en a un, où se classe Cohere et pourquoi, et ce qui a changé quand Ottawa a investi jusqu’à 1,6 milliard de dollars. Première partie d’une série de trois sur la possibilité d’un modèle canadien.</description>
+  </item>
   <item>
     <title>Lire l’étiquette : ce que veulent dire 35B, Q4 et LoRA, et comment les modèles ouverts se comparent à Claude, Gemini et GPT</title>
     <link>https://stlaurentai.ca/blog/reading-the-label/?lang=fr</link>

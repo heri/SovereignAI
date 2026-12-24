@@ -121,6 +121,24 @@ figure.chart .cs{font-size:14px;color:var(--muted);margin:0 0 18px}
 .chart td.num{font-family:var(--mono);white-space:nowrap;color:var(--text)}
 .chart .src{font-size:12.5px;color:var(--dim);margin:12px 0 0}
 @media (max-width:640px){.chart .row{grid-template-columns:1fr;gap:4px}}
+/* pie charts (same script, "type":"pie") */
+.chart .pie-wrap{display:grid;grid-template-columns:190px 1fr;gap:30px;align-items:center}
+.chart .pie{position:relative;width:190px;height:190px;border-radius:50%;opacity:0;transform:rotate(-40deg) scale(.9);transition:opacity .6s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.chart.in .pie{opacity:1;transform:none}
+.chart .pie .hole{position:absolute;inset:27%;border-radius:50%;background:var(--panel);display:grid;place-content:center;text-align:center}
+.chart .pie .hole b{font:700 24px/1.1 var(--display);color:var(--text)}
+.chart .pie .hole span{font-size:12.5px;color:var(--muted)}
+.chart .pl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.chart .pl li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;font-size:14.5px;color:var(--text);margin:0}
+.chart .pl .sw{background:var(--c)}
+.chart .pl .sw.none{background:none;border:1.5px solid var(--dim)}
+.chart .pl .pv{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap}
+@media (max-width:640px){.chart .pie-wrap{grid-template-columns:1fr;justify-items:center}.chart .pl{width:100%}}
+@media (prefers-reduced-motion:reduce){.chart .pie{transition:none}}
+/* photos in articles */
+figure.photo{margin:28px 0 32px}
+figure.photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+figure.photo figcaption{font-size:13px;color:var(--dim);margin-top:8px}
 @media (prefers-reduced-motion:reduce){.chart .bar,.chart .val{transition:none}}
 
 /* sources */

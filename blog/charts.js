@@ -28,7 +28,25 @@
       plot.before(lg);
     }
 
-    plot.innerHTML = data.rows.map((r, ri) => {
+    /* Pie: "type":"pie", one value per row, optional "centre"/"centreSub" text for the middle */
+    const pie = data.type === "pie";
+    if (pie) {
+      const cols = ["#4d8bff", "#e76624", "#00a888", "#6b7a96"];
+      const total = data.rows.reduce((t, r) => t + r.v[0], 0);
+      let at = 0;
+      const stops = [];
+      data.rows.forEach((r, i) => {
+        if (!r.v[0]) return;
+        const end = at + (r.v[0] / total) * 360;
+        stops.push(`${cols[i % cols.length]} ${at}deg ${end - 1}deg`, `var(--panel) ${end - 1}deg ${end}deg`);
+        at = end;
+      });
+      const pct = v => { const n = Math.round((v / total) * 100); return bi({en: `${n}%`, fr: `${n} %`}); };
+      const mid = data.centre ? `<div class="hole"><b>${bi(data.centre)}</b>${data.centreSub ? `<span>${bi(data.centreSub)}</span>` : ""}</div>` : `<div class="hole"></div>`;
+      plot.classList.add("pie-wrap");
+      plot.innerHTML = `<div class="pie" style="background:conic-gradient(${stops.join(",")})">${mid}</div><ul class="pl">` +
+        data.rows.map((r, i) => `<li><i class="sw${r.v[0] ? "" : " none"}" style="--c:${cols[i % cols.length]}"></i><span class="pn">${bi(r)}</span><span class="pv">${fmt(r.v[0], data)} · ${pct(r.v[0])}</span></li>`).join("") + `</ul>`;
+    } else plot.innerHTML = data.rows.map((r, ri) => {
       const bars = r.v.map((v, si) => {
         const w = (v / data.max) * 100;
         const label = data.unit === "pct" ? fmt(v, data) : `${fmt(v, data)}${data.of ? ` <span class="of">${bi(data.of)}</span>` : ""}`;
