@@ -85,6 +85,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .stats b{display:block;font:700 34px/1.1 var(--display);letter-spacing:-.02em;color:var(--text)}
 .stats span{display:block;font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:6px}
 .stats.three{grid-template-columns:repeat(3,1fr)}
+.stats.txt b{font-size:26px}
+.stats b span{font:inherit;color:inherit;margin:0}
 @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.stats.three{grid-template-columns:1fr}}
 
 /* animated bar charts (blog/charts.js) */

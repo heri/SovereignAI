@@ -45,7 +45,7 @@
       const mid = data.centre ? `<div class="hole"><b>${bi(data.centre)}</b>${data.centreSub ? `<span>${bi(data.centreSub)}</span>` : ""}</div>` : `<div class="hole"></div>`;
       plot.classList.add("pie-wrap");
       plot.innerHTML = `<div class="pie" style="background:conic-gradient(${stops.join(",")})">${mid}</div><ul class="pl">` +
-        data.rows.map((r, i) => `<li><i class="sw${r.v[0] ? "" : " none"}" style="--c:${cols[i % cols.length]}"></i><span class="pn">${bi(r)}</span><span class="pv">${fmt(r.v[0], data)} · ${pct(r.v[0])}</span></li>`).join("") + `</ul>`;
+        data.rows.map((r, i) => `<li><i class="sw${r.v[0] ? "" : " none"}" style="--c:${cols[i % cols.length]}"></i><span class="pn">${bi(r)}</span><span class="pv">${data.unit === "pct" ? fmt(r.v[0], data) : `${fmt(r.v[0], data)} · ${pct(r.v[0])}`}</span></li>`).join("") + `</ul>`;
     } else plot.innerHTML = data.rows.map((r, ri) => {
       const bars = r.v.map((v, si) => {
         const w = (v / data.max) * 100;

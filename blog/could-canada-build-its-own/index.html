@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Could Canada build its own? Alone, with allies, or the Swiss way · StLaurentAI" data-title-fr="Le Canada pourrait-il bâtir le sien? Seul, avec des alliés ou à la manière suisse · StLaurentAI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Could Canada build its own? Alone, with allies, or the Swiss way · StLaurentAI</title>
+<meta name="description" content="Three ways Canada could try to build a near-frontier AI model, what each costs, and where each one breaks. Part 2 of a three-part series on whether Canada can have its own model.">
+<meta name="author" content="Heri Rakotomalala">
+<link rel="canonical" href="https://stlaurentai.ca/blog/could-canada-build-its-own/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Could Canada build its own? Alone, with allies, or the Swiss way · StLaurentAI">
+<meta property="og:description" content="Three ways Canada could try to build a near-frontier AI model, what each costs, and where each one breaks. Part 2 of a three-part series on whether Canada can have its own model.">
+<meta property="og:url" content="https://stlaurentai.ca/blog/could-canada-build-its-own/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1578973615934-8d9cdb0792b4?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<meta property="og:site_name" content="StLaurentAI">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7bff'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="StLaurentAI blog" href="/blog/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Blogue de StLaurentAI" href="/blog/rss-fr.xml">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-keep-lang aria-label="StLaurentAI"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d7bff"/><path d="M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="15" r="2.6" fill="#fff"/></svg> StLaurentAI</a>
+    <div class="navlinks">
+      <a href="/#api" data-keep-lang>API</a>
+      <a href="/#sovereignty" data-keep-lang><span data-l="en">Sovereignty</span><span data-l="fr">Souveraineté</span></a>
+      <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a>
+      <a class="keep" href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set="en" aria-label="English">EN</button>
+      <button type="button" data-set="fr" aria-label="Français">FR</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/#claim" data-keep-lang><span data-l="en">Try it free</span><span data-l="fr">Essai gratuit</span></a>
+  </div>
+</nav>
+<main id="main">
+  <div class="wrap">
+    <article>
+      <p class="kicker"><a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <span data-l="en">Sovereign models, part 2 of 3</span><span data-l="fr">Modèles souverains, partie 2 de 3</span></p>
+      <h1 data-l="en">Could Canada build its own? Alone, with allies, or the Swiss way</h1><h1 data-l="fr">Le Canada pourrait-il bâtir le sien? Seul, avec des alliés ou à la manière suisse</h1>
+      <p class="meta byline"><a class="author" href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="" width="24" height="24">Heri</a> · <time datetime="2026-12-28"><span data-l="en">December 28, 2026</span><span data-l="fr">28 décembre 2026</span></time> · <span data-l="en">9 min read</span><span data-l="fr">9 min de lecture</span></p>
+
+      <figure class="photo">
+        <img src="https://images.unsplash.com/photo-1578973615934-8d9cdb0792b4?w=1600&amp;h=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="" width="1600" height="900" loading="eager">
+        <figcaption><span data-l="en">Parliament Hill, Ottawa. Photo: <a href="https://unsplash.com/photos/canadian-flag-on-parliament-hill-ottawa-C2keINMOhIE">Jason Hafso</a> on Unsplash.</span><span data-l="fr">La colline du Parlement, à Ottawa. Photo : <a href="https://unsplash.com/photos/canadian-flag-on-parliament-hill-ottawa-C2keINMOhIE">Jason Hafso</a>, Unsplash.</span></figcaption>
+      </figure>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="note"><strong>Disclosure:</strong> I run StLaurentAI, which sells access to open-weight models hosted in Québec. I have a commercial interest in where this series ends up.</p>
+
+<p class="lede"><a href="/blog/why-no-frontier-model/" data-keep-lang>Part 1</a> ended on a question. Canada has no frontier model, and Cohere, its one large model-builder, now says it wants to build one “with allied partners.” So could Canada build its own?</p>
+
+<p>There are three ways to try: alone, with allies, or the way Switzerland did. I looked at each.</p>
+
+<p><strong>The short answer:</strong> Canada could train a model. But each route to one <em>near the frontier</em> fails a different test. Going alone fails on cost and speed. An alliance fails on politics and time. The Swiss route works, but only because it aims lower.</p>
+
+<h2>First, what “building our own” means</h2>
+<p>People use “sovereign model” for three different things. This is my own split, and it matters for the rest of the series.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Meaning</th><th>What it is</th><th>Does Canada have it today?</th></tr></thead>
+<tbody>
+<tr><td><strong>Hosted here</strong></td><td>The model runs on machines in Canada, under Canadian law</td><td>Yes</td></tr>
+<tr><td><strong>Controlled here</strong></td><td>Canada holds a full copy and can change it or keep running it, whatever the maker does</td><td>Yes, with any open-weight model</td></tr>
+<tr><td><strong>Built here</strong></td><td>Canadians trained it, and decided what it learned from</td><td>Only Cohere’s models, which aren’t near the frontier</td></tr>
+</tbody></table></div>
+
+<p>This post is about the third meaning, at near-frontier level. “Near-frontier” means no more than about a year behind the best models.</p>
+
+<h2>Route 1: going alone</h2>
+<h3>What it costs</h3>
+<p>Nobody has published a costed Canadian plan. The figures below are estimates from the research behind this series, built from public data on what other labs and countries spend. Treat them as orders of magnitude.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="note"><strong>Divulgation :</strong> je dirige StLaurentAI, qui vend l’accès à des modèles à poids ouverts hébergés au Québec. J’ai un intérêt commercial dans la conclusion de cette série.</p>
+
+<p class="lede">La <a href="/blog/why-no-frontier-model/" data-keep-lang>première partie</a> se terminait sur une question. Le Canada n’a pas de modèle de pointe, et Cohere, son seul grand fabricant de modèles, dit maintenant vouloir en bâtir un « avec des partenaires alliés ». Le Canada pourrait-il donc bâtir le sien?</p>
+
+<p>Il y a trois façons d’essayer : seul, avec des alliés, ou à la manière de la Suisse. J’ai examiné chacune.</p>
+
+<p><strong>La réponse courte :</strong> le Canada pourrait entraîner un modèle. Mais chaque voie vers un modèle <em>proche de la pointe</em> échoue à un test différent. Seul, c’est le coût et la vitesse. En alliance, c’est la politique et le temps. La voie suisse fonctionne, mais seulement parce qu’elle vise plus bas.</p>
+
+<h2>D’abord, ce que veut dire « bâtir le nôtre »</h2>
+<p>On emploie « modèle souverain » pour trois choses différentes. Ce découpage est le mien, et il compte pour le reste de la série.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Sens</th><th>Ce que c’est</th><th>Le Canada l’a-t-il aujourd’hui?</th></tr></thead>
+<tbody>
+<tr><td><strong>Hébergé ici</strong></td><td>Le modèle tourne sur des machines au Canada, sous le droit canadien</td><td>Oui</td></tr>
+<tr><td><strong>Contrôlé ici</strong></td><td>Le Canada en détient une copie complète et peut la modifier ou continuer de l’utiliser, quoi que fasse le fabricant</td><td>Oui, avec n’importe quel modèle à poids ouverts</td></tr>
+<tr><td><strong>Bâti ici</strong></td><td>Des Canadiens l’ont entraîné et ont décidé de quoi il a appris</td><td>Seulement les modèles de Cohere, qui ne sont pas proches de la pointe</td></tr>
+</tbody></table></div>
+
+<p>Ce billet porte sur le troisième sens, à un niveau proche de la pointe. « Proche de la pointe » veut dire au plus un an environ derrière les meilleurs modèles.</p>
+
+<h2>Voie 1 : y aller seul</h2>
+<h3>Ce que ça coûte</h3>
+<p>Personne n’a publié de plan canadien chiffré. Les chiffres ci-dessous sont des estimations tirées de la recherche derrière cette série, bâties à partir de données publiques sur ce que dépensent d’autres laboratoires et d’autres pays. Voyez-y des ordres de grandeur.</p>
+      </div>
+
+      <div class="stats txt">
+        <div><b><span data-l="en">C$3–10B</span><span data-l="fr">3 à 10 G$</span></b><span data-l="en">to reach the level of a 2026 frontier model, once</span><span data-l="fr">pour atteindre une fois le niveau d’un modèle de pointe de 2026</span></div>
+        <div><b><span data-l="en">C$4–8B</span><span data-l="fr">4 à 8 G$</span></b><span data-l="en">a year, and rising, to stay within a year of the frontier</span><span data-l="fr">par année, et en hausse, pour rester à moins d’un an de la pointe</span></div>
+        <div><b><span data-l="en">14–25K</span><span data-l="fr">14 à 25 k</span></b><span data-l="en">high-end GPUs for the final training run</span><span data-l="fr">processeurs graphiques (GPU) haut de gamme pour l’entraînement final</span></div>
+        <div><b><span data-l="en">~2 years</span><span data-l="fr">~2 ans</span></b><span data-l="en">behind the frontier on the day that one-time model shipped</span><span data-l="fr">de retard sur la pointe le jour où ce modèle sortirait</span></div>
+      </div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Two different goals hide in those numbers.</p>
+<p><strong>Reaching a fixed level once</strong> gets cheaper every year. The benchmark I used is Claude Opus 5.5, the top public model in September 2026. If Canada matched it in 2028, the model would arrive about two years behind the frontier of that day.</p>
+<p><strong>Keeping up</strong> gets more expensive every year. The cost of frontier training runs has grown about 3.5 times a year, by <a href="https://epoch.ai/trends">Epoch AI’s count</a>. Staying 6 to 12 months behind would cost about C$20 billion to C$40 billion over five years.</p>
+<p>The closest foreign comparison is South Korea. Its government proposed about C$5 billion of state money for 2027, with matching private money, according to <a href="https://www.koreatimes.co.kr/business/tech-science/20261005/korea-to-launch-35-bil-frontier-ai-project-next-year">The Korea Times</a>. The stated aim is to compete with leading Chinese open-source models. It isn’t aiming at the American frontier.</p>
+
+<h3>Most of the computing goes to experiments</h3>
+<p>The final training run is the small part of the bill. At OpenAI in 2024, final runs used about a tenth of research computing, according to <a href="https://epoch.ai/gradient-updates/r-and-d-vs-training-compute">Epoch AI</a>. The rest went to experiments, failed attempts and later training stages.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Deux objectifs différents se cachent dans ces chiffres.</p>
+<p><strong>Atteindre une fois un niveau fixe</strong> coûte moins cher chaque année. Le repère que j’ai utilisé est Claude Opus 5.5, le meilleur modèle public en septembre 2026. Si le Canada l’égalait en 2028, le modèle arriverait avec environ deux ans de retard sur la pointe de ce jour-là.</p>
+<p><strong>Suivre le rythme</strong> coûte plus cher chaque année. Le coût des entraînements de pointe a été multiplié par environ 3,5 par année, selon <a href="https://epoch.ai/trends">Epoch AI</a>. Rester de 6 à 12 mois derrière coûterait environ 20 à 40 milliards de dollars canadiens sur cinq ans.</p>
+<p>La comparaison étrangère la plus proche est la Corée du Sud. Son gouvernement a proposé environ 5 milliards de dollars canadiens de fonds publics pour 2027, avec autant de fonds privés, selon <a href="https://www.koreatimes.co.kr/business/tech-science/20261005/korea-to-launch-35-bil-frontier-ai-project-next-year">The Korea Times</a>. Le but déclaré est de rivaliser avec les meilleurs modèles ouverts chinois. Il ne vise pas la pointe américaine.</p>
+
+<h3>La plus grande part du calcul va aux expériences</h3>
+<p>L’entraînement final est la petite partie de la facture. Chez OpenAI en 2024, les entraînements finaux ont pris environ un dixième du calcul de recherche, selon <a href="https://epoch.ai/gradient-updates/r-and-d-vs-training-compute">Epoch AI</a>. Le reste est allé aux expériences, aux essais ratés et aux étapes d’entraînement ultérieures.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-compute" aria-labelledby="t-compute">
+        <p class="ct" id="t-compute"><span data-l="en">Where a lab’s research computing goes</span><span data-l="fr">Où va le calcul de recherche d’un laboratoire</span></p>
+        <p class="cs"><span data-l="en">OpenAI, 2024. Share of research computing.</span><span data-l="fr">OpenAI, 2024. Part du calcul de recherche.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Epoch AI, March 2026. Two Chinese labs in the same study spent 12% and 23% on final runs.</span><span data-l="fr">Source : Epoch AI, mars 2026. Deux laboratoires chinois de la même étude y ont consacré 12 % et 23 %.</span></p>
+      </figure>
+<script type="application/json" id="d-compute">
+{"type":"pie","unit":"pct",
+ "head":{"en":"Use","fr":"Usage"},
+ "centre":{"en":"1/10","fr":"1/10"},"centreSub":{"en":"final runs","fr":"finaux"},
+ "series":[{"en":"Share of research computing","fr":"Part du calcul de recherche"}],
+ "rows":[
+  {"en":"Experiments, failed attempts and other research","fr":"Expériences, essais ratés et autre recherche","v":[90.4]},
+  {"en":"Final training runs","fr":"Entraînements finaux","v":[9.6]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>A budget that only covers one clean training run will fall short by several times.</p>
+<h3>The chips</h3>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Un budget qui ne couvre qu’un seul entraînement sans accroc sera plusieurs fois trop petit.</p>
+<h3>Les puces</h3>
+      </div>
+
+      <figure class="chart" data-chart="d-gpus" aria-labelledby="t-gpus">
+        <p class="ct" id="t-gpus"><span data-l="en">High-end GPUs: needed and available</span><span data-l="fr">GPU haut de gamme : besoins et disponibilité</span></p>
+        <p class="cs"><span data-l="en">Training-class chips. Hover or tab to a bar for details.</span><span data-l="fr">Puces de classe entraînement. Survolez une barre ou naviguez-y au clavier pour les détails.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Estimates from the research behind this series. The Canadian figure is the midpoint of what could be documented.</span><span data-l="fr">Estimations tirées de la recherche derrière cette série. Le chiffre canadien est le milieu de ce qui a pu être recensé.</span></p>
+      </figure>
+<script type="application/json" id="d-gpus">
+{"max":25000,"unit":"count",
+ "head":{"en":"Item","fr":"Élément"},"whoHead":{"en":"Note","fr":"Note"},
+ "series":[{"en":"GPUs","fr":"GPU"}],
+ "rows":[
+  {"en":"Near-frontier run, high estimate","fr":"Entraînement proche de la pointe, estimation haute","v":[25000],"who":{"en":"Estimate from the research behind this series","fr":"Estimation tirée de la recherche derrière cette série"}},
+  {"en":"Near-frontier run, low estimate","fr":"Entraînement proche de la pointe, estimation basse","v":[14000],"who":{"en":"Estimate from the research behind this series","fr":"Estimation tirée de la recherche derrière cette série"}},
+  {"en":"Switzerland’s largest Apertus run","fr":"Plus grand entraînement d’Apertus, en Suisse","v":[4096],"who":{"en":"Apertus technical report","fr":"Rapport technique d’Apertus"}},
+  {"en":"Documented in Canadian-operated facilities","fr":"Recensés dans des installations exploitées au Canada","v":[3500],"who":{"en":"About 3,000 to 4,000, spread across many sites","fr":"Environ 3 000 à 4 000, répartis sur plusieurs sites"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>The run needs four to eight times more training-class chips than I could document in Canadian-operated facilities, and those chips sit in many places. A training run needs them in one.</p>
+<p>Electricity isn’t the problem. The run would draw 33 to 59 megawatts for about 100 days, which is small next to any provincial grid.</p>
+
+<h3>The data myth</h3>
+<p>A common objection is that there isn’t enough Canadian text to train a model. That’s true, and it doesn’t matter.</p>
+<p>No country trains on its own text. A modern model reads about 15 trillion tokens (word-pieces). Clearly usable Canadian text is an estimated 30 to 90 billion tokens, or about 0.2% to 0.6% of that. Switzerland’s model, covered below, trained on global web data and added a thin Swiss layer at the end.</p>
+<p>So the shortage rules out a model trained <em>purely</em> on Canadian content. It doesn’t rule out a model trained in Canada.</p>
+
+<h3>The real blockers</h3>
+<div class="tw"><table>
+<thead><tr><th>Blocker</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td><strong>Experienced people who stay</strong></td><td>Canada has many researchers, but few people who have led a large training run. They can be hired away at any time</td></tr>
+<tr><td><strong>A legal basis for training</strong></td><td>No Canadian law or ruling clearly permits or forbids training on copyrighted text</td></tr>
+<tr><td><strong>Chips and a site</strong></td><td>Supply is committed years ahead, mostly to a handful of American firms</td></tr>
+<tr><td><strong>A customer</strong></td><td>Federal demand for AI models is small next to the cost</td></tr>
+<tr><td><strong>The moving target</strong></td><td>Whatever Canada builds is measured against a frontier that moves every few months</td></tr>
+</tbody></table></div>
+
+<p><strong>Verdict on going alone:</strong> Canada could reach a named model’s level once, late, for single-digit billions. It couldn’t stay near the frontier alone.</p>
+
+<h2>Route 2: with allies</h2>
+<h3>What exists so far</h3>
+<p>In December 2026, British officials were reported to be exploring sovereign models built with other countries. The Financial Times broke the story, and I’ve read only <a href="https://www.resultsense.com/news/2026-12-22-uk-allies-sovereign-ai-models-britgpt/">a summary of it</a>. A former official named Canada, France, Germany, Japan and South Korea as possible partners. Australia wasn’t on the list.</p>
+<p>The same summary quotes Sarah Munby, formerly the top official in the UK’s science department. She said building with other countries is “economically and financially more plausible but politically even more implausible.”</p>
+<p>No government has committed money to a shared model.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Initiative</th><th>What it is</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><strong>UK “look to allies”</strong></td><td>Officials exploring joint models</td><td>No budget before autumn 2027</td></tr>
+<tr><td><strong>Canada–Germany Sovereign Technology Alliance</strong></td><td>Aims include work “on common AI models”</td><td>Two members, no budget, per <a href="https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/minister-solomon-concludes-visit-to-germany-to-advance-canadas-international-ai-partnerships.html">ISED</a></td></tr>
+<tr><td><strong>Bengio and 28 co-authors’ blueprint</strong></td><td>Argues a multinational lab “is the only viable path”</td><td><a href="https://aigi.ox.ac.uk/wp-content/uploads/2025/11/blueprint_for_multinational_ai_development.pdf">A paper</a>, with no members or money</td></tr>
+<tr><td><strong>“CERN for AI”</strong></td><td>€30–35 billion over three years</td><td><a href="https://cfg.eu/building-cern-for-ai">A think-tank proposal</a></td></tr>
+<tr><td><strong>European Future AI Initiative</strong></td><td>Seven governments, over €1 billion</td><td><a href="https://www.elysee.fr/emmanuel-macron/2026/12/02/europe-launches-efai-a-landmark-public-private-venture-to-pioneer-sovereign-ai-research">Launched</a>, but for research “beyond large language models”</td></tr>
+</tbody></table></div>
+
+<h3>The pooled money</h3>
+<p>I added up the public AI money that Canada, the UK, Australia and France have announced. It comes to roughly US$7 billion to US$8 billion over about five years. Little of it is set aside for training a model.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>L’entraînement exige de quatre à huit fois plus de puces de classe entraînement que ce que j’ai pu recenser dans des installations exploitées au Canada, et ces puces sont dispersées. Un entraînement les veut au même endroit.</p>
+<p>L’électricité n’est pas le problème. L’entraînement tirerait de 33 à 59 mégawatts pendant environ 100 jours, ce qui est peu à côté de n’importe quel réseau provincial.</p>
+
+<h3>Le mythe des données</h3>
+<p>On objecte souvent qu’il n’y a pas assez de texte canadien pour entraîner un modèle. C’est vrai, et ça n’a pas d’importance.</p>
+<p>Aucun pays n’entraîne un modèle sur ses seuls textes. Un modèle moderne lit environ 15 000 milliards de jetons (des fragments de mots). Le texte canadien clairement utilisable est estimé à 30 à 90 milliards de jetons, soit environ 0,2 % à 0,6 % de ce total. Le modèle suisse, présenté plus bas, a été entraîné sur des données du web mondial, avec une mince couche suisse ajoutée à la fin.</p>
+<p>La pénurie exclut donc un modèle entraîné <em>uniquement</em> sur du contenu canadien. Elle n’exclut pas un modèle entraîné au Canada.</p>
+
+<h3>Les vrais obstacles</h3>
+<div class="tw"><table>
+<thead><tr><th>Obstacle</th><th>Pourquoi il compte</th></tr></thead>
+<tbody>
+<tr><td><strong>Des gens d’expérience qui restent</strong></td><td>Le Canada a beaucoup de chercheurs, mais peu de gens qui ont dirigé un grand entraînement. On peut les recruter ailleurs à tout moment</td></tr>
+<tr><td><strong>Une base juridique pour l’entraînement</strong></td><td>Aucune loi ni décision canadienne ne permet ou n’interdit clairement l’entraînement sur des textes protégés par le droit d’auteur</td></tr>
+<tr><td><strong>Des puces et un site</strong></td><td>L’offre est réservée des années d’avance, surtout par une poignée d’entreprises américaines</td></tr>
+<tr><td><strong>Un client</strong></td><td>La demande fédérale en modèles d’IA est petite à côté du coût</td></tr>
+<tr><td><strong>La cible qui bouge</strong></td><td>Tout ce que le Canada bâtit se mesure à une pointe qui avance tous les quelques mois</td></tr>
+</tbody></table></div>
+
+<p><strong>Verdict, seul :</strong> le Canada pourrait atteindre une fois le niveau d’un modèle donné, en retard, pour quelques milliards. Il ne pourrait pas rester proche de la pointe seul.</p>
+
+<h2>Voie 2 : avec des alliés</h2>
+<h3>Ce qui existe jusqu’ici</h3>
+<p>En décembre 2026, on a rapporté que des responsables britanniques étudiaient des modèles souverains bâtis avec d’autres pays. Le Financial Times a sorti la nouvelle, et je n’en ai lu qu’<a href="https://www.resultsense.com/news/2026-12-22-uk-allies-sovereign-ai-models-britgpt/">un résumé</a>. Un ancien responsable a nommé le Canada, la France, l’Allemagne, le Japon et la Corée du Sud comme partenaires possibles. L’Australie n’était pas sur la liste.</p>
+<p>Le même résumé cite Sarah Munby, ancienne plus haute fonctionnaire du ministère britannique des Sciences. Selon elle, bâtir avec d’autres pays est « plus plausible sur les plans économique et financier, mais encore plus invraisemblable sur le plan politique » (ma traduction).</p>
+<p>Aucun gouvernement n’a engagé d’argent dans un modèle commun.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Initiative</th><th>Ce que c’est</th><th>État</th></tr></thead>
+<tbody>
+<tr><td><strong>Royaume-Uni : « se tourner vers les alliés »</strong></td><td>Des responsables étudient des modèles conjoints</td><td>Aucun budget avant l’automne 2027</td></tr>
+<tr><td><strong>Alliance technologique souveraine Canada–Allemagne</strong></td><td>Vise entre autres des « modèles d’IA communs »</td><td>Deux membres, aucun budget, selon <a href="https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/minister-solomon-concludes-visit-to-germany-to-advance-canadas-international-ai-partnerships.html">ISDE</a></td></tr>
+<tr><td><strong>Plan de Bengio et de 28 coauteurs</strong></td><td>Soutient qu’un laboratoire multinational est « la seule voie viable »</td><td><a href="https://aigi.ox.ac.uk/wp-content/uploads/2025/11/blueprint_for_multinational_ai_development.pdf">Un article</a>, sans membres ni argent</td></tr>
+<tr><td><strong>« CERN de l’IA »</strong></td><td>30 à 35 milliards d’euros sur trois ans</td><td><a href="https://cfg.eu/building-cern-for-ai">Proposition d’un groupe de réflexion</a></td></tr>
+<tr><td><strong>European Future AI Initiative</strong></td><td>Sept gouvernements, plus d’un milliard d’euros</td><td><a href="https://www.elysee.fr/emmanuel-macron/2026/12/02/europe-launches-efai-a-landmark-public-private-venture-to-pioneer-sovereign-ai-research">Lancée</a>, mais pour de la recherche « au-delà des grands modèles de langage »</td></tr>
+</tbody></table></div>
+
+<h3>L’argent mis en commun</h3>
+<p>J’ai additionné les fonds publics en IA annoncés par le Canada, le Royaume-Uni, l’Australie et la France. Le total fait environ 7 à 8 milliards de dollars américains sur cinq ans environ. Une faible part est réservée à l’entraînement d’un modèle.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-money" aria-labelledby="t-money">
+        <p class="ct" id="t-money"><span data-l="en">Money per year: allies and one lab</span><span data-l="fr">Argent par année : les alliés et un seul laboratoire</span></p>
+        <p class="cs"><span data-l="en">US dollars, billions a year.</span><span data-l="fr">En milliards de dollars américains par année.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">My arithmetic from announced programmes and Epoch AI’s reading of Anthropic’s filings. Exchange rates are approximate, the Australian figure is unconfirmed and France’s is a placeholder. The Anthropic quarter included a one-time US$5 billion payment.</span><span data-l="fr">Mes calculs à partir des programmes annoncés et de la lecture que fait Epoch AI des documents d’Anthropic. Les taux de change sont approximatifs, le chiffre australien n’est pas confirmé et celui de la France est provisoire. Le trimestre d’Anthropic comprenait un paiement unique de 5 milliards de dollars américains.</span></p>
+      </figure>
+<script type="application/json" id="d-money">
+{"max":39.5,"unit":"count","prefix":{"en":"US$","fr":""},"suffix":{"en":"B","fr":" G$ US"},
+ "head":{"en":"Who","fr":"Qui"},"whoHead":{"en":"Note","fr":"Note"},
+ "series":[{"en":"Per year","fr":"Par année"}],
+ "rows":[
+  {"en":"One frontier lab’s computing bill","fr":"Facture de calcul d’un seul laboratoire de pointe","v":[39.5],"who":{"en":"Anthropic, third quarter of 2026, times four","fr":"Anthropic, troisième trimestre de 2026, multiplié par quatre"}},
+  {"en":"Seven countries, whole national programmes","fr":"Sept pays, programmes nationaux entiers","v":[6],"who":{"en":"If each redirected everything. None has offered to","fr":"Si chacun réaffectait tout. Aucun ne l’a proposé"}},
+  {"en":"Four countries’ announced public AI money","fr":"Fonds publics en IA annoncés par quatre pays","v":[1.5],"who":{"en":"Canada, UK, Australia and France, spread over five years","fr":"Canada, Royaume-Uni, Australie et France, répartis sur cinq ans"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p><strong>The four countries’ whole five-year envelope equals about ten weeks of one frontier lab’s computing bill.</strong></p>
+<p>The chip gap is wider still.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p><strong>Toute l’enveloppe de cinq ans des quatre pays équivaut à environ dix semaines de la facture de calcul d’un seul laboratoire de pointe.</strong></p>
+<p>L’écart en puces est encore plus grand.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-chips" aria-labelledby="t-chips">
+        <p class="ct" id="t-chips"><span data-l="en">Top-class AI chips in the G7, October 2025</span><span data-l="fr">Puces d’IA de premier rang dans le G7, octobre 2025</span></p>
+        <p class="cs"><span data-l="en">Number of chips.</span><span data-l="fr">Nombre de puces.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Bengio and co-authors, “A blueprint for multinational AI development”, page 6.</span><span data-l="fr">Source : Bengio et coauteurs, « A blueprint for multinational AI development », page 6.</span></p>
+      </figure>
+<script type="application/json" id="d-chips">
+{"type":"pie","unit":"count",
+ "head":{"en":"Where","fr":"Où"},
+ "centre":{"en":"1.16M","fr":"1,16 M"},"centreSub":{"en":"chips","fr":"puces"},
+ "series":[{"en":"Top-class AI chips","fr":"Puces d’IA de premier rang"}],
+ "rows":[
+  {"en":"United States","fr":"États-Unis","v":[1079000]},
+  {"en":"The other six G7 countries combined","fr":"Les six autres pays du G7 réunis","v":[79000]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>In fairness, a shared “fast follower” is affordable on paper. Split four ways by economic size, Canada’s share would be about C$0.8 billion to C$1.6 billion a year. The trouble comes later: the leaders’ spending grows three to four times a year, and public budgets don’t.</p>
+
+<h3>Why partners pull apart</h3>
+<div class="tw"><table>
+<thead><tr><th>Country</th><th>Where it stands</th></tr></thead>
+<tbody>
+<tr><td><strong>UK</strong></td><td>Rejected a sovereign model for years on cost. No money before late 2027</td></tr>
+<tr><td><strong>Canada</strong></td><td>Backs one company. The minister wants to be “unapologetic about championing our champions,” <a href="https://thelogic.co/news/sovereign-ai-mistral-cohere-canada-france/">The Logic reported</a></td></tr>
+<tr><td><strong>France</strong></td><td>Already has Mistral, and has just joined a European research lab</td></tr>
+<tr><td><strong>Australia</strong></td><td>No plan for its own model. A leading think tank advises <a href="https://ussc.edu.au/sovereignty-through-managed-dependence-australia-s-strategy-for-frontier-ai-access">“managed dependence”</a> on the US</td></tr>
+</tbody></table></div>
+
+<p>Three problems follow.</p>
+<ul>
+<li><strong>National champions compete.</strong> Mistral and Cohere sell the same thing to the same governments. A joint lab would compete with both for staff, chips and contracts.</li>
+<li><strong>Copyright law differs.</strong> The UK, Canada and Australia have no clear rule allowing commercial training at home. The EU and Japan do. The partners who most need a shared model are the ones who can’t legally host its training.</li>
+<li><strong>Joint projects move slowly.</strong> ITER, the international fusion reactor, lost about two years to a dispute over where to build it. A model generation lasts 6 to 12 months.</li>
+</ul>
+
+<p>The most detailed sceptical study comes from the <a href="https://carnegieendowment.org/research/2026/09/artificial-intelligence-ai-development-breakout-germany-india-japan-uk-middle-power">Carnegie Endowment</a>. It says that if one government struggles to move quickly, “a bloc of them will struggle more.”</p>
+<p>The case for trying deserves its line too. Training costs the same whether one country uses the model or ten, so sharing is efficient in principle. And access to American models can be withdrawn: on June 12, 2026, a US directive led Anthropic to <a href="https://gtlaw.com/en/insights/2026/6/ai-company-anthropic-suspends-access-to-claude-fable-5-claude-mythos-5-following-us-export-control-directive">suspend two of its leading models</a> for all customers.</p>
+
+<p><strong>Verdict on an alliance:</strong> it changes the price per country. It doesn’t change the conclusion. I found no costed case, from any official or economist, that an alliance could keep a model near the frontier.</p>
+
+<h2>Route 3: the Swiss way</h2>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>En toute justice, un « suiveur rapide » commun est abordable sur papier. Répartie entre quatre pays selon la taille de leur économie, la part du Canada serait d’environ 0,8 à 1,6 milliard de dollars canadiens par année. Le problème vient ensuite : les dépenses des meneurs sont multipliées par trois ou quatre chaque année, et les budgets publics ne suivent pas.</p>
+
+<h3>Pourquoi les partenaires tirent chacun de leur côté</h3>
+<div class="tw"><table>
+<thead><tr><th>Pays</th><th>Sa position</th></tr></thead>
+<tbody>
+<tr><td><strong>Royaume-Uni</strong></td><td>A rejeté un modèle souverain pendant des années à cause du coût. Pas d’argent avant la fin de 2027</td></tr>
+<tr><td><strong>Canada</strong></td><td>Appuie une seule entreprise. Le ministre veut « défendre nos champions sans s’excuser » (ma traduction), <a href="https://thelogic.co/news/sovereign-ai-mistral-cohere-canada-france/">rapporte The Logic</a></td></tr>
+<tr><td><strong>France</strong></td><td>A déjà Mistral, et vient de se joindre à un laboratoire de recherche européen</td></tr>
+<tr><td><strong>Australie</strong></td><td>Aucun plan pour son propre modèle. Un groupe de réflexion de premier plan conseille une <a href="https://ussc.edu.au/sovereignty-through-managed-dependence-australia-s-strategy-for-frontier-ai-access">« dépendance gérée »</a> envers les États-Unis</td></tr>
+</tbody></table></div>
+
+<p>Trois problèmes en découlent.</p>
+<ul>
+<li><strong>Les champions nationaux se font concurrence.</strong> Mistral et Cohere vendent la même chose aux mêmes gouvernements. Un laboratoire conjoint leur disputerait le personnel, les puces et les contrats.</li>
+<li><strong>Le droit d’auteur varie.</strong> Le Royaume-Uni, le Canada et l’Australie n’ont pas de règle claire qui permette l’entraînement commercial chez eux. L’Union européenne et le Japon en ont une. Les partenaires qui ont le plus besoin d’un modèle commun sont ceux qui ne peuvent pas légalement en héberger l’entraînement.</li>
+<li><strong>Les projets conjoints avancent lentement.</strong> ITER, le réacteur international de fusion, a perdu environ deux ans dans une dispute sur son emplacement. Une génération de modèles dure de 6 à 12 mois.</li>
+</ul>
+
+<p>L’étude sceptique la plus détaillée vient de la <a href="https://carnegieendowment.org/research/2026/09/artificial-intelligence-ai-development-breakout-germany-india-japan-uk-middle-power">Fondation Carnegie</a>. Elle dit que si un gouvernement peine à agir vite, « un bloc de gouvernements peinera davantage » (ma traduction).</p>
+<p>L’argument en faveur d’un essai mérite aussi sa place. L’entraînement coûte la même chose qu’un pays ou dix utilisent le modèle, donc le partager est efficace en principe. Et l’accès aux modèles américains peut être retiré : le 12 juin 2026, une directive américaine a amené Anthropic à <a href="https://gtlaw.com/en/insights/2026/6/ai-company-anthropic-suspends-access-to-claude-fable-5-claude-mythos-5-following-us-export-control-directive">suspendre deux de ses principaux modèles</a> pour tous ses clients.</p>
+
+<p><strong>Verdict, en alliance :</strong> l’alliance change le prix par pays. Elle ne change pas la conclusion. Je n’ai trouvé aucune démonstration chiffrée, d’aucun responsable ni économiste, qu’une alliance pourrait maintenir un modèle proche de la pointe.</p>
+
+<h2>Voie 3 : à la manière suisse</h2>
+      </div>
+
+      <figure class="photo">
+        <img src="https://images.unsplash.com/photo-1592154672914-68e01c5075b6?w=1600&amp;h=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="" width="1600" height="900" loading="lazy">
+        <figcaption><span data-l="en">ETH Zurich’s Hönggerberg campus. Photo: <a href="https://unsplash.com/photos/aerial-view-of-city-during-daytime-tWyX0OqoO7o">Thimo Pedersen</a> on Unsplash.</span><span data-l="fr">Le campus Hönggerberg de l’ETH Zurich. Photo : <a href="https://unsplash.com/photos/aerial-view-of-city-during-daytime-tWyX0OqoO7o">Thimo Pedersen</a>, Unsplash.</span></figcaption>
+      </figure>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<h3>What Apertus is</h3>
+<p>Apertus is a family of open models <a href="https://ethz.ch/en/news-and-events/eth-news/news/2025/09/press-release-apertus-a-fully-open-transparent-multilingual-language-model.html">released in September 2025</a> by two Swiss federal universities, ETH Zurich and EPFL, with the national supercomputing centre. It was trained from scratch. The weights, the training recipe and the scripts that rebuild its data are all public.</p>
+<p>It’s a university project, and its builders set modest goals. Technical lead Imanol Schlag told <a href="https://www.swissinfo.ch/eng/swiss-ai/fact-and-fiction-about-the-swiss-ai-model-apertus/90110034">swissinfo</a> it isn’t “Switzerland’s ChatGPT.”</p>
+
+<div class="tw"><table>
+<tbody>
+<tr><td><strong>Training data</strong></td><td>About 15 trillion tokens of public web data, about 40% not in English</td></tr>
+<tr><td><strong>Swiss content</strong></td><td>About 53,000 examples in Swiss German and Romansh, added at the end</td></tr>
+<tr><td><strong>Largest training run</strong></td><td>Up to 4,096 GPUs for about 90 days</td></tr>
+<tr><td><strong>Full-time team for version 1</strong></td><td>Two people, supported by a few dozen researchers, per <a href="https://www.srf.ch/news/schweizer-ki-sprachmodell-warum-hinkt-apertus-der-kommerziellen-konkurrenz-hinterher">SRF</a></td></tr>
+<tr><td><strong>Cost</strong></td><td>No official figure. My estimate is tens of millions of francs, on a supercomputer that already existed</td></tr>
+<tr><td><strong>Funding</strong></td><td>A CHF 20 million grant for 2025 to 2028. Nothing committed after</td></tr>
+</tbody></table></div>
+<p class="meta">Sources: the <a href="https://arxiv.org/html/2509.14233">Apertus technical report</a>, swissinfo and SRF.</p>
+
+<h3>How good it is</h3>
+<p>A Swiss industry user put the first version about two years behind the best American models at launch, <a href="https://www.swissinfo.ch/eng/swiss-ai/one-year-on-has-swiss-ai-model-apertus-lived-up-to-the-hype/91984276">swissinfo reported</a>.</p>
+<p>A Swiss web agency, Liip, <a href="https://www.liip.ch/en/blog/apertus-1-5-first-impressions-from-using-switzerland-s-updated-ai-model">ran it on a real city-information chatbot</a>. It calls the result a field report, not a scientific test.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<h3>Ce qu’est Apertus</h3>
+<p>Apertus est une famille de modèles ouverts <a href="https://ethz.ch/en/news-and-events/eth-news/news/2025/09/press-release-apertus-a-fully-open-transparent-multilingual-language-model.html">publiée en septembre 2025</a> par deux écoles polytechniques fédérales suisses, l’ETH Zurich et l’EPFL, avec le centre national de calcul. Il a été entraîné à partir de zéro. Les poids, la recette d’entraînement et les scripts qui reconstituent ses données sont tous publics.</p>
+<p>C’est un projet universitaire, et ses auteurs se sont fixé des objectifs modestes. Le responsable technique, Imanol Schlag, a dit à <a href="https://www.swissinfo.ch/eng/swiss-ai/fact-and-fiction-about-the-swiss-ai-model-apertus/90110034">swissinfo</a> que ce n’est pas « le ChatGPT de la Suisse ».</p>
+
+<div class="tw"><table>
+<tbody>
+<tr><td><strong>Données d’entraînement</strong></td><td>Environ 15 000 milliards de jetons de données publiques du web, dont environ 40 % dans d’autres langues que l’anglais</td></tr>
+<tr><td><strong>Contenu suisse</strong></td><td>Environ 53 000 exemples en suisse allemand et en romanche, ajoutés à la fin</td></tr>
+<tr><td><strong>Plus grand entraînement</strong></td><td>Jusqu’à 4 096 GPU pendant environ 90 jours</td></tr>
+<tr><td><strong>Équipe à temps plein pour la version 1</strong></td><td>Deux personnes, appuyées par quelques dizaines de chercheurs, selon <a href="https://www.srf.ch/news/schweizer-ki-sprachmodell-warum-hinkt-apertus-der-kommerziellen-konkurrenz-hinterher">SRF</a></td></tr>
+<tr><td><strong>Coût</strong></td><td>Aucun chiffre officiel. Mon estimation : des dizaines de millions de francs, sur un superordinateur qui existait déjà</td></tr>
+<tr><td><strong>Financement</strong></td><td>Une subvention de 20 millions de francs suisses pour 2025 à 2028. Rien d’engagé ensuite</td></tr>
+</tbody></table></div>
+<p class="meta">Sources : le <a href="https://arxiv.org/html/2509.14233">rapport technique d’Apertus</a>, swissinfo et SRF.</p>
+
+<h3>Ce qu’il vaut</h3>
+<p>Un utilisateur de l’industrie suisse a situé la première version à environ deux ans derrière les meilleurs modèles américains à son lancement, <a href="https://www.swissinfo.ch/eng/swiss-ai/one-year-on-has-swiss-ai-model-apertus-lived-up-to-the-hype/91984276">rapporte swissinfo</a>.</p>
+<p>Une agence web suisse, Liip, l’a <a href="https://www.liip.ch/en/blog/apertus-1-5-first-impressions-from-using-switzerland-s-updated-ai-model">essayé sur un vrai robot conversationnel d’information municipale</a>. Elle parle d’un compte rendu de terrain, pas d’un test scientifique.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-liip" aria-labelledby="t-liip">
+        <p class="ct" id="t-liip"><span data-l="en">Apertus on a real chatbot</span><span data-l="fr">Apertus sur un vrai robot conversationnel</span></p>
+        <p class="cs"><span data-l="en">Share of answers rated “good” on a Swiss city-information chatbot. Higher is better.</span><span data-l="fr">Part des réponses jugées « bonnes » sur un robot conversationnel d’information municipale suisse. Plus c’est haut, mieux c’est.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Liip, a Swiss web agency. A field report, not a scientific test.</span><span data-l="fr">Source : Liip, agence web suisse. Un compte rendu de terrain, pas un test scientifique.</span></p>
+      </figure>
+<script type="application/json" id="d-liip">
+{"max":100,"unit":"pct",
+ "head":{"en":"Model","fr":"Modèle"},"whoHead":{"en":"What it is","fr":"Ce que c’est"},
+ "series":[{"en":"Answers rated good","fr":"Réponses jugées bonnes"}],
+ "rows":[
+  {"en":"GPT-5.6 Luna","fr":"GPT-5.6 Luna","v":[86.6],"who":{"en":"A current American model","fr":"Un modèle américain actuel"}},
+  {"en":"GPT-4o-mini","fr":"GPT-4o-mini","v":[70.3],"who":{"en":"A small American model from 2024","fr":"Un petit modèle américain de 2024"}},
+  {"en":"Apertus 1.5","fr":"Apertus 1.5","v":[59.2],"who":{"en":"Large version, July 2026","fr":"Grande version, juillet 2026"}},
+  {"en":"Apertus 1.0","fr":"Apertus 1.0","v":[40.2],"who":{"en":"Large version, September 2025","fr":"Grande version, septembre 2025"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Apertus improved by 19 points in ten months, and it still trails a small model from 2024.</p>
+<p>Uptake has been thin. The Swiss Parliament’s own assistant uses four other models, because Apertus “tends to make things up,” SRF reported. The broadcaster’s summary a year after launch was “rarely used.” A much larger version 2.0 is planned for early 2027. I found no sign that it has been released.</p>
+
+<h3>What Canada could do with it</h3>
+<div class="tw"><table>
+<thead><tr><th>Option</th><th>What it takes</th><th>What Canada gets</th></tr></thead>
+<tbody>
+<tr><td><strong>Adopt</strong></td><td>Nothing. The licence allows it today</td><td>A transparent base with a clean data story, one to two years behind</td></tr>
+<tr><td><strong>Join</strong></td><td>An offer of power, computing and money. Nobody has proposed this</td><td>A say in a public model that needs funding after 2028</td></tr>
+<tr><td><strong>Copy</strong></td><td>About C$50–150 million over three to four years, plus a public supercomputer Canada doesn’t yet have</td><td>A Canadian-owned model and a team that has trained one from start to finish</td></tr>
+</tbody></table></div>
+<p class="meta">The cost of copying is my estimate from the Swiss figures.</p>
+
+<p>A Canadian copy would have real value. Canada would own the weights and the recipe, and it could inspect everything. But it would be the same global web data with a thin Canadian layer, and it would be about two years behind.</p>
+<p>The head of the Swiss supercomputing centre put the limit in one line, quoted by <a href="https://www.netzwoche.ch/news/2026-05-06/wie-das-cscs-und-apertus-die-ki-zukunft-der-schweiz-sichern">Netzwoche</a>:</p>
+<p class="note">“Sovereignty is achievable, autonomy is not.”</p>
+
+<p><strong>Verdict on the Swiss way:</strong> it works, and it’s affordable. It isn’t near-frontier.</p>
+
+<h2>The three routes side by side</h2>
+<div class="tw"><table>
+<thead><tr><th>Route</th><th>Cost to Canada</th><th>How far behind</th><th>What breaks</th></tr></thead>
+<tbody>
+<tr><td><strong>Alone</strong></td><td>C$3–10 billion once, or C$4–8 billion a year to keep up</td><td>Two years if done once. Under a year only with the yearly bill</td><td>Cost, speed, and keeping the team</td></tr>
+<tr><td><strong>With allies</strong></td><td>About C$0.8–1.6 billion a year, on paper</td><td>Unknown. Nothing is funded</td><td>Politics, copyright law, and time</td></tr>
+<tr><td><strong>The Swiss way</strong></td><td>About C$50–150 million</td><td>About two years</td><td>Nothing, as long as the aim stays modest</td></tr>
+</tbody></table></div>
+<p class="meta">All figures are estimates from the research behind this series.</p>
+
+<h2>The bottom line</h2>
+<p>Canada could train a model. The Swiss route shows how, at a price a mid-sized country can pay.</p>
+<p>What Canada can’t realistically do alone is build a model near the frontier and keep it there. The one-time cost is high, the yearly cost is higher, and the target moves faster than a government programme can. An alliance might share the bill someday, but today it’s a set of proposals with no money behind them.</p>
+<p>That leaves a practical question. If Canada can’t build near the frontier, what can it do with the models that already exist? Part 3 covers that: adapting open-weight models with Canadian text, building Canadian tests, and running them at home.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Apertus a gagné 19 points en dix mois, et il reste derrière un petit modèle de 2024.</p>
+<p>L’adoption est mince. L’assistant du Parlement suisse lui-même utilise quatre autres modèles, parce qu’Apertus « a tendance à inventer », rapporte SRF (ma traduction). Le bilan du diffuseur, un an après le lancement : « rarement utilisé ». Une version 2.0 beaucoup plus grande est prévue pour le début de 2027. Je n’ai trouvé aucun signe qu’elle soit sortie.</p>
+
+<h3>Ce que le Canada pourrait en faire</h3>
+<div class="tw"><table>
+<thead><tr><th>Option</th><th>Ce qu’il faut</th><th>Ce que le Canada obtient</th></tr></thead>
+<tbody>
+<tr><td><strong>Adopter</strong></td><td>Rien. La licence le permet dès aujourd’hui</td><td>Une base transparente, aux données bien documentées, avec un à deux ans de retard</td></tr>
+<tr><td><strong>Se joindre</strong></td><td>Une offre d’électricité, de calcul et d’argent. Personne ne l’a proposé</td><td>Une voix dans un modèle public qui aura besoin de financement après 2028</td></tr>
+<tr><td><strong>Copier</strong></td><td>Environ 50 à 150 millions de dollars canadiens sur trois à quatre ans, plus un superordinateur public que le Canada n’a pas encore</td><td>Un modèle qui appartient au Canada et une équipe qui en a entraîné un du début à la fin</td></tr>
+</tbody></table></div>
+<p class="meta">Le coût de la copie est mon estimation à partir des chiffres suisses.</p>
+
+<p>Une copie canadienne aurait une vraie valeur. Le Canada posséderait les poids et la recette, et pourrait tout inspecter. Mais ce seraient les mêmes données du web mondial avec une mince couche canadienne, et le modèle aurait environ deux ans de retard.</p>
+<p>Le directeur du centre suisse de calcul a résumé la limite en une phrase, citée par <a href="https://www.netzwoche.ch/news/2026-05-06/wie-das-cscs-und-apertus-die-ki-zukunft-der-schweiz-sichern">Netzwoche</a> (ma traduction) :</p>
+<p class="note">« La souveraineté est atteignable, l’autonomie ne l’est pas. »</p>
+
+<p><strong>Verdict, à la manière suisse :</strong> ça fonctionne, et c’est abordable. Ce n’est pas proche de la pointe.</p>
+
+<h2>Les trois voies côte à côte</h2>
+<div class="tw"><table>
+<thead><tr><th>Voie</th><th>Coût pour le Canada</th><th>Retard</th><th>Ce qui casse</th></tr></thead>
+<tbody>
+<tr><td><strong>Seul</strong></td><td>3 à 10 milliards de dollars une fois, ou 4 à 8 milliards par année pour suivre</td><td>Deux ans si on le fait une fois. Moins d’un an seulement avec la facture annuelle</td><td>Le coût, la vitesse et la rétention de l’équipe</td></tr>
+<tr><td><strong>Avec des alliés</strong></td><td>Environ 0,8 à 1,6 milliard de dollars par année, sur papier</td><td>Inconnu. Rien n’est financé</td><td>La politique, le droit d’auteur et le temps</td></tr>
+<tr><td><strong>À la manière suisse</strong></td><td>Environ 50 à 150 millions de dollars</td><td>Environ deux ans</td><td>Rien, tant que l’objectif reste modeste</td></tr>
+</tbody></table></div>
+<p class="meta">Tous les chiffres sont des estimations tirées de la recherche derrière cette série, en dollars canadiens.</p>
+
+<h2>En résumé</h2>
+<p>Le Canada pourrait entraîner un modèle. La voie suisse montre comment, à un prix qu’un pays de taille moyenne peut payer.</p>
+<p>Ce que le Canada ne peut pas faire seul de façon réaliste, c’est bâtir un modèle proche de la pointe et l’y maintenir. Le coût unique est élevé, le coût annuel l’est encore plus, et la cible avance plus vite qu’un programme gouvernemental. Une alliance partagera peut-être la facture un jour, mais aujourd’hui c’est un ensemble de propositions sans argent derrière.</p>
+<p>Il reste une question pratique. Si le Canada ne peut pas bâtir près de la pointe, que peut-il faire avec les modèles qui existent déjà? C’est le sujet de la troisième partie : adapter des modèles à poids ouverts avec du texte canadien, bâtir des tests canadiens et les faire tourner chez nous.</p>
+      </div>
+
+
+      <aside class="author-card">
+        <a href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="Heri" width="56" height="56"></a>
+        <div>
+          <p class="who"><span data-l="en">Written by</span><span data-l="fr">Écrit par</span> <a href="https://studiozenkai.com/post/about-heri/" rel="author">Heri</a></p>
+          <p class="bio"><span data-l="en">Founder of <a href="https://castoros.app">castoros.app</a> and <a href="https://mychallengecoin.app">mychallengecoin.app</a> · co-founder of MTLTechWatch and MTLNewtech</span><span data-l="fr">Fondateur de <a href="https://castoros.app">castoros.app</a> et de <a href="https://mychallengecoin.app">mychallengecoin.app</a> · cofondateur de MTLTechWatch et MTLNewtech</span></p>
+          <p class="about"><a href="https://studiozenkai.com/post/about-heri/" rel="author"><span data-l="en">About Heri →</span><span data-l="fr">À propos de Heri →</span></a></p>
+        </div>
+      </aside>
+
+      <aside class="cta">
+        <p><b><span data-l="en">Ask the four questions, then try it</span><span data-l="fr">Posez les quatre questions, puis essayez</span></b><span data-l="en">Who owns it, which law applies, what is kept, who can reach it. Free trial, no credit card, OpenAI-compatible.</span><span data-l="fr">À qui appartient-il, quelle loi s’applique, qu’est-ce qui est conservé, qui peut y accéder. Essai gratuit, sans carte de crédit, compatible OpenAI.</span></p>
+        <a class="btn btn-primary" href="/#claim" data-keep-lang><span data-l="en">Start free →</span><span data-l="fr">Commencer gratuitement →</span></a>
+      </aside>
+
+      <section class="more">
+        <h2><span data-l="en">Sources</span><span data-l="fr">Sources</span></h2>
+        <ul class="sources">
+          <li><span data-l="en">Costs and computing:</span><span data-l="fr">Coûts et calcul :</span>
+            <a href="https://epoch.ai/trends">Epoch AI: trends</a>,
+            <a href="https://epoch.ai/gradient-updates/r-and-d-vs-training-compute">Epoch AI: research and training computing</a>,
+            <a href="https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth">Epoch AI: Anthropic and OpenAI compute spending</a>,
+            <a href="https://www.koreatimes.co.kr/business/tech-science/20261005/korea-to-launch-35-bil-frontier-ai-project-next-year">The Korea Times on Korea’s frontier AI project</a>.</li>
+          <li><span data-l="en">Alliances:</span><span data-l="fr">Alliances :</span>
+            <a href="https://www.resultsense.com/news/2026-12-22-uk-allies-sovereign-ai-models-britgpt/">Resultsense summary of the Financial Times report</a>,
+            <a href="https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/minister-solomon-concludes-visit-to-germany-to-advance-canadas-international-ai-partnerships.html">ISED on the Canada–Germany alliance</a>,
+            <a href="https://aigi.ox.ac.uk/wp-content/uploads/2025/11/blueprint_for_multinational_ai_development.pdf">Bengio and co-authors: blueprint for multinational AI development</a>,
+            <a href="https://cfg.eu/building-cern-for-ai">Centre for Future Generations: Building CERN for AI</a>,
+            <a href="https://www.elysee.fr/emmanuel-macron/2026/12/02/europe-launches-efai-a-landmark-public-private-venture-to-pioneer-sovereign-ai-research">Élysée on the European Future AI Initiative</a>,
+            <a href="https://thelogic.co/news/sovereign-ai-mistral-cohere-canada-france/">The Logic on Mistral and Cohere</a>,
+            <a href="https://ussc.edu.au/sovereignty-through-managed-dependence-australia-s-strategy-for-frontier-ai-access">US Studies Centre: managed dependence</a>,
+            <a href="https://carnegieendowment.org/research/2026/09/artificial-intelligence-ai-development-breakout-germany-india-japan-uk-middle-power">Carnegie Endowment: AI development in middle powers</a>,
+            <a href="https://gtlaw.com/en/insights/2026/6/ai-company-anthropic-suspends-access-to-claude-fable-5-claude-mythos-5-following-us-export-control-directive">Greenberg Traurig on the June 2026 suspension</a>,
+            <a href="https://en.wikipedia.org/wiki/ITER">Wikipedia: ITER</a>.</li>
+          <li><span data-l="en">Apertus:</span><span data-l="fr">Apertus :</span>
+            <a href="https://ethz.ch/en/news-and-events/eth-news/news/2025/09/press-release-apertus-a-fully-open-transparent-multilingual-language-model.html">ETH Zurich press release</a>,
+            <a href="https://arxiv.org/html/2509.14233">Apertus technical report</a>,
+            <a href="https://www.swissinfo.ch/eng/swiss-ai/fact-and-fiction-about-the-swiss-ai-model-apertus/90110034">swissinfo: fact and fiction about Apertus</a>,
+            <a href="https://www.swissinfo.ch/eng/swiss-ai/one-year-on-has-swiss-ai-model-apertus-lived-up-to-the-hype/91984276">swissinfo: one year on</a>,
+            <a href="https://www.srf.ch/news/schweizer-ki-sprachmodell-warum-hinkt-apertus-der-kommerziellen-konkurrenz-hinterher">SRF on why Apertus trails its rivals</a>,
+            <a href="https://www.liip.ch/en/blog/apertus-1-5-first-impressions-from-using-switzerland-s-updated-ai-model">Liip: first impressions of Apertus 1.5</a>,
+            <a href="https://www.netzwoche.ch/news/2026-05-06/wie-das-cscs-und-apertus-die-ki-zukunft-der-schweiz-sichern">Netzwoche on CSCS and Apertus</a>.</li>
+        </ul>
+      </section>
+
+      <section class="more">
+        <h2><span data-l="en">Also on the blog</span><span data-l="fr">Aussi sur le blogue</span></h2>
+        <ul class="posts">
+      <li><a href="/blog/why-no-frontier-model/" data-keep-lang>
+        <h3><span data-l="en">Canada helped invent modern AI. Why doesn’t it have a frontier model?</span><span data-l="fr">Le Canada a contribué à inventer l’IA moderne. Pourquoi n’a-t-il pas de modèle de pointe?</span></h3>
+        <p><span data-l="en">What a frontier model is, who has one, where Cohere ranks and why, and what changed when Ottawa invested up to $1.6 billion. Part 1 of a three-part series on whether Canada can have its own model.</span><span data-l="fr">Ce qu’est un modèle de pointe, qui en a un, où se classe Cohere et pourquoi, et ce qui a changé quand Ottawa a investi jusqu’à 1,6 milliard de dollars. Première partie d’une série de trois sur la possibilité d’un modèle canadien.</span></p>
+        <p class="meta"><span data-l="en">Sovereign models, part 1 of 3</span><span data-l="fr">Modèles souverains, partie 1 de 3</span> · <time datetime="2026-12-24"><span data-l="en">December 24, 2026</span><span data-l="fr">24 décembre 2026</span></time> · <span data-l="en">8 min read</span><span data-l="fr">8 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/open-weights-sovereign-ai/" data-keep-lang>
+        <h3><span data-l="en">A model with a foreign passport: open weights and sovereign AI</span><span data-l="fr">Un modèle au passeport étranger : poids ouverts et IA souveraine</span></h3>
+        <p><span data-l="en">Most open-weight models come from China, the United States or France. What open weights are, what their licences allow, whether a foreign model can serve a sovereign Canada, and how engineers make its answers trustworthy.</span><span data-l="fr">La plupart des modèles à poids ouverts viennent de Chine, des États-Unis ou de France. Ce que sont les poids ouverts, ce que permettent leurs licences, si un modèle étranger peut servir un Canada souverain, et comment rendre ses réponses fiables.</span></p>
+        <p class="meta"><span data-l="en">Models and sovereignty</span><span data-l="fr">Modèles et souveraineté</span> · <time datetime="2026-12-17"><span data-l="en">December 17, 2026</span><span data-l="fr">17 décembre 2026</span></time> · <span data-l="en">15 min read</span><span data-l="fr">15 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/reading-the-label/" data-keep-lang>
+        <h3><span data-l="en">Reading the label: what 35B, Q4 and LoRA mean, and how open models compare with Claude, Gemini and GPT</span><span data-l="fr">Lire l’étiquette : ce que veulent dire 35B, Q4 et LoRA, et comment les modèles ouverts se comparent à Claude, Gemini et GPT</span></h3>
+        <p><span data-l="en">A plain-language guide for people who buy AI rather than build it: how a model is made, what parameters, quantization, GGUF and LoRA mean, how far open-weight models trail Claude, Gemini and GPT, and what to check before choosing one. With an interactive lab.</span><span data-l="fr">Un guide en langage clair pour ceux qui achètent de l’IA plutôt que de la bâtir : comment on fabrique un modèle, ce que veulent dire paramètres, quantification, GGUF et LoRA, quel retard ont les modèles ouverts sur Claude, Gemini et GPT, et quoi vérifier avant d’en choisir un. Avec un labo interactif.</span></p>
+        <p class="meta"><span data-l="en">Models explained</span><span data-l="fr">Les modèles expliqués</span> · <time datetime="2026-12-21"><span data-l="en">December 21, 2026</span><span data-l="fr">21 décembre 2026</span></time> · <span data-l="en">28 min read</span><span data-l="fr">28 min de lecture</span></p>
+      </a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 St-LaurentAI inc. · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
+    <span><a href="/" data-keep-lang><span data-l="en">Home</span><span data-l="fr">Accueil</span></a> · <a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="/#faq" data-keep-lang>FAQ</a></span>
+  </div>
+</footer>
+<script src="/blog/blog.js"></script>
+<script src="/blog/charts.js"></script>
+</body>
+</html>
