@@ -177,6 +177,8 @@ article .part{font:500 12.5px var(--mono);color:var(--blue-2);letter-spacing:.08
 .meta .author{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:600}
 .meta .author img{width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2)}
 .author-card{display:flex;gap:16px;align-items:flex-start;margin-top:56px;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.author-card > a{flex:none}
+.author-card > div{min-width:0}
 .author-card img{width:56px;height:56px;border-radius:50%;border:1px solid var(--line-2);flex:none;display:block}
 .author-card p{margin:0}
 .author-card .who{font:600 16px var(--display);color:var(--text)}
