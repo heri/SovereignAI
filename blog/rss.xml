@@ -6,12 +6,12 @@
   <atom:link href="https://stlaurentai.ca/blog/rss.xml" rel="self" type="application/rss+xml"/>
   <description>How we think about AI in Canada: how we handle your data, why we build in Québec, and who the service is for.</description>
   <language>en-ca</language>
-  <lastBuildDate>Mon, 28 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 10:00:00 -0500</lastBuildDate>
   <item>
     <title>Could Canada build its own? Alone, with allies, or the Swiss way</title>
     <link>https://stlaurentai.ca/blog/could-canada-build-its-own/</link>
     <guid isPermaLink="true">https://stlaurentai.ca/blog/could-canada-build-its-own/</guid>
-    <pubDate>Mon, 28 Dec 2026 10:00:00 -0500</pubDate>
+    <pubDate>Sun, 27 Dec 2026 10:00:00 -0500</pubDate>
     <dc:creator>Heri Rakotomalala</dc:creator>
     <category>Sovereign models</category>
     <description>Three ways Canada could try to build a near-frontier AI model, what each costs, and where each one breaks. Part 2 of a three-part series on whether Canada can have its own model.</description>
