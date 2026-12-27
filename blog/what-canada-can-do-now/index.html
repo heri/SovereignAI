@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="What Canada can do now: adapt, test, and run open weights at home · StLaurentAI" data-title-fr="Ce que le Canada peut faire dès maintenant : adapter, tester et faire tourner des poids ouverts chez nous · StLaurentAI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Canada can do now: adapt, test, and run open weights at home · StLaurentAI</title>
+<meta name="description" content="How Canada can adapt open-weight models with its own text, why a Canadian test suite comes first, what Ottawa already funds, and why StLaurentAI builds on open weights. Part 3 of a three-part series on whether Canada can have its own model.">
+<meta name="author" content="Heri Rakotomalala">
+<link rel="canonical" href="https://stlaurentai.ca/blog/what-canada-can-do-now/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Canada can do now: adapt, test, and run open weights at home · StLaurentAI">
+<meta property="og:description" content="How Canada can adapt open-weight models with its own text, why a Canadian test suite comes first, what Ottawa already funds, and why StLaurentAI builds on open weights. Part 3 of a three-part series on whether Canada can have its own model.">
+<meta property="og:url" content="https://stlaurentai.ca/blog/what-canada-can-do-now/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1445296608114-4b8fabe48256?w=1200&amp;q=80&amp;auto=format&amp;fit=crop">
+<meta property="og:site_name" content="StLaurentAI">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7bff'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" type="application/rss+xml" title="StLaurentAI blog" href="/blog/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="Blogue de StLaurentAI" href="/blog/rss-fr.xml">
+</head>
+<body>
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/" data-keep-lang aria-label="StLaurentAI"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d7bff"/><path d="M16 6l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="15" r="2.6" fill="#fff"/></svg> StLaurentAI</a>
+    <div class="navlinks">
+      <a href="/#api" data-keep-lang>API</a>
+      <a href="/#sovereignty" data-keep-lang><span data-l="en">Sovereignty</span><span data-l="fr">Souveraineté</span></a>
+      <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a>
+      <a class="keep" href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set="en" aria-label="English">EN</button>
+      <button type="button" data-set="fr" aria-label="Français">FR</button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/#claim" data-keep-lang><span data-l="en">Try it free</span><span data-l="fr">Essai gratuit</span></a>
+  </div>
+</nav>
+<main id="main">
+  <div class="wrap">
+    <article>
+      <p class="kicker"><a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <span data-l="en">Sovereign models, part 3 of 3</span><span data-l="fr">Modèles souverains, partie 3 de 3</span></p>
+      <h1 data-l="en">What Canada can do now: adapt, test, and run open weights at home</h1><h1 data-l="fr">Ce que le Canada peut faire dès maintenant : adapter, tester et faire tourner des poids ouverts chez nous</h1>
+      <p class="meta byline"><a class="author" href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="" width="24" height="24">Heri</a> · <time datetime="2026-12-29"><span data-l="en">December 29, 2026</span><span data-l="fr">29 décembre 2026</span></time> · <span data-l="en">12 min read</span><span data-l="fr">12 min de lecture</span></p>
+
+      <figure class="photo">
+        <img src="https://images.unsplash.com/photo-1445296608114-4b8fabe48256?w=1600&amp;h=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="" width="1600" height="900" loading="eager">
+        <figcaption><span data-l="en">Downtown Montréal and the St. Lawrence. Photo: <a href="https://unsplash.com/photos/high-rise-buildings-near-river-kwXby58kRSo">andrew welch</a> on Unsplash.</span><span data-l="fr">Le centre-ville de Montréal et le Saint-Laurent. Photo : <a href="https://unsplash.com/photos/high-rise-buildings-near-river-kwXby58kRSo">andrew welch</a>, Unsplash.</span></figcaption>
+      </figure>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p class="note"><strong>Disclosure:</strong> I run StLaurentAI, which sells access to open-weight models hosted in Québec. This post ends by explaining that choice, so read it knowing I have a commercial interest in the conclusion.</p>
+
+<p class="lede">The first two parts of this series reached two findings. <a href="/blog/why-no-frontier-model/" data-keep-lang>Canada has no frontier model</a>. And <a href="/blog/could-canada-build-its-own/" data-keep-lang>building one near the frontier</a> isn’t realistic for Canada alone: it would cost billions a year, and no alliance is funded.</p>
+
+<p>So what can Canada do with the models that already exist?</p>
+
+<p><strong>The short answer:</strong> quite a lot, and cheaply. Canada can run open-weight models on its own machines, adapt them with Canadian text, and build Canadian tests to check them. None of this needs a frontier model of our own.</p>
+
+<h2>Four ways to adapt a model</h2>
+<p>An open-weight model can be downloaded, so it can also be changed. There are four main ways, from lightest to heaviest.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Method</th><th>What happens</th><th>What it changes</th><th>Who has done it</th></tr></thead>
+<tbody>
+<tr><td><strong>Retrieval</strong></td><td>The model isn’t touched. Your documents are looked up and handed to it with each question</td><td>The facts it can cite</td><td><a href="https://insidegovuk.blog.gov.uk/2026/03/16/5-things-we-learned-testing-gov-uk-chat-an-ai-assistant-for-government">GOV.UK Chat</a>, the UK government’s assistant</td></tr>
+<tr><td><strong>Adapter</strong></td><td>A small add-on is trained. About 1% of the model changes</td><td>Style, format, dialect</td><td><a href="https://arxiv.org/html/2510.22747v3">A Québec French study</a></td></tr>
+<tr><td><strong>Fine-tuning</strong></td><td>The whole model is trained on examples of good answers</td><td>Tone, values, task skills</td><td><a href="https://arxiv.org/html/2407.20743v1">Greece’s Meltemi</a></td></tr>
+<tr><td><strong>Continued pretraining</strong></td><td>The whole model reads billions of words of new text</td><td>Fluency in a language, national knowledge</td><td><a href="https://huggingface.co/aisingapore/gemma2-9b-cpt-sea-lionv3-base">Singapore’s SEA-LION</a></td></tr>
+</tbody></table></div>
+
+<p>A rule of thumb: retrieval changes what the model can look up. Fine-tuning changes how it behaves. Continued pretraining changes what it knows.</p>
+
+<p><strong>Nothing on this list changes how well the model reasons.</strong> That comes from the base model.</p>
+
+<h2>Is there enough Canadian data? For this, yes</h2>
+<p>Part 2 explained why Canadian text is far too small to train a model from scratch. Adaptation is a different job, and it needs far less.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p class="note"><strong>Divulgation :</strong> je dirige StLaurentAI, qui vend l’accès à des modèles à poids ouverts hébergés au Québec. Ce billet se termine en expliquant ce choix. Lisez-le en sachant que j’ai un intérêt commercial dans la conclusion.</p>
+
+<p class="lede">Les deux premières parties de cette série arrivent à deux constats. <a href="/blog/why-no-frontier-model/" data-keep-lang>Le Canada n’a pas de modèle de pointe</a>. Et <a href="/blog/could-canada-build-its-own/" data-keep-lang>en bâtir un proche de la pointe</a> n’est pas réaliste pour le Canada seul : il faudrait des milliards par année, et aucune alliance n’est financée.</p>
+
+<p>Que peut donc faire le Canada avec les modèles qui existent déjà?</p>
+
+<p><strong>La réponse courte :</strong> beaucoup, et à peu de frais. Le Canada peut faire tourner des modèles à poids ouverts sur ses propres machines, les adapter avec du texte canadien et bâtir des tests canadiens pour les vérifier. Rien de cela n’exige un modèle de pointe bien à nous.</p>
+
+<h2>Quatre façons d’adapter un modèle</h2>
+<p>Un modèle à poids ouverts se télécharge, donc il se modifie aussi. Il y a quatre grandes façons, de la plus légère à la plus lourde.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Méthode</th><th>Ce qui se passe</th><th>Ce que ça change</th><th>Qui l’a fait</th></tr></thead>
+<tbody>
+<tr><td><strong>Recherche documentaire</strong></td><td>On ne touche pas au modèle. Vos documents sont cherchés et lui sont remis avec chaque question</td><td>Les faits qu’il peut citer</td><td><a href="https://insidegovuk.blog.gov.uk/2026/03/16/5-things-we-learned-testing-gov-uk-chat-an-ai-assistant-for-government">GOV.UK Chat</a>, l’assistant du gouvernement britannique</td></tr>
+<tr><td><strong>Adaptateur</strong></td><td>On entraîne un petit module d’appoint. Environ 1 % du modèle change</td><td>Le style, le format, le dialecte</td><td><a href="https://arxiv.org/html/2510.22747v3">Une étude sur le français québécois</a></td></tr>
+<tr><td><strong>Ajustement fin</strong></td><td>On entraîne tout le modèle sur des exemples de bonnes réponses</td><td>Le ton, les valeurs, les compétences pour une tâche</td><td><a href="https://arxiv.org/html/2407.20743v1">Meltemi, en Grèce</a></td></tr>
+<tr><td><strong>Préentraînement continu</strong></td><td>Tout le modèle lit des milliards de mots de nouveau texte</td><td>L’aisance dans une langue, les connaissances nationales</td><td><a href="https://huggingface.co/aisingapore/gemma2-9b-cpt-sea-lionv3-base">SEA-LION, à Singapour</a></td></tr>
+</tbody></table></div>
+
+<p>Une règle simple : la recherche documentaire change ce que le modèle peut consulter. L’ajustement fin change son comportement. Le préentraînement continu change ce qu’il sait.</p>
+
+<p><strong>Rien dans cette liste ne change la qualité du raisonnement du modèle.</strong> Elle vient du modèle de base.</p>
+
+<h2>Y a-t-il assez de données canadiennes? Pour ça, oui</h2>
+<p>La deuxième partie expliquait pourquoi le texte canadien est bien trop mince pour entraîner un modèle à partir de zéro. L’adaptation est un autre travail, et elle en demande beaucoup moins.</p>
+      </div>
+
+      <div class="stats txt">
+        <div><b><span data-l="en">15,000B</span><span data-l="fr">15 000 G</span></b><span data-l="en">tokens read by a model trained from scratch</span><span data-l="fr">jetons lus par un modèle entraîné à partir de zéro</span></div>
+        <div><b><span data-l="en">30–90B</span><span data-l="fr">30 à 90 G</span></b><span data-l="en">tokens of clearly usable Canadian text (an estimate)</span><span data-l="fr">jetons de texte canadien clairement utilisable (une estimation)</span></div>
+        <div><b><span data-l="en">10–250B</span><span data-l="fr">10 à 250 G</span></b><span data-l="en">tokens used by national adaptation projects abroad</span><span data-l="fr">jetons utilisés par des projets nationaux d’adaptation à l’étranger</span></div>
+      </div>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Here is what other countries used, next to Canada’s supply.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Voici ce que d’autres pays ont utilisé, à côté de ce dont dispose le Canada.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-adapt" aria-labelledby="t-adapt">
+        <p class="ct" id="t-adapt"><span data-l="en">Text used to adapt a model</span><span data-l="fr">Texte utilisé pour adapter un modèle</span></p>
+        <p class="cs"><span data-l="en">Billions of tokens.</span><span data-l="fr">En milliards de jetons.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Sources: each project’s model card or paper, listed at the end. The Canadian figure is an estimate from the research behind this series and could be off by a factor of two or three.</span><span data-l="fr">Sources : la fiche ou l’article de chaque projet, cités à la fin. Le chiffre canadien est une estimation tirée de la recherche derrière cette série et pourrait être deux ou trois fois trop haut ou trop bas.</span></p>
+      </figure>
+<script type="application/json" id="d-adapt">
+{"max":250,"unit":"count","suffix":{"en":"B","fr":" G"},
+ "head":{"en":"Project","fr":"Projet"},"whoHead":{"en":"What it is","fr":"Ce que c’est"},
+ "series":[{"en":"Tokens","fr":"Jetons"}],
+ "rows":[
+  {"en":"NorMistral","fr":"NorMistral","v":[250],"who":{"en":"Norwegian","fr":"Norvégien"}},
+  {"en":"SEA-LION v3","fr":"SEA-LION v3","v":[200],"who":{"en":"11 Southeast Asian languages","fr":"11 langues d’Asie du Sud-Est"}},
+  {"en":"Thomson-1.0","fr":"Thomson-1.0","v":[200],"who":{"en":"Law, tax and news","fr":"Droit, fiscalité et nouvelles"}},
+  {"en":"Swallow","fr":"Swallow","v":[100],"who":{"en":"Japanese","fr":"Japonais"}},
+  {"en":"Canada, usable today","fr":"Canada, utilisable aujourd’hui","v":[60],"who":{"en":"Midpoint of an estimated 30 to 90 billion","fr":"Milieu d’une estimation de 30 à 90 milliards"}},
+  {"en":"Meltemi","fr":"Meltemi","v":[55],"who":{"en":"Greek","fr":"Grec"}},
+  {"en":"GEITje","fr":"GEITje","v":[10],"who":{"en":"Dutch","fr":"Néerlandais"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Canada sits in the middle of the range. One federal body shows the scale: the Translation Bureau trained its own translation tool on a collection of 8 billion words, according to the <a href="https://www.canada.ca/content/canadasite/en/public-services-procurement/news/2025/09/gctranslate-using-artificial-intelligence-to-build-a-more-agile-modern-and-bilingual-public-service.html">Government of Canada</a>. That is about the size of the whole Dutch project.</p>
+
+<p>Two cautions apply.</p>
+<ul>
+<li><strong>Raw text isn’t the whole need.</strong> Fine-tuning needs worked examples: thousands of questions with good answers. Canadian text doesn’t come in that form, and someone has to write or check them.</li>
+<li><strong>Canada’s case is easier and smaller.</strong> The projects above taught a model a language it handled poorly. English and French are every model’s strongest languages. Canadian gains would show up on Canadian tasks, not on general scores.</li>
+</ul>
+
+<h2>What adaptation delivers, and what it doesn’t</h2>
+<h3>It delivers language, tone and local knowledge</h3>
+<p>Greece’s Meltemi raised its Greek test average from 33 to 53. Japan’s <a href="https://arxiv.org/html/2404.17790v1">Swallow</a> gained about 7 points in Japanese. Both lost a few points in English, which is the usual price.</p>
+
+<p>Thomson Reuters, which is headquartered in Toronto, adapted a Chinese open-weight model for law, tax and news. It <a href="https://huggingface.co/thomsonreuters/thomson-1.0-small">reports</a> that the model’s political neutrality score rose from 78.5 to 98.5. Those are the company’s own figures.</p>
+
+<h3>It doesn’t deliver four things</h3>
+<div class="tw"><table>
+<thead><tr><th>Adaptation doesn’t…</th><th>What the evidence shows</th></tr></thead>
+<tbody>
+<tr><td><strong>Raise reasoning</strong></td><td>Gains appear in the target language or field. Small losses appear elsewhere</td></tr>
+<tr><td><strong>Add facts reliably</strong></td><td><a href="https://arxiv.org/abs/2405.05904">One study</a> found that facts taught by fine-tuning are learned slowly and raise the rate of made-up answers. Retrieval works better for facts</td></tr>
+<tr><td><strong>Erase the base model’s history</strong></td><td>Fine-tuning cut one model’s support for Chinese government positions from 65.5% to 3.4%, but the lean “can still creep out,” <a href="https://www.vals.ai/research/china-us-analysis">Vals AI found</a></td></tr>
+<tr><td><strong>Free you from the base model’s licence</strong></td><td>The adapted model inherits its terms. Each licence has to be read</td></tr>
+</tbody></table></div>
+
+<p>The one Québec French study is a useful warning. It trained a small adapter on 87 million tokens. Gains on Québec tests were small, and standard French got worse on one of three models. That effort used hundreds of times less text than the national projects did, so it says more about small efforts than about the goal.</p>
+
+<h2>Could Canadians write the data?</h2>
+<p>It’s an appealing idea: thousands of Canadians answering questions and rating answers, to build a national dataset. I checked the arithmetic.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Le Canada se situe au milieu de la fourchette. Un organisme fédéral donne l’échelle : le Bureau de la traduction a entraîné son propre outil de traduction sur un corpus de 8 milliards de mots, selon le <a href="https://www.canada.ca/content/canadasite/en/public-services-procurement/news/2025/09/gctranslate-using-artificial-intelligence-to-build-a-more-agile-modern-and-bilingual-public-service.html">gouvernement du Canada</a>. C’est à peu près la taille de tout le projet néerlandais.</p>
+
+<p>Deux mises en garde s’imposent.</p>
+<ul>
+<li><strong>Le texte brut ne suffit pas.</strong> L’ajustement fin demande des exemples travaillés : des milliers de questions avec de bonnes réponses. Le texte canadien n’existe pas sous cette forme, et quelqu’un doit les écrire ou les vérifier.</li>
+<li><strong>Le cas du Canada est plus facile et plus modeste.</strong> Les projets ci-dessus ont appris à un modèle une langue qu’il maîtrisait mal. L’anglais et le français sont les langues les plus fortes de tous les modèles. Les gains canadiens se verraient sur des tâches canadiennes, pas sur les scores généraux.</li>
+</ul>
+
+<h2>Ce que l’adaptation apporte, et ce qu’elle n’apporte pas</h2>
+<h3>Elle apporte la langue, le ton et les connaissances locales</h3>
+<p>Meltemi, en Grèce, a fait passer sa moyenne aux tests de grec de 33 à 53. <a href="https://arxiv.org/html/2404.17790v1">Swallow</a>, au Japon, a gagné environ 7 points en japonais. Les deux ont perdu quelques points en anglais, ce qui est le prix habituel.</p>
+
+<p>Thomson Reuters, dont le siège est à Toronto, a adapté un modèle chinois à poids ouverts pour le droit, la fiscalité et les nouvelles. L’entreprise <a href="https://huggingface.co/thomsonreuters/thomson-1.0-small">indique</a> que le score de neutralité politique du modèle est passé de 78,5 à 98,5. Ce sont ses propres chiffres.</p>
+
+<h3>Elle n’apporte pas quatre choses</h3>
+<div class="tw"><table>
+<thead><tr><th>L’adaptation ne permet pas de…</th><th>Ce que montrent les données</th></tr></thead>
+<tbody>
+<tr><td><strong>Améliorer le raisonnement</strong></td><td>Les gains apparaissent dans la langue ou le domaine visé. De petites pertes apparaissent ailleurs</td></tr>
+<tr><td><strong>Ajouter des faits de façon fiable</strong></td><td><a href="https://arxiv.org/abs/2405.05904">Une étude</a> a constaté que les faits enseignés par ajustement fin s’apprennent lentement et font augmenter le taux de réponses inventées. La recherche documentaire convient mieux aux faits</td></tr>
+<tr><td><strong>Effacer le passé du modèle de base</strong></td><td>L’ajustement fin a fait passer l’appui d’un modèle aux positions du gouvernement chinois de 65,5 % à 3,4 %, mais ce penchant « peut encore ressortir » (ma traduction), <a href="https://www.vals.ai/research/china-us-analysis">selon Vals AI</a></td></tr>
+<tr><td><strong>Se libérer de la licence du modèle de base</strong></td><td>Le modèle adapté hérite de ses conditions. Il faut lire chaque licence</td></tr>
+</tbody></table></div>
+
+<p>La seule étude sur le français québécois sert d’avertissement utile. Elle a entraîné un petit adaptateur sur 87 millions de jetons. Les gains aux tests québécois ont été faibles, et le français standard s’est dégradé sur un modèle sur trois. Cet essai a utilisé des centaines de fois moins de texte que les projets nationaux. Il en dit donc plus sur les petits efforts que sur l’objectif.</p>
+
+<h2>Les Canadiens pourraient-ils écrire les données?</h2>
+<p>L’idée est séduisante : des milliers de Canadiens qui répondent à des questions et notent des réponses, pour bâtir un jeu de données national. J’ai fait le calcul.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-people" aria-labelledby="t-people">
+        <p class="ct" id="t-people"><span data-l="en">What people could write</span><span data-l="fr">Ce que des gens pourraient écrire</span></p>
+        <p class="cs"><span data-l="en">Billions of tokens. A model trained from scratch reads about 15,000 billion.</span><span data-l="fr">En milliards de jetons. Un modèle entraîné à partir de zéro en lit environ 15 000 milliards.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">My estimates, at 750 words an hour.</span><span data-l="fr">Mes estimations, à 750 mots l’heure.</span></p>
+      </figure>
+<script type="application/json" id="d-people">
+{"max":330,"unit":"count","suffix":{"en":"B","fr":" G"},
+ "head":{"en":"Scenario","fr":"Scénario"},"whoHead":{"en":"Share of a 15-trillion-token training set","fr":"Part d’un jeu d’entraînement de 15 000 milliards de jetons"},
+ "series":[{"en":"Tokens produced","fr":"Jetons produits"}],
+ "rows":[
+  {"en":"Every Canadian adult writing for 10 hours","fr":"Tous les adultes canadiens, 10 heures d’écriture chacun","v":[330],"who":{"en":"About 2.2%","fr":"Environ 2,2 %"}},
+  {"en":"1 million people writing for 10 hours each","fr":"1 million de personnes, 10 heures chacune","v":[10],"who":{"en":"About 0.07%","fr":"Environ 0,07 %"}},
+  {"en":"10,000 people writing for 10 hours each","fr":"10 000 personnes, 10 heures chacune","v":[0.1],"who":{"en":"About 0.0007%","fr":"Environ 0,0007 %"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Real volunteers give much less than ten hours. In the programmes I found, each person gave minutes.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Programme</th><th>Volunteers</th><th>Each gave, on average</th></tr></thead>
+<tbody>
+<tr><td>Mozilla Common Voice, French speech</td><td>About 21,000</td><td>3.5 minutes of speech</td></tr>
+<tr><td>Iceland’s Samrómur speech drive</td><td>About 28,000</td><td>9 minutes of speech</td></tr>
+<tr><td>OpenAssistant chat data</td><td>About 13,500</td><td>12 messages</td></tr>
+<tr><td>Cohere’s Aya</td><td>2,000 to 3,000</td><td>68 to 100 items</td></tr>
+</tbody></table></div>
+<p class="meta">My arithmetic from each programme’s published totals.</p>
+
+<p>No national model project I found used text written by citizens for its main training. They all got bulk text from institutions, publishers and the web.</p>
+
+<p><strong>So people can’t write the textbook. They can write the exam.</strong></p>
+
+<div class="tw"><table>
+<thead><tr><th>Stage</th><th>Size needed</th><th>Can people supply it?</th></tr></thead>
+<tbody>
+<tr><td>Training from scratch</td><td>15 trillion tokens</td><td>No, at any budget</td></tr>
+<tr><td>Continued pretraining</td><td>1 to 200 billion tokens</td><td>Not by writing. It needs institutional text</td></tr>
+<tr><td>Fine-tuning examples</td><td>10,000 to 1 million examples</td><td>Yes. Expertise is the limit</td></tr>
+<tr><td>Test sets</td><td>1,000 to 10,000 questions</td><td>Easily, with experts</td></tr>
+<tr><td>Ratings of answers</td><td>100,000 to several million</td><td>Yes. This suits crowds best</td></tr>
+</tbody></table></div>
+
+<p>One design warning. An open “write an answer” website no longer works: studies estimate that <a href="https://arxiv.org/abs/2306.07899">a third or more</a> of anonymous online workers on one writing task used a chatbot to do it. A Canadian programme would need verified contributors and tasks that are hard to fake, such as rating, correcting and citing a source.</p>
+
+<h2>The best first step: a Canadian test</h2>
+<p>Today, nobody can say with evidence which model is best at Canadian French, Canadian law or federal forms. The public tests are tiny. The federal public-service benchmark, <a href="https://proceedings.mlr.press/v318/bernier-colborne26a.html">CAN-Bench</a>, has a public sample of 40 questions.</p>
+
+<p>A bilingual test suite of about 5,500 expert-written questions, half written first in French, would cost an estimated C$1 million to C$3 million. It would:</p>
+<ul>
+<li>measure every model, Canadian or foreign;</li>
+<li>give buyers something to ask for in a contract;</li>
+<li>show whether any later adaptation worked.</li>
+</ul>
+<p>It is the one piece no foreign lab will build for us.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Les vrais bénévoles donnent bien moins que dix heures. Dans les programmes que j’ai trouvés, chaque personne a donné quelques minutes.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Programme</th><th>Bénévoles</th><th>Contribution moyenne de chacun</th></tr></thead>
+<tbody>
+<tr><td>Mozilla Common Voice, voix en français</td><td>Environ 21 000</td><td>3,5 minutes de parole</td></tr>
+<tr><td>Samrómur, collecte de voix en Islande</td><td>Environ 28 000</td><td>9 minutes de parole</td></tr>
+<tr><td>OpenAssistant, données de conversation</td><td>Environ 13 500</td><td>12 messages</td></tr>
+<tr><td>Aya, de Cohere</td><td>2 000 à 3 000</td><td>68 à 100 éléments</td></tr>
+</tbody></table></div>
+<p class="meta">Mes calculs à partir des totaux publiés par chaque programme.</p>
+
+<p>Aucun projet national de modèle que j’ai trouvé n’a utilisé du texte écrit par des citoyens pour son entraînement principal. Tous ont obtenu leur texte en vrac d’institutions, d’éditeurs et du Web.</p>
+
+<p><strong>Les gens ne peuvent donc pas écrire le manuel. Ils peuvent écrire l’examen.</strong></p>
+
+<div class="tw"><table>
+<thead><tr><th>Étape</th><th>Taille requise</th><th>Des gens peuvent-ils la fournir?</th></tr></thead>
+<tbody>
+<tr><td>Entraînement à partir de zéro</td><td>15 000 milliards de jetons</td><td>Non, quel que soit le budget</td></tr>
+<tr><td>Préentraînement continu</td><td>1 à 200 milliards de jetons</td><td>Pas en écrivant. Il faut du texte institutionnel</td></tr>
+<tr><td>Exemples d’ajustement fin</td><td>10 000 à 1 million d’exemples</td><td>Oui. La limite, c’est l’expertise</td></tr>
+<tr><td>Jeux de tests</td><td>1 000 à 10 000 questions</td><td>Facilement, avec des experts</td></tr>
+<tr><td>Notes attribuées aux réponses</td><td>100 000 à plusieurs millions</td><td>Oui. C’est ce qui convient le mieux aux foules</td></tr>
+</tbody></table></div>
+
+<p>Un avertissement de conception. Un site ouvert du genre « écrivez une réponse » ne fonctionne plus : des études estiment qu’<a href="https://arxiv.org/abs/2306.07899">au moins le tiers</a> des travailleurs anonymes en ligne affectés à une tâche d’écriture ont utilisé un robot conversationnel pour la faire. Un programme canadien aurait besoin de contributeurs vérifiés et de tâches difficiles à truquer, comme noter, corriger et citer une source.</p>
+
+<h2>Le meilleur premier pas : un test canadien</h2>
+<p>Aujourd’hui, personne ne peut dire, preuves à l’appui, quel modèle est le meilleur en français canadien, en droit canadien ou pour les formulaires fédéraux. Les tests publics sont minuscules. Le banc d’essai de la fonction publique fédérale, <a href="https://proceedings.mlr.press/v318/bernier-colborne26a.html">CAN-Bench</a>, offre un échantillon public de 40 questions.</p>
+
+<p>Une série de tests bilingue d’environ 5 500 questions écrites par des experts, dont la moitié rédigées d’abord en français, coûterait selon mon estimation de 1 à 3 M$ CA. Elle permettrait de :</p>
+<ul>
+<li>mesurer chaque modèle, canadien ou étranger;</li>
+<li>donner aux acheteurs quelque chose à exiger dans un contrat;</li>
+<li>montrer si une adaptation ultérieure a fonctionné.</li>
+</ul>
+<p>C’est la seule pièce qu’aucun laboratoire étranger ne bâtira pour nous.</p>
+      </div>
+
+      <figure class="photo">
+        <img src="https://images.unsplash.com/photo-1683178861337-ca70ef8c0db3?w=1600&amp;h=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="" width="1600" height="900" loading="lazy">
+        <figcaption><span data-l="en">Photo: <a href="https://unsplash.com/photos/a-long-row-of-books-in-a-library-xYyJAC0IdyI">Zetong Li</a> on Unsplash.</span><span data-l="fr">Photo : <a href="https://unsplash.com/photos/a-long-row-of-books-in-a-library-xYyJAC0IdyI">Zetong Li</a>, Unsplash.</span></figcaption>
+      </figure>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<h3>The bigger prize is text that already exists</h3>
+<p>The Translation Bureau’s staff translated about 253 million words in 2025–26, <a href="https://www.canada.ca/en/translation-bureau/about/data-facts/2025-2026.html">by its own count</a>. That is more than three times what 10,000 volunteers would write in ten hours each, and it’s already bilingual and checked.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<h3>Le vrai trésor, c’est le texte qui existe déjà</h3>
+<p>Le personnel du Bureau de la traduction a traduit environ 253 millions de mots en 2025-2026, <a href="https://www.canada.ca/en/translation-bureau/about/data-facts/2025-2026.html">selon ses propres chiffres</a>. C’est plus de trois fois ce que 10 000 bénévoles écriraient en dix heures chacun, et c’est déjà bilingue et révisé.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-dir" aria-labelledby="t-dir">
+        <p class="ct" id="t-dir"><span data-l="en">Direction of federal translation, 2025–26</span><span data-l="fr">Sens de la traduction fédérale, 2025-2026</span></p>
+        <p class="cs"><span data-l="en">Share of words translated by the Translation Bureau’s staff. Approximate.</span><span data-l="fr">Part des mots traduits par le personnel du Bureau de la traduction. Chiffres approximatifs.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Translation Bureau, 2025–26.</span><span data-l="fr">Source : Bureau de la traduction, 2025-2026.</span></p>
+      </figure>
+<script type="application/json" id="d-dir">
+{"type":"pie","unit":"pct",
+ "head":{"en":"Direction","fr":"Sens"},
+ "centre":{"en":"93%","fr":"93 %"},"centreSub":{"en":"into French","fr":"vers le français"},
+ "series":[{"en":"Share of words translated","fr":"Part des mots traduits"}],
+ "rows":[
+  {"en":"English to French","fr":"De l’anglais au français","v":[93]},
+  {"en":"Other directions","fr":"Autres sens","v":[7]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>That chart carries a caution. Most government French is translated French. A model that should write natural French needs text written in French first.</p>
+
+<p>Unlocking institutional text would take four things: a public inventory of what each institution holds, a standing permission to train on Crown-copyright text, funding to digitize it, and a licensing deal with publishers.</p>
+
+<h2>What governments actually do</h2>
+<p>Most governments that publish results don’t train anything. They use an off-the-shelf model with retrieval over official documents, and they swap the model when a better one appears.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Ce graphique vient avec une mise en garde. La plus grande partie du français gouvernemental est du français traduit. Un modèle qui doit écrire un français naturel a besoin de texte écrit d’abord en français.</p>
+
+<p>Pour libérer le texte des institutions, il faudrait quatre choses : un inventaire public de ce que détient chaque institution, une permission permanente d’entraîner des modèles sur le texte protégé par le droit d’auteur de la Couronne, de l’argent pour le numériser et une entente de licence avec les éditeurs.</p>
+
+<h2>Ce que font vraiment les gouvernements</h2>
+<p>La plupart des gouvernements qui publient des résultats n’entraînent rien. Ils utilisent un modèle du commerce avec une recherche dans les documents officiels, et ils changent de modèle quand un meilleur apparaît.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-govuk" aria-labelledby="t-govuk">
+        <p class="ct" id="t-govuk"><span data-l="en">GOV.UK Chat: answers rated accurate</span><span data-l="fr">GOV.UK Chat : réponses jugées exactes</span></p>
+        <p class="cs"><span data-l="en">Share of answers, in %.</span><span data-l="fr">Part des réponses, en %.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: UK Government Digital Service.</span><span data-l="fr">Source : Government Digital Service du Royaume-Uni.</span></p>
+      </figure>
+<script type="application/json" id="d-govuk">
+{"max":100,"unit":"pct",
+ "head":{"en":"When","fr":"Quand"},
+ "series":[{"en":"Answers rated accurate","fr":"Réponses jugées exactes"}],
+ "rows":[
+  {"en":"Early testing","fr":"Premiers essais","v":[76]},
+  {"en":"Latest figure, March 2026","fr":"Dernier chiffre, mars 2026","v":[90]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Part of that gain came simply from newer models. One detail matters here, and it cuts against my own business: that team tested open-source models and chose a closed American one, because it was more accurate.</p>
+
+<p>The pattern holds elsewhere. Singapore has moved its SEA-LION project across several base models. Thomson Reuters <a href="https://www.thomsonreuters.com/en-us/posts/innovation/how-we-built-thomson/">says</a> “we’ve changed the root model of Thomson many times.”</p>
+
+<p><strong>The model is the part that gets replaced. The data, the tests and the know-how are what last.</strong></p>
+
+<h2>The realistic order</h2>
+<div class="tw"><table>
+<thead><tr><th>Step</th><th>Action</th><th>Estimated cost</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Run open-weight models in Canada, with retrieval over your own documents</td><td>Hosting only</td></tr>
+<tr><td><strong>2</strong></td><td>Build a bilingual Canadian test suite</td><td>C$1–3 million</td></tr>
+<tr><td><strong>3</strong></td><td>Adapt an open-weight model for specific Canadian needs</td><td>Under US$1 million a run. US$10–50 million for a programme</td></tr>
+<tr><td><strong>4</strong></td><td>Create expert examples and unlock institutional text</td><td>C$10–500 million, depending on scope</td></tr>
+<tr><td><strong>5</strong></td><td>Keep options open with allies: shared tests, shared data, pooled chip buying, and asking the Swiss about Apertus</td><td>Small</td></tr>
+<tr><td><strong>6</strong></td><td>Train a Swiss-style public model, once a public supercomputer exists. Ottawa has set aside <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy">up to C$1 billion</a> for public supercomputing</td><td>C$50–150 million</td></tr>
+<tr><td><strong>Not supported</strong></td><td>A solo programme to stay near the frontier</td><td>C$4–8 billion a year, and rising</td></tr>
+</tbody></table></div>
+<p class="meta">All costs are estimates from the research behind this series.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Une partie de ce gain vient simplement de modèles plus récents. Un détail compte ici, et il va à l’encontre de ma propre entreprise : cette équipe a testé des modèles à code source ouvert et a choisi un modèle américain fermé, parce qu’il était plus exact.</p>
+
+<p>Le même schéma se voit ailleurs. Singapour a fait passer son projet SEA-LION par plusieurs modèles de base. Thomson Reuters <a href="https://www.thomsonreuters.com/en-us/posts/innovation/how-we-built-thomson/">écrit</a> : « nous avons changé le modèle racine de Thomson à de nombreuses reprises » (ma traduction).</p>
+
+<p><strong>Le modèle est la pièce qu’on remplace. Les données, les tests et le savoir-faire sont ce qui dure.</strong></p>
+
+<h2>L’ordre réaliste</h2>
+<div class="tw"><table>
+<thead><tr><th>Étape</th><th>Action</th><th>Coût estimé</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Faire tourner des modèles à poids ouverts au Canada, avec une recherche dans vos propres documents</td><td>L’hébergement seulement</td></tr>
+<tr><td><strong>2</strong></td><td>Bâtir une série de tests canadienne et bilingue</td><td>1 à 3 M$ CA</td></tr>
+<tr><td><strong>3</strong></td><td>Adapter un modèle à poids ouverts à des besoins canadiens précis</td><td>Moins de 1 M$ US par entraînement. De 10 à 50 M$ US pour un programme</td></tr>
+<tr><td><strong>4</strong></td><td>Créer des exemples d’experts et libérer le texte des institutions</td><td>De 10 à 500 M$ CA, selon l’ampleur</td></tr>
+<tr><td><strong>5</strong></td><td>Garder des options ouvertes avec des alliés : tests communs, données communes, achats groupés de puces, et une approche auprès des Suisses au sujet d’Apertus</td><td>Faible</td></tr>
+<tr><td><strong>6</strong></td><td>Entraîner un modèle public à la suisse, une fois qu’un superordinateur public existera. Ottawa a réservé <a href="https://ised-isde.canada.ca/site/isde/fr/strategie-canada-puissance-calcul-souveraine-pour-lia">jusqu’à 1 G$ CA</a> pour le calcul de haute performance public</td><td>De 50 à 150 M$ CA</td></tr>
+<tr><td><strong>Non appuyé</strong></td><td>Un programme en solo pour rester proche de la pointe</td><td>De 4 à 8 G$ CA par année, et en hausse</td></tr>
+</tbody></table></div>
+<p class="meta">Tous les coûts sont des estimations tirées de la recherche derrière cette série.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-cost" aria-labelledby="t-cost">
+        <p class="ct" id="t-cost"><span data-l="en">What it costs</span><span data-l="fr">Ce que ça coûte</span></p>
+        <p class="cs"><span data-l="en">Billions of Canadian dollars.</span><span data-l="fr">En milliards de dollars canadiens.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Estimates from the research behind this series.</span><span data-l="fr">Estimations tirées de la recherche derrière cette série.</span></p>
+      </figure>
+<script type="application/json" id="d-cost">
+{"max":8,"unit":"count","prefix":{"en":"C$","fr":""},"suffix":{"en":"B","fr":" G$ CA"},
+ "head":{"en":"Item","fr":"Élément"},"whoHead":{"en":"Note","fr":"Note"},
+ "series":[{"en":"Cost","fr":"Coût"}],
+ "rows":[
+  {"en":"Steps 1 to 4 together","fr":"Étapes 1 à 4 réunies","v":[0.6],"who":{"en":"Top of their ranges, spread over several years","fr":"Haut des fourchettes, sur plusieurs années"}},
+  {"en":"One year of a near-frontier programme, low estimate","fr":"Une année d’un programme proche de la pointe, estimation basse","v":[4],"who":{"en":"Every year, and rising","fr":"Chaque année, et en hausse"}},
+  {"en":"One year of a near-frontier programme, high estimate","fr":"Une année d’un programme proche de la pointe, estimation haute","v":[8],"who":{"en":"Every year, and rising","fr":"Chaque année, et en hausse"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>Every step in the first group is useful whatever Canada decides later.</p>
+
+<h3>Ottawa already pays for part of this</h3>
+<p>The federal <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund">AI Compute Access Fund</a> refunds part of what smaller Canadian organizations spend on rented computing. It covers steps 1 and 3 directly: running models and fine-tuning them.</p>
+
+<div class="tw"><table>
+<tbody>
+<tr><td><strong>Who can apply</strong></td><td>Canadian companies, non-profits and charities with fewer than 500 employees that build AI products, with research teams in Canada</td></tr>
+<tr><td><strong>What it pays for</strong></td><td>Rented cloud computing for training, fine-tuning and running models. It doesn’t pay for buying hardware</td></tr>
+<tr><td><strong>Project size</strong></td><td>C$100,000 to C$5 million in computing costs, for projects ending by March 31, 2030</td></tr>
+<tr><td><strong>Total</strong></td><td>Up to C$1 billion</td></tr>
+<tr><td><strong>Status</strong></td><td>The first call is for health and life sciences. Full applications are due January 4, 2027, and no recipients have been announced</td></tr>
+</tbody></table></div>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Chaque étape du premier groupe est utile, quoi que le Canada décide ensuite.</p>
+
+<h3>Ottawa paie déjà une partie de tout ça</h3>
+<p>Le <a href="https://ised-isde.canada.ca/site/isde/fr/strategie-canada-puissance-calcul-souveraine-pour-lia/fonds-dacces-capacite-calcul-pour-lia">Fonds d’accès à une capacité de calcul pour l’IA</a>, un programme fédéral, rembourse une partie de ce que les petites organisations canadiennes dépensent pour louer du calcul. Il couvre directement les étapes 1 et 3 : faire tourner des modèles et les ajuster.</p>
+
+<div class="tw"><table>
+<tbody>
+<tr><td><strong>Qui peut présenter une demande</strong></td><td>Les entreprises, organismes sans but lucratif et organismes de bienfaisance canadiens de moins de 500 employés qui développent des produits d’IA, avec des équipes de recherche au Canada</td></tr>
+<tr><td><strong>Ce qu’il paie</strong></td><td>La location de calcul infonuagique pour entraîner, ajuster et faire tourner des modèles. Il ne paie pas l’achat de matériel</td></tr>
+<tr><td><strong>Taille des projets</strong></td><td>De 100 000 $ CA à 5 M$ CA en coûts de calcul, pour des projets qui se terminent au plus tard le 31 mars 2030</td></tr>
+<tr><td><strong>Total</strong></td><td>Jusqu’à 1 G$ CA</td></tr>
+<tr><td><strong>État</strong></td><td>Le premier appel vise la santé et les sciences de la vie. Les demandes complètes sont attendues le 4 janvier 2027, et aucun bénéficiaire n’a été annoncé</td></tr>
+</tbody></table></div>
+      </div>
+
+      <figure class="chart" data-chart="d-refund" aria-labelledby="t-refund">
+        <p class="ct" id="t-refund"><span data-l="en">Share of computing costs refunded</span><span data-l="fr">Part des coûts de calcul remboursée</span></p>
+        <p class="cs"><span data-l="en">Maximum share of eligible costs, in %.</span><span data-l="fr">Part maximale des coûts admissibles, en %.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: ISED, program guide for the AI Compute Access Fund, version of November 26, 2026.</span><span data-l="fr">Source : ISDE, guide du programme du Fonds d’accès à une capacité de calcul pour l’IA, version du 26 novembre 2026.</span></p>
+      </figure>
+<script type="application/json" id="d-refund">
+{"max":100,"unit":"pct",
+ "head":{"en":"Where the computing comes from","fr":"D’où vient le calcul"},
+ "series":[{"en":"Refund, up to","fr":"Remboursement, jusqu’à"}],
+ "rows":[
+  {"en":"A Canadian-owned provider operating in Canada","fr":"Un fournisseur de propriété canadienne exploité au Canada","v":[80]},
+  {"en":"A foreign-owned provider operating in Canada","fr":"Un fournisseur de propriété étrangère exploité au Canada","v":[50]},
+  {"en":"A provider outside Canada","fr":"Un fournisseur hors du Canada","v":[0]}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<p>The design says a lot. Ottawa isn’t paying for a national model. It is paying Canadian companies to adapt and run models on Canadian machines, and it pays more when the provider is Canadian-owned. That should build up Canadian computing providers, and it is the same route this post describes.</p>
+
+<p>Three cautions apply. Only one sector can apply so far. The refund arrives after the bills are paid. And nobody knows yet whether the demand will last once the programme ends in 2030.</p>
+
+<h2>The honest limits of open weights</h2>
+<p>This is the part of the post where my commercial interest is strongest, so here are the limits first.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<p>Cette conception en dit long. Ottawa ne paie pas pour un modèle national. Il paie des entreprises canadiennes pour adapter et faire tourner des modèles sur des machines canadiennes, et il paie davantage quand le fournisseur est de propriété canadienne. Cela devrait renforcer les fournisseurs de calcul canadiens, et c’est la voie que décrit ce billet.</p>
+
+<p>Trois mises en garde s’imposent. Un seul secteur peut présenter une demande pour l’instant. Le remboursement arrive après le paiement des factures. Et personne ne sait encore si la demande durera une fois le programme terminé, en 2030.</p>
+
+<h2>Les limites réelles des poids ouverts</h2>
+<p>C’est la partie du billet où mon intérêt commercial est le plus fort. Voici donc d’abord les limites.</p>
+      </div>
+
+      <figure class="chart" data-chart="d-index" aria-labelledby="t-index">
+        <p class="ct" id="t-index"><span data-l="en">Closed, open and Canadian, December 2026</span><span data-l="fr">Fermé, ouvert et canadien, décembre 2026</span></p>
+        <p class="cs"><span data-l="en">Artificial Analysis Intelligence Index, version 5.1.1. Higher is better.</span><span data-l="fr">Indice d’intelligence d’Artificial Analysis, version 5.1.1. Plus c’est haut, mieux c’est.</span></p>
+        <div class="plot"></div>
+        <details><summary><span data-l="en">Show as a table</span><span data-l="fr">Afficher sous forme de tableau</span></summary><div class="tbl"></div></details>
+        <p class="src"><span data-l="en">Source: Artificial Analysis leaderboard, read December 24, 2026.</span><span data-l="fr">Source : classement d’Artificial Analysis, consulté le 24 décembre 2026.</span></p>
+      </figure>
+<script type="application/json" id="d-index">
+{"max":70,"unit":"count",
+ "head":{"en":"Model","fr":"Modèle"},"whoHead":{"en":"What it is","fr":"Ce que c’est"},
+ "series":[{"en":"Index score","fr":"Score à l’indice"}],
+ "rows":[
+  {"en":"Claude Opus 5.6","fr":"Claude Opus 5.6","v":[65],"who":{"en":"Best closed model, United States","fr":"Meilleur modèle fermé, États-Unis"}},
+  {"en":"Kimi K3.1 Pro","fr":"Kimi K3.1 Pro","v":[43],"who":{"en":"Best open-weight model, China","fr":"Meilleur modèle à poids ouverts, Chine"}},
+  {"en":"Command A+","fr":"Command A+","v":[6],"who":{"en":"Canada’s open-weight model, from Cohere","fr":"Modèle canadien à poids ouverts, de Cohere"}}
+ ]}
+</script>
+
+<!-- ============================== ENGLISH ============================== -->
+      <div data-l="en">
+<ul>
+<li><strong>Open-weight isn’t frontier.</strong> The best open models trail the best closed ones by about four months, by <a href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI’s estimate</a>. Other counts say six months or more. For the hardest tasks, closed American models are measurably better.</li>
+<li><strong>The strongest open models are Chinese.</strong> A US government body found censorship <a href="https://www.nist.gov/document/caisi-evaluation-deepseek-ai-models-report">“built directly into”</a> one family’s weights. No model is neutral, and each one needs testing.</li>
+<li><strong>Licences vary.</strong> “Open-weight” doesn’t mean “free to use any way you like.” Some licences restrict commercial hosting.</li>
+<li><strong>Hosting at home can cost more.</strong> One <a href="https://www.liip.ch/en/blog/apertus-1-5-first-impressions-from-using-switzerland-s-updated-ai-model">Swiss test</a> found a locally hosted model cost about four times as much per token as an American model on an American cloud. For organizations that qualify, the federal fund above narrows that gap.</li>
+<li><strong>The chips are American</strong> whatever you host.</li>
+<li><strong>You depend on others</strong> continuing to release good models.</li>
+</ul>
+
+<p>Against those limits, open weights give three things a rented model can’t.</p>
+<ul>
+<li><strong>Nobody can switch it off.</strong> The weights are a file. On June 12, 2026, a US directive led Anthropic to <a href="https://gtlaw.com/en/insights/2026/6/ai-company-anthropic-suspends-access-to-claude-fable-5-claude-mythos-5-following-us-export-control-directive">suspend two leading models</a> for all customers. A downloaded model keeps running.</li>
+<li><strong>You can swap it.</strong> When a better open model appears, you change the model and keep your data, tests and code.</li>
+<li><strong>You can inspect and adapt it,</strong> on machines under Canadian law.</li>
+</ul>
+
+<h2>The conclusion</h2>
+<p>Given what it costs, how fast the leaders move, and what Canada has today, <strong>a sovereign Canadian model near the frontier is not realistic for Canada alone.</strong></p>
+
+<p>That isn’t the same as impossible. Canada could train a smaller public model, as Switzerland did, and it would be about two years behind. Canada could reach a named model’s level once, late, for billions.</p>
+
+<p>So the practical choice today is to run the best open-weight models on Canadian soil, adapt them where Canada needs it, and build Canadian tests to keep them honest.</p>
+
+<p>Going back to the three meanings from Part 2: Canada can’t have <em>built here</em> at the frontier. It can have <em>hosted here</em> and <em>controlled here</em> today.</p>
+
+<h2>Why StLaurentAI builds on open-weight models</h2>
+<p>That reasoning is why StLaurentAI works the way it does.</p>
+<ul>
+<li><strong>Every model we serve has open weights.</strong> At launch, our two chat models come from Alibaba in China and Google in the United States, both under the Apache 2.0 licence. They aren’t Canadian, and I’d sooner say so plainly.</li>
+<li><strong>They run on hardware we operate in Québec.</strong> No foreign model vendor’s service sits in the path of your request.</li>
+<li><strong>We swap models as better ones appear,</strong> which is what the governments above do.</li>
+<li><strong>You can adapt them.</strong> Your fine-tunes and adapters stay yours and will run elsewhere.</li>
+</ul>
+
+<p><strong>On the federal fund.</strong> ISED keeps a <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/qualified-providers-ai-compute-access-fund">list of qualified sovereign providers</a>, and providers can ask to be assessed for it. StLaurentAI could be on that list if there’s demand. For now our focus is elsewhere: micro-SaaS builders, law firms, and health entrepreneurs such as pharmacists, doctors and clinics. If an AI lab or a company wants to use the fund with us, we’re willing to look into it. That would give us a commercial interest in the fund too.</p>
+
+<p>We don’t claim to offer a Canadian model, or a frontier one. We offer control over where the model runs, which law applies, and whether you can leave.</p>
+
+<h3>What would change my mind</h3>
+<p>Four things would change this conclusion, and they’re worth watching:</p>
+<ul>
+<li>a funded alliance to train a shared model;</li>
+<li>a result from Cohere’s plan for “frontier-scale training with allied partners”;</li>
+<li>open-weight releases stopping or being restricted;</li>
+<li>the gap between open and closed models growing.</li>
+</ul>
+<p>Until one of those happens, the best Canadian answer isn’t a model of our own. It’s knowing how to test, adapt and run someone else’s, here.</p>
+      </div>
+
+<!-- ============================== FRANÇAIS ============================== -->
+      <div data-l="fr">
+<ul>
+<li><strong>Les poids ouverts ne sont pas la pointe.</strong> Les meilleurs modèles ouverts accusent environ quatre mois de retard sur les meilleurs modèles fermés, selon <a href="https://epoch.ai/data-insights/open-closed-eci-gap">l’estimation d’Epoch AI</a>. D’autres calculs donnent six mois ou plus. Pour les tâches les plus difficiles, les modèles américains fermés sont nettement meilleurs, et ça se mesure.</li>
+<li><strong>Les modèles ouverts les plus forts sont chinois.</strong> Un organisme du gouvernement américain a constaté une censure <a href="https://www.nist.gov/document/caisi-evaluation-deepseek-ai-models-report">« intégrée directement »</a> (ma traduction) dans les poids d’une famille de modèles. Aucun modèle n’est neutre, et chacun doit être testé.</li>
+<li><strong>Les licences varient.</strong> « À poids ouverts » ne veut pas dire « libre de tout usage ». Certaines licences limitent l’hébergement commercial.</li>
+<li><strong>Héberger chez soi peut coûter plus cher.</strong> Un <a href="https://www.liip.ch/en/blog/apertus-1-5-first-impressions-from-using-switzerland-s-updated-ai-model">essai suisse</a> a constaté qu’un modèle hébergé localement coûtait environ quatre fois plus par jeton qu’un modèle américain sur un nuage américain. Pour les organisations admissibles, le fonds fédéral décrit plus haut réduit cet écart.</li>
+<li><strong>Les puces sont américaines,</strong> quoi que vous hébergiez.</li>
+<li><strong>Vous dépendez des autres,</strong> qui doivent continuer de publier de bons modèles.</li>
+</ul>
+
+<p>Face à ces limites, les poids ouverts donnent trois choses qu’un modèle loué ne peut pas donner.</p>
+<ul>
+<li><strong>Personne ne peut l’éteindre.</strong> Les poids sont un fichier. Le 12 juin 2026, une directive américaine a amené Anthropic à <a href="https://gtlaw.com/en/insights/2026/6/ai-company-anthropic-suspends-access-to-claude-fable-5-claude-mythos-5-following-us-export-control-directive">suspendre deux modèles de premier plan</a> pour tous ses clients. Un modèle téléchargé continue de tourner.</li>
+<li><strong>Vous pouvez le remplacer.</strong> Quand un meilleur modèle ouvert apparaît, vous changez de modèle et vous gardez vos données, vos tests et votre code.</li>
+<li><strong>Vous pouvez l’inspecter et l’adapter,</strong> sur des machines soumises au droit canadien.</li>
+</ul>
+
+<h2>La conclusion</h2>
+<p>Compte tenu du coût, de la vitesse des meneurs et de ce que le Canada possède aujourd’hui, <strong>un modèle canadien souverain proche de la pointe n’est pas réaliste pour le Canada seul.</strong></p>
+
+<p>Ce n’est pas la même chose qu’impossible. Le Canada pourrait entraîner un modèle public plus petit, comme l’a fait la Suisse, et ce modèle aurait environ deux ans de retard. Le Canada pourrait atteindre une fois le niveau d’un modèle donné, en retard, pour des milliards.</p>
+
+<p>Le choix pratique aujourd’hui est donc de faire tourner les meilleurs modèles à poids ouverts en sol canadien, de les adapter là où le Canada en a besoin et de bâtir des tests canadiens pour les garder honnêtes.</p>
+
+<p>Pour revenir aux trois sens de la deuxième partie : le Canada ne peut pas avoir <em>bâti ici</em> à la pointe. Il peut avoir <em>hébergé ici</em> et <em>contrôlé ici</em> dès aujourd’hui.</p>
+
+<h2>Pourquoi StLaurentAI mise sur les modèles à poids ouverts</h2>
+<p>Ce raisonnement explique la façon de faire de StLaurentAI.</p>
+<ul>
+<li><strong>Tous les modèles que nous servons sont à poids ouverts.</strong> Au lancement, nos deux modèles de conversation viennent d’Alibaba, en Chine, et de Google, aux États-Unis, tous deux sous licence Apache 2.0. Ils ne sont pas canadiens, et je préfère le dire clairement.</li>
+<li><strong>Ils tournent sur du matériel que nous exploitons au Québec.</strong> Aucun service d’un fournisseur de modèles étranger ne se trouve sur le chemin de votre requête.</li>
+<li><strong>Nous changeons de modèle quand un meilleur apparaît,</strong> comme le font les gouvernements cités plus haut.</li>
+<li><strong>Vous pouvez les adapter.</strong> Vos modèles ajustés et vos adaptateurs restent à vous et fonctionneront ailleurs.</li>
+</ul>
+
+<p><strong>Au sujet du fonds fédéral.</strong> ISDE tient une <a href="https://ised-isde.canada.ca/site/isde/fr/strategie-canada-puissance-calcul-souveraine-pour-lia/fournisseurs-qualifies-fonds-dacces-capacite-calcul-pour-lia">liste de fournisseurs souverains qualifiés</a>, et les fournisseurs peuvent demander à être évalués. StLaurentAI pourrait figurer sur cette liste s’il y a de la demande. Pour l’instant, nos priorités sont ailleurs : les créateurs de micro-SaaS, les cabinets d’avocats et les entrepreneurs en santé, comme les pharmaciens, les médecins et les cliniques. Si un laboratoire d’IA ou une entreprise veut utiliser le fonds avec nous, nous sommes prêts à étudier la question. Nous aurions alors aussi un intérêt commercial dans ce fonds.</p>
+
+<p>Nous ne prétendons pas offrir un modèle canadien, ni un modèle de pointe. Nous offrons la maîtrise de l’endroit où tourne le modèle, du droit qui s’applique et de votre liberté de partir.</p>
+
+<h3>Ce qui me ferait changer d’avis</h3>
+<p>Quatre choses changeraient cette conclusion, et elles méritent d’être suivies :</p>
+<ul>
+<li>une alliance financée pour entraîner un modèle commun;</li>
+<li>un résultat du projet de Cohere, qui vise un entraînement « à l’échelle de la pointe, avec des partenaires alliés »;</li>
+<li>l’arrêt ou la restriction des publications de modèles à poids ouverts;</li>
+<li>un écart grandissant entre les modèles ouverts et les modèles fermés.</li>
+</ul>
+<p>Tant que rien de cela n’arrive, la meilleure réponse canadienne n’est pas un modèle bien à nous. C’est de savoir tester, adapter et faire tourner celui de quelqu’un d’autre, ici.</p>
+      </div>
+
+      <aside class="author-card">
+        <a href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="Heri" width="56" height="56"></a>
+        <div>
+          <p class="who"><span data-l="en">Written by</span><span data-l="fr">Écrit par</span> <a href="https://studiozenkai.com/post/about-heri/" rel="author">Heri</a></p>
+          <p class="bio"><span data-l="en">Founder of <a href="https://castoros.app">castoros.app</a> and <a href="https://mychallengecoin.app">mychallengecoin.app</a> · co-founder of MTLTechWatch and MTLNewtech</span><span data-l="fr">Fondateur de <a href="https://castoros.app">castoros.app</a> et de <a href="https://mychallengecoin.app">mychallengecoin.app</a> · cofondateur de MTLTechWatch et MTLNewtech</span></p>
+          <p class="about"><a href="https://studiozenkai.com/post/about-heri/" rel="author"><span data-l="en">About Heri →</span><span data-l="fr">À propos de Heri →</span></a></p>
+        </div>
+      </aside>
+
+      <aside class="cta">
+        <p><b><span data-l="en">Ask the four questions, then try it</span><span data-l="fr">Posez les quatre questions, puis essayez</span></b><span data-l="en">Who owns it, which law applies, what is kept, who can reach it. Free trial, no credit card, OpenAI-compatible.</span><span data-l="fr">À qui appartient-il, quelle loi s’applique, qu’est-ce qui est conservé, qui peut y accéder. Essai gratuit, sans carte de crédit, compatible OpenAI.</span></p>
+        <a class="btn btn-primary" href="/#claim" data-keep-lang><span data-l="en">Start free →</span><span data-l="fr">Commencer gratuitement →</span></a>
+      </aside>
+
+      <section class="more">
+        <h2><span data-l="en">Sources</span><span data-l="fr">Sources</span></h2>
+        <ul class="sources">
+          <li><span data-l="en">Adaptation projects:</span><span data-l="fr">Projets d’adaptation :</span>
+            <a href="https://arxiv.org/html/2407.20743v1">Meltemi</a>,
+            <a href="https://arxiv.org/html/2404.17790v1">Swallow</a>,
+            <a href="https://huggingface.co/aisingapore/gemma2-9b-cpt-sea-lionv3-base">SEA-LION v3</a>,
+            <a href="https://huggingface.co/thomsonreuters/thomson-1.0-small">Thomson-1.0</a>,
+            <a href="https://huggingface.co/Rijgersberg/GEITje-7B">GEITje</a>,
+            <a href="https://huggingface.co/norallm/normistral-11b-warm">NorMistral</a>,
+            <a href="https://arxiv.org/html/2510.22747v3">Québec French adapters</a>,
+            <a href="https://www.thomsonreuters.com/en-us/posts/innovation/how-we-built-thomson/">Thomson Reuters: How we built Thomson</a>.</li>
+          <li><span data-l="en">Limits of fine-tuning:</span><span data-l="fr">Limites de l’ajustement fin :</span>
+            <a href="https://arxiv.org/abs/2405.05904">Gekhman and co-authors</a>,
+            <a href="https://www.vals.ai/research/china-us-analysis">Vals AI</a>.</li>
+          <li><span data-l="en">Volunteer programmes:</span><span data-l="fr">Programmes de bénévoles :</span>
+            <a href="https://datacollective.mozillafoundation.org/datasets/cmn5zugst00w3nv07upovf2bg">Mozilla Common Voice</a>,
+            <a href="https://aclanthology.org/2024.lrec-main.1246.pdf">Samrómur</a>,
+            <a href="https://huggingface.co/datasets/OpenAssistant/oasst1/blob/main/README.md">OpenAssistant</a>,
+            <a href="https://arxiv.org/abs/2402.06619">Aya</a>,
+            <a href="https://arxiv.org/abs/2306.07899">Veselovsky and co-authors on chatbot use by crowd workers</a>.</li>
+          <li><span data-l="en">Canada:</span><span data-l="fr">Canada :</span>
+            <a href="https://www.canada.ca/en/translation-bureau/about/data-facts/2025-2026.html">Translation Bureau data, 2025–26</a>,
+            <a href="https://www.canada.ca/content/canadasite/en/public-services-procurement/news/2025/09/gctranslate-using-artificial-intelligence-to-build-a-more-agile-modern-and-bilingual-public-service.html">GCtranslate</a>,
+            <a href="https://proceedings.mlr.press/v318/bernier-colborne26a.html">CAN-Bench</a>.</li>
+          <li><span data-l="en">Federal compute funding:</span><span data-l="fr">Financement fédéral du calcul :</span>
+            <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy">ISED: Canadian Sovereign AI Compute Strategy</a>,
+            <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund">AI Compute Access Fund</a>,
+            <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/program-guide-ai-compute-access-fund">program guide</a>,
+            <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/qualified-providers-ai-compute-access-fund">qualified providers</a>.</li>
+          <li><span data-l="en">United Kingdom:</span><span data-l="fr">Royaume-Uni :</span>
+            <a href="https://insidegovuk.blog.gov.uk/2026/03/16/5-things-we-learned-testing-gov-uk-chat-an-ai-assistant-for-government">GOV.UK Chat</a>.</li>
+          <li><span data-l="en">Open and closed models:</span><span data-l="fr">Modèles ouverts et fermés :</span>
+            <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis leaderboard</a>,
+            <a href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI on the gap</a>,
+            <a href="https://www.nist.gov/document/caisi-evaluation-deepseek-ai-models-report">CAISI evaluation</a>,
+            <a href="https://www.liip.ch/en/blog/apertus-1-5-first-impressions-from-using-switzerland-s-updated-ai-model">Liip on hosting cost</a>,
+            <a href="https://gtlaw.com/en/insights/2026/6/ai-company-anthropic-suspends-access-to-claude-fable-5-claude-mythos-5-following-us-export-control-directive">Greenberg Traurig on the June 2026 suspension</a>.</li>
+        </ul>
+      </section>
+
+      <section class="more">
+        <h2><span data-l="en">Also on the blog</span><span data-l="fr">Aussi sur le blogue</span></h2>
+        <ul class="posts">
+      <li><a href="/blog/why-no-frontier-model/" data-keep-lang>
+        <h3><span data-l="en">Canada helped invent modern AI. Why doesn’t it have a frontier model?</span><span data-l="fr">Le Canada a contribué à inventer l’IA moderne. Pourquoi n’a-t-il pas de modèle de pointe?</span></h3>
+        <p><span data-l="en">What a frontier model is, who has one, where Cohere ranks and why, and what changed when Ottawa invested up to $1.6 billion. Part 1 of a three-part series on whether Canada can have its own model.</span><span data-l="fr">Ce qu’est un modèle de pointe, qui en a un, où se classe Cohere et pourquoi, et ce qui a changé quand Ottawa a investi jusqu’à 1,6 milliard de dollars. Première partie d’une série de trois sur la possibilité d’un modèle canadien.</span></p>
+        <p class="meta"><span data-l="en">Sovereign models, part 1 of 3</span><span data-l="fr">Modèles souverains, partie 1 de 3</span> · <time datetime="2026-12-24"><span data-l="en">December 24, 2026</span><span data-l="fr">24 décembre 2026</span></time> · <span data-l="en">8 min read</span><span data-l="fr">8 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/could-canada-build-its-own/" data-keep-lang>
+        <h3><span data-l="en">Could Canada build its own? Alone, with allies, or the Swiss way</span><span data-l="fr">Le Canada pourrait-il bâtir le sien? Seul, avec des alliés ou à la manière suisse</span></h3>
+        <p><span data-l="en">Three ways Canada could try to build a near-frontier AI model, what each costs, and where each one breaks. Part 2 of a three-part series on whether Canada can have its own model.</span><span data-l="fr">Trois façons pour le Canada de tenter de bâtir un modèle d’IA proche de la pointe, ce que coûte chacune et où chacune casse. Deuxième partie d’une série de trois sur la possibilité d’un modèle canadien.</span></p>
+        <p class="meta"><span data-l="en">Sovereign models, part 2 of 3</span><span data-l="fr">Modèles souverains, partie 2 de 3</span> · <time datetime="2026-12-27"><span data-l="en">December 27, 2026</span><span data-l="fr">27 décembre 2026</span></time> · <span data-l="en">9 min read</span><span data-l="fr">9 min de lecture</span></p>
+      </a></li>
+      <li><a href="/blog/open-weights-sovereign-ai/" data-keep-lang>
+        <h3><span data-l="en">A model with a foreign passport: open weights and sovereign AI</span><span data-l="fr">Un modèle au passeport étranger : poids ouverts et IA souveraine</span></h3>
+        <p><span data-l="en">Most open-weight models come from China, the United States or France. What open weights are, what their licences allow, whether a foreign model can serve a sovereign Canada, and how engineers make its answers trustworthy.</span><span data-l="fr">La plupart des modèles à poids ouverts viennent de Chine, des États-Unis ou de France. Ce que sont les poids ouverts, ce que permettent leurs licences, si un modèle étranger peut servir un Canada souverain, et comment rendre ses réponses fiables.</span></p>
+        <p class="meta"><span data-l="en">Models and sovereignty</span><span data-l="fr">Modèles et souveraineté</span> · <time datetime="2026-12-17"><span data-l="en">December 17, 2026</span><span data-l="fr">17 décembre 2026</span></time> · <span data-l="en">15 min read</span><span data-l="fr">15 min de lecture</span></p>
+      </a></li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 St-LaurentAI inc. · <span data-l="en">Made in Montréal</span><span data-l="fr">Fait à Montréal</span></span>
+    <span><a href="/" data-keep-lang><span data-l="en">Home</span><span data-l="fr">Accueil</span></a> · <a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <a href="/#pricing" data-keep-lang><span data-l="en">Pricing</span><span data-l="fr">Tarifs</span></a> · <a href="/#faq" data-keep-lang>FAQ</a></span>
+  </div>
+</footer>
+<script src="/blog/blog.js"></script>
+<script src="/blog/charts.js"></script>
+</body>
+</html>

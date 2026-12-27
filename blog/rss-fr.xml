@@ -6,7 +6,16 @@
   <atom:link href="https://stlaurentai.ca/blog/rss-fr.xml" rel="self" type="application/rss+xml"/>
   <description>Notre façon de voir l’IA au Canada : comment nous traitons vos données, pourquoi nous bâtissons au Québec, et à qui s’adresse le service.</description>
   <language>fr-ca</language>
-  <lastBuildDate>Sun, 27 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <item>
+    <title>Ce que le Canada peut faire dès maintenant : adapter, tester et faire tourner des poids ouverts chez nous</title>
+    <link>https://stlaurentai.ca/blog/what-canada-can-do-now/</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/what-canada-can-do-now/</guid>
+    <pubDate>Tue, 29 Dec 2026 10:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
+    <category>Modèles souverains</category>
+    <description>Comment le Canada peut adapter des modèles à poids ouverts avec son propre texte, pourquoi une série de tests canadienne vient en premier, ce qu’Ottawa finance déjà et pourquoi StLaurentAI mise sur les poids ouverts. Troisième partie d’une série de trois sur la possibilité d’un modèle canadien.</description>
+  </item>
   <item>
     <title>Le Canada pourrait-il bâtir le sien? Seul, avec des alliés ou à la manière suisse</title>
     <link>https://stlaurentai.ca/blog/could-canada-build-its-own/</link>

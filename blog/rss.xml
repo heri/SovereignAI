@@ -6,7 +6,16 @@
   <atom:link href="https://stlaurentai.ca/blog/rss.xml" rel="self" type="application/rss+xml"/>
   <description>How we think about AI in Canada: how we handle your data, why we build in Québec, and who the service is for.</description>
   <language>en-ca</language>
-  <lastBuildDate>Sun, 27 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 10:00:00 -0500</lastBuildDate>
+  <item>
+    <title>What Canada can do now: adapt, test, and run open weights at home</title>
+    <link>https://stlaurentai.ca/blog/what-canada-can-do-now/</link>
+    <guid isPermaLink="true">https://stlaurentai.ca/blog/what-canada-can-do-now/</guid>
+    <pubDate>Tue, 29 Dec 2026 10:00:00 -0500</pubDate>
+    <dc:creator>Heri Rakotomalala</dc:creator>
+    <category>Sovereign models</category>
+    <description>How Canada can adapt open-weight models with its own text, why a Canadian test suite comes first, what Ottawa already funds, and why StLaurentAI builds on open weights. Part 3 of a three-part series on whether Canada can have its own model.</description>
+  </item>
   <item>
     <title>Could Canada build its own? Alone, with allies, or the Swiss way</title>
     <link>https://stlaurentai.ca/blog/could-canada-build-its-own/</link>
