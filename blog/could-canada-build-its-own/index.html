@@ -191,10 +191,12 @@
 <p>Ottawa is spending on computing, but not on this. The <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy">Canadian Sovereign AI Compute Strategy</a> was announced at C$2 billion over five years, and C$700 million has been added since. The money goes to commercial data centres, public supercomputing for researchers, and rented computing for smaller companies. None of it is set aside for training a national model, and the whole envelope is below the low end of the one-time cost above.</p>
 <p>Electricity isn’t the problem. The run would draw 33 to 59 megawatts for about 100 days, which is small next to any provincial grid.</p>
 
-<h3>The data myth</h3>
-<p>A common objection is that there isn’t enough Canadian text to train a model. That’s true, and it doesn’t matter.</p>
+<h3>The data question</h3>
+<p>A common objection is that there isn’t enough Canadian text to train a model. There isn’t, but that matters less than it sounds.</p>
 <p>No country trains on its own text. A modern model reads about 15 trillion tokens (word-pieces). Clearly usable Canadian text is an estimated 30 to 90 billion tokens, or about 0.2% to 0.6% of that. Switzerland’s model, covered below, trained on global web data and added a thin Swiss layer at the end.</p>
-<p>So the shortage rules out a model trained <em>purely</em> on Canadian content. It doesn’t rule out a model trained in Canada.</p>
+<p>Machine-written text can stretch the supply, but it can’t replace it. Labs now add synthetic data, meaning text written by a model, to their training. Microsoft says it made up <a href="https://arxiv.org/abs/2412.08905">40% of the mix</a> for one of its models. In <a href="https://arxiv.org/abs/2510.01631">a study by Meta researchers</a>, synthetic text alone did no better than natural web text, and the best mix was about one third synthetic to two thirds natural. The synthetic third was itself natural text rewritten by a model.</p>
+<p>So the question is still where the natural “seed” text comes from. For every country so far, the answer has been the global web.</p>
+<p>A model trained mostly on Canadian content looks out of reach for now. A model trained in Canada, on global text with a Canadian layer, doesn’t.</p>
 
 <h3>The real blockers</h3>
 <div class="tw"><table>
@@ -235,10 +237,12 @@
 <p>Ottawa investit dans le calcul, mais pas dans ce projet. La <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy">Stratégie canadienne sur la capacité de calcul souveraine pour l’IA</a> a été annoncée à 2 G$ CA sur cinq ans, et 700 M$ CA s’y sont ajoutés depuis. L’argent va à des centres de données commerciaux, au calcul de haute performance public pour les chercheurs et à la location de calcul pour les petites entreprises. Rien n’est réservé à l’entraînement d’un modèle national, et l’enveloppe entière reste sous le bas de la fourchette du coût unique ci-dessus.</p>
 <p>L’électricité n’est pas le problème. L’entraînement tirerait de 33 à 59 mégawatts pendant environ 100 jours, ce qui est peu à côté de n’importe quel réseau provincial.</p>
 
-<h3>Le mythe des données</h3>
-<p>On objecte souvent qu’il n’y a pas assez de texte canadien pour entraîner un modèle. C’est vrai, et ça n’a pas d’importance.</p>
+<h3>La question des données</h3>
+<p>On objecte souvent qu’il n’y a pas assez de texte canadien pour entraîner un modèle. C’est vrai, mais ça compte moins qu’on le croit.</p>
 <p>Aucun pays n’entraîne un modèle sur ses seuls textes. Un modèle moderne lit environ 15 000 milliards de jetons (des fragments de mots). Le texte canadien clairement utilisable est estimé à 30 à 90 milliards de jetons, soit environ 0,2 % à 0,6 % de ce total. Le modèle suisse, présenté plus bas, a été entraîné sur des données du web mondial, avec une mince couche suisse ajoutée à la fin.</p>
-<p>La pénurie exclut donc un modèle entraîné <em>uniquement</em> sur du contenu canadien. Elle n’exclut pas un modèle entraîné au Canada.</p>
+<p>Le texte écrit par une machine peut étirer cette réserve, mais il ne peut pas la remplacer. Les laboratoires ajoutent maintenant à l’entraînement des données synthétiques, c’est-à-dire du texte écrit par un modèle. Microsoft indique qu’elles formaient <a href="https://arxiv.org/abs/2412.08905">40 % du mélange</a> pour l’un de ses modèles. Dans <a href="https://arxiv.org/abs/2510.01631">une étude de chercheurs de Meta</a>, le texte synthétique seul n’a pas fait mieux que le texte naturel du Web, et le meilleur mélange comptait environ un tiers de synthétique pour deux tiers de naturel. Ce tiers synthétique était lui-même du texte naturel réécrit par un modèle.</p>
+<p>La question reste donc de savoir d’où vient le texte naturel de départ. Pour tous les pays jusqu’ici, la réponse a été le Web mondial.</p>
+<p>Un modèle entraîné surtout sur du contenu canadien semble hors de portée pour l’instant. Un modèle entraîné au Canada, sur du texte mondial avec une couche canadienne, ne l’est pas.</p>
 
 <h3>Les vrais obstacles</h3>
 <div class="tw"><table>
@@ -545,6 +549,9 @@
             <a href="https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth">Epoch AI: Anthropic and OpenAI compute spending</a>,
             <a href="https://www.koreatimes.co.kr/business/tech-science/20261005/korea-to-launch-35-bil-frontier-ai-project-next-year">The Korea Times on Korea’s frontier AI project</a>,
             <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy">ISED: Canadian Sovereign AI Compute Strategy</a>.</li>
+          <li><span data-l="en">Synthetic data:</span><span data-l="fr">Données synthétiques :</span>
+            <a href="https://arxiv.org/abs/2510.01631">Kang and co-authors: synthetic data in pre-training</a>,
+            <a href="https://arxiv.org/abs/2412.08905">Microsoft: Phi-4 technical report</a>.</li>
           <li><span data-l="en">Alliances:</span><span data-l="fr">Alliances :</span>
             <a href="https://www.resultsense.com/news/2026-12-22-uk-allies-sovereign-ai-models-britgpt/">Resultsense summary of the Financial Times report</a>,
             <a href="https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/minister-solomon-concludes-visit-to-germany-to-advance-canadas-international-ai-partnerships.html">ISED on the Canada–Germany alliance</a>,
