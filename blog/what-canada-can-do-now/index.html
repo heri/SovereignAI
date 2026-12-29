@@ -44,7 +44,7 @@
     <article>
       <p class="kicker"><a href="/blog/" data-keep-lang><span data-l="en">Blog</span><span data-l="fr">Blogue</span></a> · <span data-l="en">Sovereign models, part 3 of 3</span><span data-l="fr">Modèles souverains, partie 3 de 3</span></p>
       <h1 data-l="en">What Canada can do now: adapt, test, and run open weights at home</h1><h1 data-l="fr">Ce que le Canada peut faire dès maintenant : adapter, tester et faire tourner des poids ouverts chez nous</h1>
-      <p class="meta byline"><a class="author" href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="" width="24" height="24">Heri</a> · <time datetime="2026-12-29"><span data-l="en">December 29, 2026</span><span data-l="fr">29 décembre 2026</span></time> · <span data-l="en">12 min read</span><span data-l="fr">12 min de lecture</span></p>
+      <p class="meta byline"><a class="author" href="https://studiozenkai.com/post/about-heri/" rel="author"><img src="/blog/heri.png" alt="" width="24" height="24">Heri</a> · <time datetime="2026-12-29"><span data-l="en">December 29, 2026</span><span data-l="fr">29 décembre 2026</span></time> · <span data-l="en">13 min read</span><span data-l="fr">13 min de lecture</span></p>
 
       <figure class="photo">
         <img src="https://images.unsplash.com/photo-1445296608114-4b8fabe48256?w=1600&amp;h=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="" width="1600" height="900" loading="eager">
@@ -78,7 +78,7 @@
 <p><strong>Nothing on this list changes how well the model reasons.</strong> That comes from the base model.</p>
 
 <h2>Is there enough Canadian data? For this, yes</h2>
-<p>Part 2 explained why Canadian text is far too small to train a model from scratch. Adaptation is a different job, and it needs far less.</p>
+<p>Part 2 explained that Canadian text alone can’t train a model from scratch, and that machine-written text can stretch a supply but not replace it. Adaptation is a different job, and it needs far less.</p>
       </div>
 
 <!-- ============================== FRANÇAIS ============================== -->
@@ -108,7 +108,7 @@
 <p><strong>Rien dans cette liste ne change la qualité du raisonnement du modèle.</strong> Elle vient du modèle de base.</p>
 
 <h2>Y a-t-il assez de données canadiennes? Pour ça, oui</h2>
-<p>La deuxième partie expliquait pourquoi le texte canadien est bien trop mince pour entraîner un modèle à partir de zéro. L’adaptation est un autre travail, et elle en demande beaucoup moins.</p>
+<p>La deuxième partie expliquait que le texte canadien ne suffit pas, à lui seul, pour entraîner un modèle à partir de zéro, et que le texte écrit par une machine peut étirer une réserve sans la remplacer. L’adaptation est un autre travail, et elle en demande beaucoup moins.</p>
       </div>
 
       <div class="stats txt">
@@ -252,9 +252,9 @@
 <div class="tw"><table>
 <thead><tr><th>Stage</th><th>Size needed</th><th>Can people supply it?</th></tr></thead>
 <tbody>
-<tr><td>Training from scratch</td><td>15 trillion tokens</td><td>No, at any budget</td></tr>
+<tr><td>Training from scratch</td><td>15 trillion tokens</td><td>No. Most of it has to be natural text from the web</td></tr>
 <tr><td>Continued pretraining</td><td>1 to 200 billion tokens</td><td>Not by writing. It needs institutional text</td></tr>
-<tr><td>Fine-tuning examples</td><td>10,000 to 1 million examples</td><td>Yes. Expertise is the limit</td></tr>
+<tr><td>Fine-tuning examples</td><td>10,000 to 1 million examples</td><td>Yes, and a model can draft them. Expertise is the limit</td></tr>
 <tr><td>Test sets</td><td>1,000 to 10,000 questions</td><td>Easily, with experts</td></tr>
 <tr><td>Ratings of answers</td><td>100,000 to several million</td><td>Yes. This suits crowds best</td></tr>
 </tbody></table></div>
@@ -294,9 +294,9 @@
 <div class="tw"><table>
 <thead><tr><th>Étape</th><th>Taille requise</th><th>Des gens peuvent-ils la fournir?</th></tr></thead>
 <tbody>
-<tr><td>Entraînement à partir de zéro</td><td>15 000 milliards de jetons</td><td>Non, quel que soit le budget</td></tr>
+<tr><td>Entraînement à partir de zéro</td><td>15 000 milliards de jetons</td><td>Non. L’essentiel doit être du texte naturel tiré du Web</td></tr>
 <tr><td>Préentraînement continu</td><td>1 à 200 milliards de jetons</td><td>Pas en écrivant. Il faut du texte institutionnel</td></tr>
-<tr><td>Exemples d’ajustement fin</td><td>10 000 à 1 million d’exemples</td><td>Oui. La limite, c’est l’expertise</td></tr>
+<tr><td>Exemples d’ajustement fin</td><td>10 000 à 1 million d’exemples</td><td>Oui, et un modèle peut les ébaucher. La limite, c’est l’expertise</td></tr>
 <tr><td>Jeux de tests</td><td>1 000 à 10 000 questions</td><td>Facilement, avec des experts</td></tr>
 <tr><td>Notes attribuées aux réponses</td><td>100 000 à plusieurs millions</td><td>Oui. C’est ce qui convient le mieux aux foules</td></tr>
 </tbody></table></div>
@@ -455,6 +455,32 @@
       <div data-l="en">
 <p>Every step in the first group is useful whatever Canada decides later.</p>
 
+<h3>A worked example: synthetic data for Canadian law</h3>
+<p>Step 4 is where synthetic data, meaning text written by a model, earns its place. Suppose the goal is an assistant that answers questions about Canadian law in both languages. Here is how the examples could be made.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Stage</th><th>What happens</th><th>Who does it</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Seed</strong></td><td>Collect real Canadian legal text: federal and provincial laws, regulations and court decisions, in English and French</td><td>The institutions that hold it</td></tr>
+<tr><td><strong>2. Generate</strong></td><td>A strong model reads one passage at a time. It writes questions a tenant, a clerk or a shop owner might ask, each with an answer that quotes the passage</td><td>A model</td></tr>
+<tr><td><strong>3. Check</strong></td><td>Software confirms that each cited section exists and says what the answer claims. Lawyers review a sample and the hard cases</td><td>Software, then lawyers</td></tr>
+<tr><td><strong>4. Use</strong></td><td>Fine-tune an open-weight model on the checked examples. Keep retrieval for the law itself, because laws change</td><td>Engineers</td></tr>
+<tr><td><strong>5. Test</strong></td><td>Score the result on exam questions written by lawyers, never by a model</td><td>Lawyers</td></tr>
+</tbody></table></div>
+
+<p>Generation is the cheap part. One well-known 2023 project produced <a href="https://github.com/tatsu-lab/stanford_alpaca">52,000 examples for under US$500</a>. The lawyers’ time is the real cost.</p>
+
+<p>Done this way, the examples teach the model how to read a Canadian statute, cite it properly, tell common law from Québec’s civil law, and answer in both languages.</p>
+
+<p>Three limits apply.</p>
+<ul>
+<li><strong>It can’t invent the seed.</strong> A model can rewrite and question real legal text. It can’t supply law that nobody gave it. Without stage 1, the rest produces confident fiction.</li>
+<li><strong>The writer’s habits get copied.</strong> A foreign model drafting “Canadian” examples will sometimes slip in American law. Stage 3 exists to catch that.</li>
+<li><strong>The mix matters.</strong> In <a href="https://arxiv.org/abs/2510.01631">a study by Meta researchers</a>, the best training mix was about one third synthetic text to two thirds natural text. Synthetic text alone did no better than natural text.</li>
+</ul>
+
+<p>So synthetic data doesn’t settle the data question. It moves it to one place: who holds the seed text, and who is allowed to use it.</p>
+
 <h3>Ottawa already pays for part of this</h3>
 <p>The federal <a href="https://ised-isde.canada.ca/site/ised/en/canadian-sovereign-ai-compute-strategy/ai-compute-access-fund">AI Compute Access Fund</a> refunds part of what smaller Canadian organizations spend on rented computing. It covers steps 1 and 3 directly: running models and fine-tuning them.</p>
 
@@ -471,6 +497,32 @@
 <!-- ============================== FRANÇAIS ============================== -->
       <div data-l="fr">
 <p>Chaque étape du premier groupe est utile, quoi que le Canada décide ensuite.</p>
+
+<h3>Un exemple concret : des données synthétiques pour le droit canadien</h3>
+<p>C’est à l’étape 4 que les données synthétiques, c’est-à-dire du texte écrit par un modèle, deviennent utiles. Supposons qu’on veuille un assistant qui répond à des questions sur le droit canadien dans les deux langues. Voici comment on pourrait produire les exemples.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Phase</th><th>Ce qui se passe</th><th>Qui le fait</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Texte de départ</strong></td><td>Rassembler du vrai texte juridique canadien : lois fédérales et provinciales, règlements et décisions des tribunaux, en français et en anglais</td><td>Les institutions qui le détiennent</td></tr>
+<tr><td><strong>2. Génération</strong></td><td>Un modèle puissant lit un passage à la fois. Il écrit des questions que poserait un locataire, un commis ou un commerçant, chacune avec une réponse qui cite le passage</td><td>Un modèle</td></tr>
+<tr><td><strong>3. Vérification</strong></td><td>Un logiciel confirme que chaque article cité existe et dit bien ce que la réponse affirme. Des avocats révisent un échantillon et les cas difficiles</td><td>Un logiciel, puis des avocats</td></tr>
+<tr><td><strong>4. Utilisation</strong></td><td>Ajuster un modèle à poids ouverts sur les exemples vérifiés. Garder la recherche documentaire pour le droit lui-même, parce que les lois changent</td><td>Des ingénieurs</td></tr>
+<tr><td><strong>5. Test</strong></td><td>Noter le résultat avec des questions d’examen écrites par des avocats, jamais par un modèle</td><td>Des avocats</td></tr>
+</tbody></table></div>
+
+<p>La génération est la partie bon marché. Un projet bien connu de 2023 a produit <a href="https://github.com/tatsu-lab/stanford_alpaca">52 000 exemples pour moins de 500 $ US</a>. Le vrai coût, c’est le temps des avocats.</p>
+
+<p>Faits de cette façon, les exemples apprennent au modèle à lire une loi canadienne, à la citer correctement, à distinguer la common law du droit civil québécois et à répondre dans les deux langues.</p>
+
+<p>Trois limites s’appliquent.</p>
+<ul>
+<li><strong>On ne peut pas inventer le texte de départ.</strong> Un modèle peut réécrire du vrai texte juridique et en tirer des questions. Il ne peut pas fournir du droit que personne ne lui a donné. Sans la phase 1, le reste produit de la fiction pleine d’assurance.</li>
+<li><strong>Les habitudes du rédacteur se copient.</strong> Un modèle étranger qui rédige des exemples « canadiens » y glissera parfois du droit américain. La phase 3 sert à l’attraper.</li>
+<li><strong>Le mélange compte.</strong> Dans <a href="https://arxiv.org/abs/2510.01631">une étude de chercheurs de Meta</a>, le meilleur mélange d’entraînement comptait environ un tiers de texte synthétique pour deux tiers de texte naturel. Le texte synthétique seul n’a pas fait mieux que le texte naturel.</li>
+</ul>
+
+<p>Les données synthétiques ne règlent donc pas la question des données. Elles la ramènent à un seul endroit : qui détient le texte de départ, et qui a le droit de l’utiliser.</p>
 
 <h3>Ottawa paie déjà une partie de tout ça</h3>
 <p>Le <a href="https://ised-isde.canada.ca/site/isde/fr/strategie-canada-puissance-calcul-souveraine-pour-lia/fonds-dacces-capacite-calcul-pour-lia">Fonds d’accès à une capacité de calcul pour l’IA</a>, un programme fédéral, rembourse une partie de ce que les petites organisations canadiennes dépensent pour louer du calcul. Il couvre directement les étapes 1 et 3 : faire tourner des modèles et les ajuster.</p>
@@ -672,6 +724,9 @@
           <li><span data-l="en">Limits of fine-tuning:</span><span data-l="fr">Limites de l’ajustement fin :</span>
             <a href="https://arxiv.org/abs/2405.05904">Gekhman and co-authors</a>,
             <a href="https://www.vals.ai/research/china-us-analysis">Vals AI</a>.</li>
+          <li><span data-l="en">Synthetic data:</span><span data-l="fr">Données synthétiques :</span>
+            <a href="https://arxiv.org/abs/2510.01631">Kang and co-authors: synthetic data in pre-training</a>,
+            <a href="https://github.com/tatsu-lab/stanford_alpaca">Stanford Alpaca</a>.</li>
           <li><span data-l="en">Volunteer programmes:</span><span data-l="fr">Programmes de bénévoles :</span>
             <a href="https://datacollective.mozillafoundation.org/datasets/cmn5zugst00w3nv07upovf2bg">Mozilla Common Voice</a>,
             <a href="https://aclanthology.org/2024.lrec-main.1246.pdf">Samrómur</a>,
